@@ -1,0 +1,19 @@
+{
+  "name": "@sedef/check",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@sedef/rules": "workspace:*",
+    "oxc-parser": "0.164.0",
+    "oxc-walker": "1.1.1",
+    "tinyglobby": "0.2.17"
+  }
+}

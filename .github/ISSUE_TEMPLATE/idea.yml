@@ -1,0 +1,20 @@
+name: An idea
+description: A component, a prop or a rule that is missing.
+labels: [idea]
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: What are people trying to do
+      description: Describe the work, not the component. Who does it, how often, and where does it get stuck today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: A sketch or a picture helps.
+  - type: textarea
+    id: now
+    attributes:
+      label: What you do instead

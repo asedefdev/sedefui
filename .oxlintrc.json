@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "env": { "browser": true, "node": true },
+  "ignorePatterns": [
+    // Made by scripts.
+    "**/dist",
+    "examples/viewer/public"
+  ],
+  "rules": {
+    // The new JSX transform needs no import.
+    "react/react-in-jsx-scope": "off",
+    // The same as exhaustive-deps, said twice.
+    "react/exhaustive-effect-dependencies": "off",
+    "react/memo-dependencies": "off",
+    // Matters of taste. A short name may come back in an inner function.
+    "unicorn/consistent-function-scoping": "off",
+    "eslint/no-shadow": "off",
+    "eslint/no-underscore-dangle": "off",
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    "import/no-unassigned-import": "off",
+    "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    // ...{ "data-slot": name } gives a hook props that their type does not know.
+    "unicorn/no-useless-spread": "off",
+    // An animation has two endings, and one line says that both do the same.
+    "unicorn/prefer-add-event-listener": "off",
+    // Does not see what an await, a closure or a step of zero does to a loop.
+    "eslint/no-unmodified-loop-condition": "off",
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
+    // A layout can only be measured once it is drawn. What follows from it is set before anybody sees it.
+    "react/set-state-in-effect": "off",
+    // axe looks at the real page in every test. These rules guess from the source, and stop what we do on purpose:
+    // areas that scroll take the focus, and a click beside a button counts as well, while the keyboard uses the button.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/no-noninteractive-tabindex": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/click-events-have-key-events": "off",
+    "jsx-a11y/interactive-supports-focus": "off",
+    "jsx-a11y/control-has-associated-label": "off",
+    // A link given to render or recordLink gets its words from the component.
+    "jsx-a11y/anchor-has-content": "off",
+    // 1.414 is a sheet of A4.
+    "oxc/approx-constant": "off"
+  },
+  "overrides": [
+    {
+      // They read where something stands right before React moves it, so that it can glide from there. An effect is too late.
+      "files": ["registry/sedef/lib/pull.ts", "registry/sedef/ui/agent-run.tsx", "registry/sedef/ui/app-frame.tsx"],
+      "rules": { "react/refs": "off" }
+    },
+    {
+      // The decisions of a form live in one Map that never changes, and redraw() says when to read it again.
+      "files": ["registry/sedef/lib/field-origins.ts"],
+      "rules": { "react/immutability": "off" }
+    },
+    {
+      // Looks for exactly the characters that nobody sees.
+      "files": ["registry/sedef/ui/decision-card.tsx"],
+      "rules": { "eslint/no-control-regex": "off" }
+    },
+    {
+      // The day of today only decides whether there are lists of months.
+      "files": ["registry/sedef/ui/date-picker.tsx"],
+      "rules": { "react/purity": "off" }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "apps/*/e2e/**"],
+      "rules": {
+        "react/jsx-key": "off",
+        "react/globals": "off",
+        "react/no-unstable-nested-components": "off",
+        "jsx-a11y/no-autofocus": "off",
+        "jsx-a11y/heading-has-content": "off"
+      }
+    }
+  ]
+}

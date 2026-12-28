@@ -1,0 +1,15 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "registry"
+  - "examples"
+# Install scripts stay off unless a package truly needs one.
+allowBuilds:
+  esbuild: false
+saveExact: true
+# The fonts are plain files, and work without Next.js.
+packageExtensions:
+  geist:
+    peerDependenciesMeta:
+      next:
+        optional: true

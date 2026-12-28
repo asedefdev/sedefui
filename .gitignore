@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+__pycache__/
+*.tsbuildinfo
+examples/viewer/public/r/
+packages/sedefui/items.json
+packages/sedefui/LICENSE
+packages/sedefui/THIRD_PARTY_NOTICES.md
+test-results/
+playwright-report/
+__screenshots__/
+.vitest-attachments/

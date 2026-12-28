@@ -1,0 +1,10 @@
+# Made by a script. Change what it is made from.
+pnpm-lock.yaml
+registry.json
+registry/sedef/preview.css
+packages/rules/data
+examples/viewer/public
+
+# Built.
+**/dist
+test-results

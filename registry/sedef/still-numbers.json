@@ -1,0 +1,14 @@
+{
+  "registry/sedef/ui/chart.tsx": [1, "Each number stands at its own place on the scale, and moves there."],
+  "registry/sedef/ui/combobox.tsx": [1, "The note of a row, which stays."],
+  "registry/sedef/ui/data-table.tsx": [1, "The trigger of a Select. Its value rolls."],
+  "registry/sedef/ui/date-picker.tsx": [1, "The days of a month. Another month slides in."],
+  "registry/sedef/ui/decision-card.tsx": [1, "Holds the lines. Each of them rolls."],
+  "registry/sedef/ui/file-upload.tsx": [1, "The size of a file."],
+  "registry/sedef/ui/month-picker.tsx": [1, "The name of a quarter."],
+  "registry/sedef/ui/number-field.tsx": [2, "The input, over which the number rolls, and the limit, which stays."],
+  "registry/sedef/ui/pagination.tsx": [1, "The number of a page is the name of its button."],
+  "registry/sedef/ui/stepper.tsx": [1, "The number of a step."],
+  "registry/sedef/ui/table.tsx": [2, "The cells of a record. Put RollingNumber into a cell whose value changes."],
+  "examples/agent-run.tsx": [1, "The facts of a request."]
+}

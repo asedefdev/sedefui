@@ -1,0 +1,75 @@
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import * as React from "react"
+import { cva } from "class-variance-authority"
+import { cn } from "cn"
+
+/** The classes of a button, for a link or another element that should look like one. */
+const buttonVariants = cva(
+  "inline-flex shrink-0 items-center justify-center gap-[min(calc(var(--spacing)*1.5),var(--space-item))] rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition duration-200 ease-out outline-hidden active:not-aria-[haspopup]:scale-97 active:duration-75 select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-blocked:cursor-not-allowed data-blocked:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+  {
+    variants: {
+      variant: {
+        default: "[--nacre:var(--nacre-on-ink)] bg-primary bg-clip-border text-primary-foreground hover:bg-primary/85",
+        outline: "border-(--edge) bg-bed bg-clip-border hover:bg-bed-hover aria-expanded:bg-bed-hover",
+        secondary: "bg-bed bg-clip-border text-brand-text hover:bg-bed-hover aria-expanded:bg-bed-hover",
+        ghost:
+          "text-muted-foreground hover:bg-foreground/6 hover:text-foreground aria-expanded:bg-foreground/6 aria-expanded:text-foreground",
+        // Red is only in its icon. Without one the words carry it.
+        destructive:
+          "bg-bed bg-clip-border text-destructive hover:bg-bed-hover has-[svg]:text-foreground focus-visible:border-destructive focus-visible:ring-destructive/30 [&_svg]:text-destructive",
+        link: "text-brand-text underline decoration-transparent underline-offset-4 hover:decoration-current",
+      },
+      size: {
+        default: "h-(--control-height) px-(--control-padding)",
+        sm: "h-(--control-height-sm) px-[calc(var(--control-padding)-0.125rem)]",
+        lg: "rounded-xl h-[calc(var(--control-height)+0.25rem)] px-[calc(var(--control-padding)+0.5rem)]",
+        icon: "size-(--control-height)",
+        "icon-sm": "size-(--control-height-sm)",
+      },
+    },
+    defaultVariants: { variant: "default", size: "default" },
+  },
+)
+
+type ButtonProps = Omit<ButtonPrimitive.Props, "className"> & {
+  /** A plain string, so Button works in React Server Components. */
+  className?: string
+  variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "link"
+  size?: "default" | "sm" | "lg" | "icon" | "icon-sm"
+  /** The action is running. The button cannot start it twice, and keeps its size, its name and the focus. */
+  pending?: boolean
+}
+
+/** The light of the shell goes on passing over the button until the action is done. The words stay where they are. */
+const waits = "nacre-wait relative aria-busy:cursor-progress aria-busy:opacity-100!"
+
+/** The control itself. Renders a button with type="button" unless you pass type="submit". */
+function Button({ className, variant, size, pending, disabled, ...props }: ButtonProps) {
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      disabled={disabled || pending}
+      focusableWhenDisabled={pending}
+      aria-busy={pending || undefined}
+      className={cn(buttonVariants({ variant, size }), pending !== undefined && waits, className)}
+      {...props}
+    />
+  )
+}
+
+/** The main action and another way to do nearly the same, such as Publish and Save draft. They lie on one bed, so the quiet one needs none of its own. */
+function ButtonGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      role="group"
+      data-slot="button-group"
+      className={cn(
+        "flex w-fit max-w-full flex-wrap rounded-[calc(var(--radius)+var(--plate-inset))] bg-bed p-(--plate-inset) [&>:is(a,button)]:h-[calc(var(--control-height)-var(--plate-inset))] [&>:is(a,button)]:rounded-lg [&>.bg-bed]:border-transparent [&>.bg-bed:not(:hover)]:bg-transparent",
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Button, ButtonGroup, buttonVariants, type ButtonProps }

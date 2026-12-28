@@ -1,0 +1,48 @@
+{
+  "name": "sedefui",
+  "version": "0.1.0",
+  "description": "React components you own as source code, built on shadcn and Base UI, with rules that people and agents can check.",
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "design-system",
+    "tailwindcss",
+    "base-ui",
+    "shadcn",
+    "mcp",
+    "rtl"
+  ],
+  "homepage": "https://sedefui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asedefdev/sedefui.git",
+    "directory": "packages/sedefui"
+  },
+  "bugs": "https://github.com/asedefdev/sedefui/issues",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sedefui": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "items.json",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "prepack": "pnpm build",
+    "build": "tsx ../../scripts/build-package.ts && tsdown src/cli.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "oxc-parser": "0.164.0",
+    "oxc-walker": "1.1.1",
+    "tinyglobby": "0.2.17",
+    "zod": "4.6.7"
+  }
+}

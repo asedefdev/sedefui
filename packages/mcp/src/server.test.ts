@@ -1,0 +1,262 @@
+import { spawn, spawnSync } from "node:child_process"
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { createInterface } from "node:readline"
+import { fileURLToPath } from "node:url"
+import { Client } from "@modelcontextprotocol/sdk/client/index.js"
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
+import { loadCatalog } from "@sedef/rules"
+import { afterEach, beforeEach, expect, test } from "vitest"
+import { createServer } from "./server"
+
+const bad = `export const A = () => <button type="button">Save</button>`
+let folder: string
+let root: string
+let client: Client
+
+beforeEach(async () => {
+  folder = mkdtempSync(join(tmpdir(), "sedef-mcp-"))
+  root = join(folder, "project")
+  mkdirSync(join(root, "src"), { recursive: true })
+  writeFileSync(join(folder, "secret.tsx"), `export const secret = <button className="bg-red-500">x</button>`)
+  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
+  client = new Client({ name: "test", version: "0" })
+  await Promise.all([createServer({ root }).connect(serverSide), client.connect(clientSide)])
+})
+afterEach(async () => {
+  await client.close()
+  rmSync(folder, { recursive: true, force: true })
+})
+
+const call = async (name: string, args: Record<string, unknown> = {}) =>
+  (await client.callTool({ name, arguments: args })) as CallToolResult
+const text = (result: CallToolResult) => result.content.map((part) => (part.type === "text" ? part.text : "")).join("")
+
+test("lists exactly search, get_item, get_guidelines and check, all read-only", async () => {
+  const { tools } = await client.listTools()
+  expect(tools.map((tool) => tool.name).sort()).toEqual(["check", "get_guidelines", "get_item", "search"])
+  for (const tool of tools)
+    expect(tool.annotations, tool.name).toMatchObject({ readOnlyHint: true, openWorldHint: false })
+})
+test.each([
+  ["modal", "dialog"],
+  ["Button", "button"],
+  ["brand colors", "theme"],
+  ["a text input", "input"],
+  ["buttons", "button"],
+  ["dialogs", "dialog"],
+  ["inputs", "input"],
+  ["popup", "dialog"],
+  ["textbox", "input"],
+  ["form", "field"],
+  ["dark mode", "theme"],
+  ["a button for the form", "button"],
+  ["dropdown", "dropdown-menu"],
+  ["autocomplete", "combobox"],
+  ["confirm delete", "alert-dialog"],
+  ["notification", "toast"],
+  ["drawer", "sheet"],
+  ["status label", "badge"],
+  ["date input", "date-picker"],
+  ["calendar", "schedule"],
+  ["planner", "schedule"],
+  ["time picker", "time-field"],
+  ["countdown", "time-left"],
+  ["recurrence", "repeat"],
+  ["number input", "number-field"],
+  ["slider", "number-field"],
+  ["quarter", "month-picker"],
+  ["stars", "rating"],
+  ["tags", "values-input"],
+  ["notification center", "inbox"],
+  ["snooze", "inbox"],
+  ["inline comments", "comments"],
+  ["save bar", "unsaved-changes"],
+  ["share dialog", "share"],
+  ["orchestration", "agent-team"],
+  ["learned facts", "agent-memory"],
+  ["monthly budget", "agent-spending"],
+  ["evals", "agent-trial"],
+  ["csv import", "column-match"],
+  ["import review", "row-check"],
+  ["spreadsheet", "paste-table"],
+  ["ocr", "document-check"],
+  ["app shell", "app-frame"],
+  ["user menu", "account-menu"],
+  ["workspace switcher", "account-menu"],
+  ["global search", "app-search"],
+  ["product tour", "app-help"],
+  ["role permissions", "role-reach"],
+  ["rbac", "role-reach"],
+  ["user roles", "role-reach"],
+  ["invite members", "invite"],
+  ["team invitation", "invite"],
+  ["api keys", "access-keys"],
+  ["secret rotation", "access-keys"],
+  ["active sessions", "sign-ins"],
+  ["logged in devices", "sign-ins"],
+])("search '%s' returns %s first", async (query, name) => {
+  const { structuredContent } = await call("search", { query })
+  expect((structuredContent as { items: { name: string }[] }).items[0]).toEqual({
+    name,
+    title: expect.any(String),
+    summary: expect.any(String),
+    tier: expect.stringMatching(/^(free|pro)$/),
+  })
+})
+test("search ignores words that say nothing", async () => {
+  expect((await call("search", { query: "the one for this" })).structuredContent).toEqual({ items: [] })
+})
+test("search without a match returns no items and says what exists", async () => {
+  const result = await call("search", { query: "carousel" })
+  expect(result.structuredContent).toEqual({ items: [] })
+  expect(text(result)).toContain("dialog")
+})
+test("get_item returns rules and install command", async () => {
+  const result = await call("get_item", { name: "button" })
+  const item = loadCatalog().find((entry) => entry.name === "button")
+  expect(result.structuredContent).toEqual({ item, install: "npx sedefui@latest add button" })
+  expect(JSON.parse(text(result))).toEqual(result.structuredContent)
+})
+test.each([
+  ["calendar", "screen-calendar"],
+  ["a page where we see our agents", "screen-agents"],
+  ["sales dashboard", "screen-sales"],
+  ["task board", "screen-tasks"],
+])("search '%s' also names %s, a whole screen", async (query, name) => {
+  const { structuredContent } = await call("search", { query })
+  expect((structuredContent as { screens: { name: string }[] }).screens[0]).toEqual({
+    name,
+    title: expect.any(String),
+    summary: expect.any(String),
+    tier: expect.stringMatching(/^(free|pro)$/),
+  })
+})
+test("get_item says what a screen is made of, and where it is installed", async () => {
+  const { structuredContent } = await call("get_item", { name: "screen-calendar" })
+  expect(structuredContent).toMatchObject({
+    item: {
+      kind: "screen",
+      component: "TimeScreen",
+      file: "components/screens/time-screen.tsx",
+      madeOf: expect.arrayContaining(["schedule"]),
+    },
+    install: "npx sedefui@latest add screen-calendar",
+  })
+})
+test("get_item with an unknown name is an error that lists valid names", async () => {
+  const result = await call("get_item", { name: "carousel" })
+  expect(result.isError).toBe(true)
+  expect(text(result)).toMatch(/carousel.*theme, .*button, .*dialog/s)
+})
+test("get_guidelines returns one topic or all", async () => {
+  const one = (await call("get_guidelines", { topic: "copy" })).structuredContent as { guidelines: object }
+  expect(Object.keys(one.guidelines)).toEqual(["copy"])
+  const all = (await call("get_guidelines")).structuredContent as { guidelines: object }
+  expect(Object.keys(all.guidelines)).toEqual(["layout", "density", "copy", "states", "motion"])
+})
+test("check reports findings for code", async () => {
+  expect((await call("check", { code: bad })).structuredContent).toMatchObject({
+    files: 1,
+    errors: 1,
+    warnings: 0,
+    findings: [{ check: "no-raw-element", line: 1 }],
+  })
+})
+test("check reports findings for a path in the project", async () => {
+  writeFileSync(join(root, "src/a.tsx"), bad)
+  expect((await call("check", { path: "src" })).structuredContent).toMatchObject({
+    files: 1,
+    errors: 1,
+    findings: [{ file: "src/a.tsx" }],
+  })
+})
+test("check rejects both or neither of code and path", async () => {
+  for (const args of [{}, { code: bad, path: "src" }]) {
+    const result = await call("check", args)
+    expect(result.isError).toBe(true)
+    expect(text(result)).toMatch(/either code or path/)
+  }
+})
+test("check rejects a path outside root", async () => {
+  symlinkSync(join(folder, "secret.tsx"), join(root, "link.tsx"))
+  for (const path of ["../secret.tsx", "../missing.tsx", join(folder, "secret.tsx"), "link.tsx", ".."]) {
+    const result = await call("check", { path })
+    expect(result.isError, path).toBe(true)
+    expect(text(result), path).toMatch(/outside the project/)
+    expect(text(result), path).not.toMatch(/bg-red-500|no-raw/)
+  }
+})
+test("check does not follow links out of a folder in the project", async () => {
+  symlinkSync(join(folder, "secret.tsx"), join(root, "src/link.tsx"))
+  symlinkSync(folder, join(root, "src/linked"))
+  expect(text(await call("check", { path: "src" }))).toContain("No .tsx or .jsx files")
+})
+test("check says when a path does not exist", async () => {
+  const result = await call("check", { path: "src/missing.tsx" })
+  expect(result.isError).toBe(true)
+  expect(text(result)).toContain("Path not found: src/missing.tsx")
+})
+test("stdio server prints nothing but protocol messages on stdout", async () => {
+  writeFileSync(join(root, "src/a.tsx"), bad)
+  const cli = fileURLToPath(new URL("../../sedefui/src/cli.ts", import.meta.url))
+  const child = spawn(process.execPath, ["--import", import.meta.resolve("tsx"), cli, "mcp"], { cwd: root })
+  const send = (message: object) => child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`)
+  const replies: { jsonrpc: string; id: number; result: object }[] = []
+  send({
+    id: 1,
+    method: "initialize",
+    params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "0" } },
+  })
+  send({ method: "notifications/initialized" })
+  send({ id: 2, method: "tools/call", params: { name: "check", arguments: { path: "src" } } })
+  for await (const line of createInterface({ input: child.stdout })) {
+    replies.push(JSON.parse(line))
+    if (replies.length === 2) child.stdin.end()
+  }
+  expect(replies.map((reply) => [reply.jsonrpc, reply.id])).toEqual([
+    ["2.0", 1],
+    ["2.0", 2],
+  ])
+  expect(replies[1]?.result).toMatchObject({ structuredContent: { files: 1, errors: 1 } })
+})
+
+test.each([
+  ["the folder it is given", (project: string) => ({ args: [project], env: {} })],
+  ["the project folder Claude Code names", (project: string) => ({ args: [], env: { CLAUDE_PROJECT_DIR: project } })],
+])("the server reads %s, wherever it starts", async (_, start) => {
+  writeFileSync(join(root, "src/a.tsx"), bad)
+  const { args, env } = start(root)
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    cwd: folder,
+    env,
+    args: [
+      "--import",
+      import.meta.resolve("tsx"),
+      fileURLToPath(new URL("../../sedefui/src/cli.ts", import.meta.url)),
+      "mcp",
+      ...args,
+    ],
+  })
+  const outside = new Client({ name: "test", version: "0" })
+  await outside.connect(transport)
+  expect((await outside.callTool({ name: "check", arguments: { path: "src" } })).structuredContent).toMatchObject({
+    files: 1,
+    errors: 1,
+  })
+  await outside.close()
+})
+test("the server says so when its folder does not exist", () => {
+  const cli = fileURLToPath(new URL("../../sedefui/src/cli.ts", import.meta.url))
+  const { status, stdout, stderr } = spawnSync(
+    process.execPath,
+    ["--import", import.meta.resolve("tsx"), cli, "mcp", "${workspaceFolder}"],
+    { encoding: "utf8" },
+  )
+  expect({ status, stdout }).toEqual({ status: 2, stdout: "" })
+  expect(stderr).toContain("Folder not found: ${workspaceFolder}")
+})
