@@ -52,7 +52,7 @@ test("every command and every link in the guides exists", () => {
     const text = read(guide)
     for (const [, name] of text.matchAll(/\bpnpm ([\w:-]+)/g))
       expect(scripts[name!] !== undefined || tools.has(name!), `${guide}: pnpm ${name}`).toBe(true)
-    for (const [, link] of text.matchAll(/\]\((?!https?:)([^)#]+)\)/g))
+    for (const [, link] of text.matchAll(/(?:\]\(|src(?:set)?=")(?!https?:)([^)#"]+)[)"]/g))
       expect(existsSync(root + link), `${guide}: ${link}`).toBe(true)
   }
 })

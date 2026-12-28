@@ -1,9 +1,13 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/sedef-ui-logo-dark.svg">
-  <img src="brand/logo/sedef-ui-logo-light.svg" alt="Sedef UI" height="48">
-</picture>
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/sedef-ui-logo-dark.svg">
+    <img src="brand/logo/sedef-ui-logo-light.svg" alt="Sedef UI" height="48">
+  </picture>
+</h1>
 
-# Sedef UI
+[![npm](https://img.shields.io/npm/v/sedefui?label=npm&labelColor=4a4a55&color=17171c)](https://www.npmjs.com/package/sedefui) [![CI](https://img.shields.io/github/actions/workflow/status/asedefdev/sedefui/ci.yml?branch=main&label=CI&labelColor=4a4a55)](https://github.com/asedefdev/sedefui/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/npm/l/sedefui?label=license&labelColor=4a4a55&color=17171c)](LICENSE)
+
+**[sedefui.dev](https://sedefui.dev)** · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 React components for screens on which people and agents work together, **built on shadcn and Base UI. You own the components as source code.** Each one ships with rules that say when and how to use it, and the docs, the registry, the checker and the MCP server all read those same rules. People and agents get the same answer everywhere.
 
@@ -11,7 +15,12 @@ React components for screens on which people and agents work together, **built o
 npx sedefui@latest add button
 ```
 
-**Status:** early development. Before 1.0, names and props may still change. Every item has a changelog that says so, and what is in your project changes only when you add it again.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/pictures/sales-dark.png">
+  <img src="brand/pictures/sales-light.png" alt="The sales screen: four numbers, a chart of the year with the chosen weeks on a plate, and revenue by place.">
+</picture>
+
+**Status:** early development. The site opens soon, with every component to try. Until then, [CONTRIBUTING.md](CONTRIBUTING.md) says how to run the examples from this repository. Before 1.0, names and props may still change. Every item has a changelog that says so, and what is in your project changes only when you add it again.
 
 ## The code is yours
 
@@ -28,6 +37,11 @@ npx sedefui@latest add button
 - **Rules that a machine can check.** Your coding agent reads them over MCP, and `sedefui check` finds what breaks them.
 - **Five densities, two materials, any color.** One function makes a whole theme from the color of your brand, light and dark, with every text readable.
 - **Every language.** No component holds a word of its own, and all of them work from right to left.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/pictures/report-dark.png">
+  <img src="brand/pictures/report-light.png" alt="A form for a report: the agent suggests a value and says why, and beside it says back in one sentence what it will do.">
+</picture>
 
 There are 83 components and eight whole screens. 59 of the components and two of the screens are free, under the MIT license, together with the theme, the rules, the checker and the MCP server. The rest belong to Sedef UI Pro. Their rules are here too, so that people and agents know what there is, but their source is not. A free component never needs a pro one.
 
