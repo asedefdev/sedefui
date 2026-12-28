@@ -19,6 +19,7 @@ import { DatePickerExample } from "./date-picker"
 import { DecisionCardExample } from "./decision-card"
 import { DialogExample } from "./dialog"
 import { DropdownMenuExample } from "./dropdown-menu"
+import { EditorExample } from "./editor"
 import { EmptyExample } from "./empty"
 import { FieldExample } from "./field"
 import { FieldOriginExample } from "./field-origin"
@@ -43,6 +44,7 @@ import { SidebarExample } from "./sidebar"
 import { SkeletonExample } from "./skeleton"
 import { SourcedAnswerExample } from "./sourced-answer"
 import { StepperExample } from "./stepper"
+import { SuggestionsExample } from "./suggestions"
 import { SwitchExample } from "./switch"
 import { TableExample } from "./table"
 import { TabsExample } from "./tabs"
@@ -81,6 +83,7 @@ export const examples: Record<string, ComponentType> = {
   "decision-card": DecisionCardExample,
   dialog: DialogExample,
   "dropdown-menu": DropdownMenuExample,
+  editor: EditorExample,
   empty: EmptyExample,
   field: FieldExample,
   "field-origin": FieldOriginExample,
@@ -105,6 +108,7 @@ export const examples: Record<string, ComponentType> = {
   skeleton: SkeletonExample,
   "sourced-answer": SourcedAnswerExample,
   stepper: StepperExample,
+  suggestions: SuggestionsExample,
   switch: SwitchExample,
   table: TableExample,
   tabs: TabsExample,

@@ -84,12 +84,13 @@ import { DataTable, DataTableColumns, type DataTableLabels, DataTableSelectionBa
 import { DatePicker } from "@/components/ui/date-picker"
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-${paid.imports}
+import { documentOf, Editor, htmlOf, type EditorLabels } from "@/components/ui/editor"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { FieldOrigin, FieldOriginActions, FieldOriginSource } from "@/components/ui/field-origin"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Toaster, toast } from "@/components/ui/toast"
+${paid.imports}
 ${whole.map(({ component, file }) => `import { ${component} } from "@/components/screens/${file}"`).join("\n")}
 
 const screens: Record<string, () => React.JSX.Element> = { ${whole.map(({ name, component }) => `${name}: () => <div className="h-dvh"><${component} language="en" /></div>`).join(", ")} }
@@ -134,6 +135,14 @@ function Cities() {
   )
 }
 
+const editorLabels: EditorLabels = {
+  bold: "Bold", italic: "Italic", heading: "Heading", list: "List", tools: "Selected words", people: "People", move: "Move", written: "Written by agents",
+  wrote: (author) => author.name + " wrote this", open: (count) => count + " suggestions", accepted: "Taken", refused: "Refused", undo: "Undo", looking: "Looking", failed: "Failed",
+  suggestions: { title: (count) => count + " suggestions", accept: "Yes, take it", refuse: "Refuse", previous: "Previous", next: "Next", position: (at, count) => at + " of " + count, change: (old, next) => old + " becomes " + next },
+}
+const writers = [{ id: "ada", name: "Ada", short: "A" }, { id: "bot", name: "Writer", short: "W", isAgent: true }]
+const ideas = [{ id: "days", old: "Send it back within 30 days.", new: "Send it back within 14 days.", why: "The terms say 14.", by: "bot" }]
+
 ${paid.code}
 
 function Term() {
@@ -169,6 +178,7 @@ function Parts() {
       <Field><FieldLabel>Start</FieldLabel><DatePicker locale={enUS} placeholder="Pick a day" defaultValue="2026-12-25" /></Field>
       <Cities />
       <Term />
+      <div className="h-96"><Editor label="Returns" defaultValue={{ html: htmlOf(documentOf("# Returns\\n\\nSend it back within 30 days.")) }} people={writers} me="ada" suggestions={ideas} labels={editorLabels} /></div>
       ${paid.element}
       <Blocked when render={<Button variant="outline">Publish</Button>}><BlockedReason>Legal has to approve this first.</BlockedReason></Blocked>
       <Toaster label="Notifications" closeLabel="Close" />
@@ -308,6 +318,9 @@ async function main() {
     const problems: string[] = []
     page.on("pageerror", (error) => problems.push(error.message))
     await page.goto(address)
+    await page.getByRole("button", { name: "Yes, take it" }).click()
+    const text = await page.getByRole("textbox", { name: "Returns" }).innerText()
+    if (!text.includes("within 14 days.")) throw new Error(`The suggestion was not taken: ${text}`)
     await paid.check(page)
     await page.getByRole("button", { name: "Invite" }).click()
     const button = page.getByRole("button", { name: "Send invite" })

@@ -64,7 +64,7 @@ function FieldChoices({ className, children, ...props }: React.ComponentProps<"d
         ref={smoothPlate}
         aria-hidden="true"
         data-under="[data-slot=field-item]:has(>[role=radio][data-checked])"
-        className="nacre absolute -z-1 rounded-lg bg-plate opacity-0 transition-opacity duration-200 data-on:opacity-100 motion-reduce:transition-none"
+        className="nacre absolute -z-1 rounded-lg bg-plate opacity-0 shadow-raised transition-opacity duration-200 data-on:opacity-100 motion-reduce:transition-none"
       />
       <Choices.Provider value={true}>{children}</Choices.Provider>
     </div>

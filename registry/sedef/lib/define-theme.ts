@@ -7,7 +7,7 @@ type Colors = Record<string, string>
 export interface ThemeInput {
   /** The color of your brand, such as "#1d5fae". Without one, ink takes its place. */
   brand?: string
-  /** How much of a tint the grays have, from 0 to 1. */
+  /** How much of the brand is in the grays: none at 0, and at 1 as much as they can carry and still be a ground. Most themes want less than 0.4. */
   tint?: number
   /** The hue of that tint in degrees. It is that of the brand unless you say otherwise. */
   hue?: number
@@ -162,21 +162,24 @@ export function glassFor(colors: Colors, isDark: boolean, isStrong = false): { c
 }
 
 function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report: ThemeReport } {
-  const { brand, tint: much = 0.35, contrast: wish = "normal" } = input
+  const { brand, tint: much = 0.14, contrast: wish = "normal" } = input
   const isStrong = wish === "more"
   const own = brand === undefined ? undefined : toLch(brand)
   const hue = input.hue ?? own?.h ?? 265
   // On a dark ground the same tint looks much stronger, and warm ones turn to mud.
-  const gray = (l: number, part = 1) => lch(l, much * (isDark ? 0.011 : 0.022) * part, hue)
+  const gray = (l: number, part = 1) => lch(l, much * (isDark ? 0.0275 : 0.055) * part, hue)
   const step = isDark ? 0.01 : -0.01
+  // Near white there is no room for color. Past 0.4 the light grounds get a little deeper to carry it, and the text takes less of it.
+  const deep = isDark || isStrong ? 0 : clamp((much - 0.4) / 0.6)
+  const inText = 1.2 - 0.5 * deep
 
-  const foreground = isDark ? gray(isStrong ? 1 : 0.965, 0.25) : gray(isStrong ? 0 : 0.2, 1.2)
-  const background = isDark ? gray(isStrong ? 0 : 0.135) : gray(0.985, 0.25)
-  const muted = isDark ? gray(isStrong ? 0.1 : 0.17, 0.9) : gray(0.958, 0.45)
+  const foreground = isDark ? gray(isStrong ? 1 : 0.965, 0.25) : gray(isStrong ? 0 : 0.2, inText)
+  const background = isDark ? gray(isStrong ? 0 : 0.135) : gray(0.985 - 0.022 * deep, 0.25 + 0.1 * deep)
+  const muted = isDark ? gray(isStrong ? 0.1 : 0.17, 0.9) : gray(0.958 - 0.026 * deep, 0.45 + 0.1 * deep)
   const card = isDark ? gray(isStrong ? 0.12 : 0.205) : white
   const popover = isDark ? gray(isStrong ? 0.16 : 0.25, 1.1) : white
-  const secondary = isDark ? gray(0.265, 1.1) : gray(0.95, 0.5)
-  const accent = isDark ? gray(0.31, 1.1) : gray(0.935, 0.6)
+  const secondary = isDark ? gray(0.265, 1.1) : gray(0.95 - 0.026 * deep, 0.5 + 0.1 * deep)
+  const accent = isDark ? gray(0.31, 1.1) : gray(0.935 - 0.026 * deep, 0.6 + 0.1 * deep)
   const plate = isDark ? gray(0.4, 1.2) : white
   const [bed, bedHover] = isDark ? [0.11, 0.17] : [0.085, 0.13]
   const grounds = [background, muted, card, popover]
@@ -194,7 +197,7 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
       (color) => passes(color, grounds, 3) && contrast(on(color), color) >= readable,
     )
 
-  const soft = until(isDark ? gray(isStrong ? 0.9 : 0.785, 0.7) : gray(isStrong ? 0.33 : 0.46, 1.2), step, (color) =>
+  const soft = until(isDark ? gray(isStrong ? 0.9 : 0.785, 0.7) : gray(isStrong ? 0.33 : 0.46, inText), step, (color) =>
     passes(color, [...grounds, ...beds, secondary, accent, plate]),
   )
 
@@ -233,7 +236,7 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
     destructive: statusColor(danger),
     success: statusColor(155),
     warning: statusColor(72),
-    overlay: isDark ? "#00000099" : `${lch(0.16, much * 0.02, hue)}66`,
+    overlay: isDark ? "#00000099" : `${lch(0.16, much * 0.05, hue)}66`,
     bed: foreground + byte(bed),
     "bed-hover": foreground + byte(bedHover),
     "wash-1": own

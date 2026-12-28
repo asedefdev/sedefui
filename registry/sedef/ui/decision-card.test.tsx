@@ -581,3 +581,19 @@ test("an agent asks with its own face, which steps back once it is decided", asy
   await settle()
   expect(getComputedStyle(face()).opacity).toBe("0.6")
 })
+
+test("the chosen answer lies on the plate, and nothing dims it", async () => {
+  for (const theme of ["light", "dark"]) {
+    setTheme(theme)
+    const { unmount } = await render(<Question />)
+    await settle()
+    const chosen = document.querySelector<HTMLElement>("[data-slot=decision-options] [role=radio][data-checked]")!
+    // It covers the whole row, so any fill of its own would lie over the plate.
+    expect(getComputedStyle(chosen).backgroundColor, theme).toBe("rgba(0, 0, 0, 0)")
+    const plate = document.querySelector<HTMLElement>("[data-slot=decision-options] > [data-under]")!
+    expect(plate.hasAttribute("data-on"), theme).toBe(true)
+    expect(getComputedStyle(plate).boxShadow, theme).not.toBe("none")
+    await unmount()
+  }
+  setTheme("light")
+})

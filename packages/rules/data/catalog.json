@@ -4,7 +4,7 @@
     "title": "Theme",
     "kind": "theme",
     "group": "Foundation",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "tier": "free",
     "summary": "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
     "keywords": [
@@ -265,7 +265,7 @@
       {
         "title": "A theme from the color of a brand",
         "kind": "good",
-        "code": "import { defineTheme, themeCss } from \"@/lib/define-theme\"\n\nconst theme = defineTheme({ brand: \"#1d5fae\", tint: 0.6, corner: 0.5, material: \"solid\" })\n\nexport function Brand({ children }: { children: React.ReactNode }) {\n  return (\n    <div data-theme=\"north\">\n      <style>{themeCss(\"north\", theme)}</style>\n      {children}\n    </div>\n  )\n}"
+        "code": "import { defineTheme, themeCss } from \"@/lib/define-theme\"\n\nconst theme = defineTheme({ brand: \"#1d5fae\", tint: 0.24, corner: 0.5, material: \"solid\" })\n\nexport function Brand({ children }: { children: React.ReactNode }) {\n  return (\n    <div data-theme=\"north\">\n      <style>{themeCss(\"north\", theme)}</style>\n      {children}\n    </div>\n  )\n}"
       },
       {
         "title": "Raw colors that ignore dark mode and branding",
@@ -284,6 +284,10 @@
     ],
     "registryDependencies": [],
     "changelog": [
+      {
+        "version": "0.4.0",
+        "notes": "tint reaches two and a half times as far, so that a theme can show its brand in the grays. For the look you had, multiply your value by 0.4. The ready themes look as before."
+      },
       {
         "version": "0.3.1",
         "notes": "The tones are a little deeper in light, so that a tile keeps its outline on a bed."
@@ -307,7 +311,7 @@
     "title": "Access Keys",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "The keys of programs and agents, each as long as it lives. The past shows how much it was used, the end is pulled, and a renewed key works together with the old one until nothing needs that any more.",
     "keywords": [
@@ -417,6 +421,10 @@
       "unavailable": "Keys open the app, so an agent never sees, makes or closes one. It can tell the app that a key looks wrong, and a person decides."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "A plate lies under the key that is shown below."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -1333,7 +1341,7 @@
     "title": "Comments",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "People and agents talk about certain words of a text. The words lie on a bed with a pearl beside them, and what an agent proposes goes into the text once a person takes it.",
     "keywords": [
@@ -1438,6 +1446,10 @@
       "unavailable": "The text and what is said about it belong to the app. An agent answers through the app, and a person takes its change."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "Text that is marked never makes a page wider while its window gets narrower."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -1627,7 +1639,7 @@
     "title": "Decision Card",
     "kind": "component",
     "group": "Agent",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "tier": "free",
     "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
     "keywords": [
@@ -1898,6 +1910,10 @@
     },
     "changelog": [
       {
+        "version": "0.4.1",
+        "notes": "The chosen answer stands out from the others: nothing dims its plate any more."
+      },
+      {
         "version": "0.4.0",
         "notes": "DecisionAgent takes the face of the agent."
       },
@@ -2031,14 +2047,16 @@
     "title": "Editor",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.1",
-    "tier": "pro",
-    "summary": "A text that people and agents write together. An agent only suggests, words glide when something changes, and every sentence knows who wrote it.",
+    "version": "0.2.0",
+    "tier": "free",
+    "summary": "A text that people and agents write together, with Markdown and HTML in and out. An agent only suggests, and every sentence knows who wrote it.",
     "keywords": [
       "rich text editor",
       "wysiwyg",
       "document",
       "markdown editor",
+      "html editor",
+      "source view",
       "co-writing",
       "authorship",
       "mentions",
@@ -2070,7 +2088,7 @@
     "parts": [
       {
         "name": "Editor",
-        "description": "The text and everything around it. It fills its parent, so give that a height. defaultValue is Markdown or what onValueChange gave before; for another text, give it another key. Tools appear when words are selected. The handle beside a paragraph drags it, and an @ calls one of people. Each of asks is a button in the tools that has an agent look at the selected sentence. Through ref, insert adds what an agent wrote and replace brings back a version. markdownOf turns a document into Markdown, documentOf Markdown into a document, and versionsOf a history of texts into documents that know who wrote what."
+        "description": "The text and everything around it. It fills its parent, so give that a height. defaultValue is Markdown, HTML as { html }, or what onValueChange gave before; for another text, give it another key. Tools appear when words are selected. The handle beside a paragraph drags it, and an @ calls one of people. Each of asks is a button in the tools that has an agent look at the selected sentence. Through ref, insert adds what an agent wrote and replace brings back a version; both take Markdown and HTML, too. markdownOf and htmlOf turn a document into Markdown and clean HTML, documentOf either of them into a document, and versionsOf a history of texts into documents that know who wrote what. HTML is read in the browser only; the others work on a server, too."
       }
     ],
     "variants": [
@@ -2083,6 +2101,11 @@
         "prop": "version",
         "value": "a version",
         "meaning": "Shows an older version, which cannot be changed. The text itself waits unchanged."
+      },
+      {
+        "prop": "source",
+        "value": "markdown or html",
+        "meaning": "Shows what the text is made of, and lets people change it there. Whatever they leave alone keeps its author, and suggestions stay with their sentences. Put the switch for it, such as a SegmentedControl, where it fits your page."
       },
       {
         "prop": "people[].tone and cut",
@@ -2140,7 +2163,17 @@
     "lib": [
       "beds",
       "document",
+      "document-authors",
+      "document-html",
+      "document-schema",
+      "document-sentences",
+      "editor-beds",
+      "editor-blocks",
+      "editor-paste",
+      "editor-people",
       "editor-plugins",
+      "editor-source",
+      "editor-typing",
       "lift-block",
       "markdown",
       "mentions",
@@ -2152,6 +2185,10 @@
       "unavailable": "The text belongs to the app and to the people who write it. An agent suggests through the app, and a person accepts."
     },
     "changelog": [
+      {
+        "version": "0.2.0",
+        "notes": "Free. Takes and gives HTML as well as Markdown, shows and changes the source of a text, understands what is pasted, and turns Markdown into a look while it is typed."
+      },
       {
         "version": "0.1.1",
         "notes": "An agent keeps its own tone and cut."
@@ -3734,8 +3771,8 @@
     "title": "Suggestions",
     "kind": "component",
     "group": "Agent",
-    "version": "0.2.0",
-    "tier": "pro",
+    "version": "0.2.1",
+    "tier": "free",
     "summary": "What an agent would change in a text: only the words that change are marked, with a reason, and a person says yes or no to each.",
     "keywords": [
       "track changes",
@@ -3834,6 +3871,10 @@
       "unavailable": "Whether a suggestion is accepted is up to a person, and the text belongs to the app. An agent sends suggestions to the app, which shows them here."
     },
     "changelog": [
+      {
+        "version": "0.2.1",
+        "notes": "Free, along with Editor."
+      },
       {
         "version": "0.2.0",
         "notes": "Numbers roll to their new value, digit by digit."
@@ -4612,7 +4653,7 @@
     "title": "Field",
     "kind": "component",
     "group": "Input",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "tier": "free",
     "summary": "Connects a form control to its label, description and error message.",
     "keywords": [
@@ -4759,6 +4800,10 @@
       ]
     },
     "changelog": [
+      {
+        "version": "0.2.1",
+        "notes": "The plate of FieldChoices rises from its bed."
+      },
       {
         "version": "0.2.0",
         "notes": "FieldChoices lays choices on one bed, FieldFix offers the right value, and an error takes the place of the description below the control."

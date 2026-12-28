@@ -5,7 +5,7 @@ export default defineItem({
   title: "Decision Card",
   kind: "component",
   group: "Agent",
-  version: "0.4.0",
+  version: "0.4.1",
   tier: "free",
   summary:
     "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
@@ -261,6 +261,7 @@ export function Reminders({ send }: { send: () => void }) {
     ],
   },
   changelog: [
+    { version: "0.4.1", notes: "The chosen answer stands out from the others: nothing dims its plate any more." },
     { version: "0.4.0", notes: "DecisionAgent takes the face of the agent." },
     { version: "0.3.1", notes: "Characters that are spelled out can be read well in every theme." },
     {

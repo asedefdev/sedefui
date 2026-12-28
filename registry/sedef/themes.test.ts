@@ -20,7 +20,7 @@ const blend = (front: string, back: string, part: number) => {
 test("any brand gives a theme in which all text can be read, on the page, on its own tint and on glass", () => {
   expect(new Set(brands).size).toBeGreaterThan(300)
   for (const brand of [...brands, "#ffffff", "#000000", "#808080"])
-    for (const tint of [0, 1])
+    for (const tint of [0, 0.5, 1])
       for (const material of ["solid", "glass"] as const) {
         const theme = defineTheme({ brand, tint, material })
         for (const mode of modes) {
@@ -166,4 +166,24 @@ test.each(sampleThemes)("$title is readable, and keeps its brand", ({ input }) =
   const theme: Theme = defineTheme(input)
   for (const mode of modes) expect(theme.report[mode].failing).toEqual([])
   expect(theme.report.light.isBrandKept).toBe(true)
+})
+
+test("the tint can be seen: at its end the grounds carry the brand, and more of it at every step", () => {
+  /** How far a color is from gray, from 0 to 255. */
+  const color = (hex: string) => {
+    const parts = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16))
+    return Math.max(...parts) - Math.min(...parts)
+  }
+  for (const brand of ["#1d5fae", "#0b6b50", "#b4532a", "#d6336c", "#f2c200"])
+    for (const [mode, ground] of [
+      ["light", "background"],
+      ["light", "muted"],
+      ["dark", "card"],
+    ] as const) {
+      const steps = [0, 0.25, 0.5, 0.75, 1].map((tint) => color(defineTheme({ brand, tint })[mode][ground]!))
+      const name = `${brand} ${mode} ${ground}: ${steps.join(", ")}`
+      expect(steps[0], name).toBeLessThanOrEqual(1)
+      expect(steps.at(-1), name).toBeGreaterThanOrEqual(14)
+      expect(steps, name).toEqual(steps.toSorted((a, b) => a - b))
+    }
 })

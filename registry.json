@@ -857,9 +857,13 @@
         }
       },
       "meta": {
-        "version": "0.3.1",
+        "version": "0.4.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.4.0",
+            "notes": "tint reaches two and a half times as far, so that a theme can show its brand in the grays. For the look you had, multiply your value by 0.4. The ready themes look as before."
+          },
           {
             "version": "0.3.1",
             "notes": "The tones are a little deeper in light, so that a tile keeps its outline on a bed."
@@ -882,7 +886,7 @@
           "title": "Theme",
           "kind": "theme",
           "group": "Foundation",
-          "version": "0.3.1",
+          "version": "0.4.0",
           "tier": "free",
           "summary": "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
           "keywords": [
@@ -1143,7 +1147,7 @@
             {
               "title": "A theme from the color of a brand",
               "kind": "good",
-              "code": "import { defineTheme, themeCss } from \"@/lib/define-theme\"\n\nconst theme = defineTheme({ brand: \"#1d5fae\", tint: 0.6, corner: 0.5, material: \"solid\" })\n\nexport function Brand({ children }: { children: React.ReactNode }) {\n  return (\n    <div data-theme=\"north\">\n      <style>{themeCss(\"north\", theme)}</style>\n      {children}\n    </div>\n  )\n}"
+              "code": "import { defineTheme, themeCss } from \"@/lib/define-theme\"\n\nconst theme = defineTheme({ brand: \"#1d5fae\", tint: 0.24, corner: 0.5, material: \"solid\" })\n\nexport function Brand({ children }: { children: React.ReactNode }) {\n  return (\n    <div data-theme=\"north\">\n      <style>{themeCss(\"north\", theme)}</style>\n      {children}\n    </div>\n  )\n}"
             },
             {
               "title": "Raw colors that ignore dark mode and branding",
@@ -1162,6 +1166,10 @@
           ],
           "registryDependencies": [],
           "changelog": [
+            {
+              "version": "0.4.0",
+              "notes": "tint reaches two and a half times as far, so that a theme can show its brand in the grays. For the look you had, multiply your value by 0.4. The ready themes look as before."
+            },
             {
               "version": "0.3.1",
               "notes": "The tones are a little deeper in light, so that a tile keeps its outline on a bed."
@@ -1439,9 +1447,13 @@
         }
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.4.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.4.1",
+            "notes": "The chosen answer stands out from the others: nothing dims its plate any more."
+          },
           {
             "version": "0.4.0",
             "notes": "DecisionAgent takes the face of the agent."
@@ -1468,7 +1480,7 @@
           "title": "Decision Card",
           "kind": "component",
           "group": "Agent",
-          "version": "0.4.0",
+          "version": "0.4.1",
           "tier": "free",
           "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
           "keywords": [
@@ -1739,6 +1751,10 @@
           },
           "changelog": [
             {
+              "version": "0.4.1",
+              "notes": "The chosen answer stands out from the others: nothing dims its plate any more."
+            },
+            {
               "version": "0.4.0",
               "notes": "DecisionAgent takes the face of the agent."
             },
@@ -1753,6 +1769,288 @@
             {
               "version": "0.2.0",
               "notes": "Numbers roll to their new value, digit by digit."
+            },
+            {
+              "version": "0.1.0",
+              "notes": "First version."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "editor",
+      "title": "Editor",
+      "description": "A text that people and agents write together, with Markdown and HTML in and out. An agent only suggests, and every sentence knows who wrote it.",
+      "dependencies": [
+        "cn",
+        "prosemirror-commands",
+        "prosemirror-history",
+        "prosemirror-inputrules",
+        "prosemirror-keymap",
+        "prosemirror-model",
+        "prosemirror-schema-list",
+        "prosemirror-state",
+        "prosemirror-transform",
+        "prosemirror-view"
+      ],
+      "registryDependencies": [
+        "@sedef/avatar",
+        "@sedef/button",
+        "@sedef/suggestions",
+        "@sedef/switch",
+        "@sedef/theme"
+      ],
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/sedef/lib/beds.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/document.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/document-authors.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/document-html.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/document-schema.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/document-sentences.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/editor-beds.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/editor-blocks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/editor-paste.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/editor-people.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/editor-plugins.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/editor-source.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/editor-typing.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/lift-block.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/markdown.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/mentions.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/prose.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/suggest.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/ui/editor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "tier": "free",
+        "changelog": [
+          {
+            "version": "0.2.0",
+            "notes": "Free. Takes and gives HTML as well as Markdown, shows and changes the source of a text, understands what is pasted, and turns Markdown into a look while it is typed."
+          },
+          {
+            "version": "0.1.1",
+            "notes": "An agent keeps its own tone and cut."
+          },
+          {
+            "version": "0.1.0",
+            "notes": "First version."
+          }
+        ],
+        "rules": {
+          "name": "editor",
+          "title": "Editor",
+          "kind": "component",
+          "group": "Agent",
+          "version": "0.2.0",
+          "tier": "free",
+          "summary": "A text that people and agents write together, with Markdown and HTML in and out. An agent only suggests, and every sentence knows who wrote it.",
+          "keywords": [
+            "rich text editor",
+            "wysiwyg",
+            "document",
+            "markdown editor",
+            "html editor",
+            "source view",
+            "co-writing",
+            "authorship",
+            "mentions",
+            "prosemirror",
+            "tiptap"
+          ],
+          "useWhen": [
+            "People write longer texts with headings, lists and links.",
+            "An agent helps to write, and it must stay clear which words are its own."
+          ],
+          "avoidWhen": [
+            {
+              "when": "A few plain sentences are enough.",
+              "use": "Textarea."
+            },
+            {
+              "when": "People ask an agent for something.",
+              "use": "Prompt Area."
+            },
+            {
+              "when": "Nobody writes, and the text is only read.",
+              "use": "Rich Text, which is much smaller."
+            },
+            {
+              "when": "An agent suggests changes to a text that nobody types in.",
+              "use": "Suggestions."
+            }
+          ],
+          "parts": [
+            {
+              "name": "Editor",
+              "description": "The text and everything around it. It fills its parent, so give that a height. defaultValue is Markdown, HTML as { html }, or what onValueChange gave before; for another text, give it another key. Tools appear when words are selected. The handle beside a paragraph drags it, and an @ calls one of people. Each of asks is a button in the tools that has an agent look at the selected sentence. Through ref, insert adds what an agent wrote and replace brings back a version; both take Markdown and HTML, too. markdownOf and htmlOf turn a document into Markdown and clean HTML, documentOf either of them into a document, and versionsOf a history of texts into documents that know who wrote what. HTML is read in the browser only; the others work on a server, too."
+            }
+          ],
+          "variants": [
+            {
+              "prop": "suggestions",
+              "value": "a list",
+              "meaning": "Agents would change these sentences. They keep to their words while people write around them. onAnswer says accepted, refused, open again after an undo, or lost when the sentence is gone."
+            },
+            {
+              "prop": "version",
+              "value": "a version",
+              "meaning": "Shows an older version, which cannot be changed. The text itself waits unchanged."
+            },
+            {
+              "prop": "source",
+              "value": "markdown or html",
+              "meaning": "Shows what the text is made of, and lets people change it there. Whatever they leave alone keeps its author, and suggestions stay with their sentences. Put the switch for it, such as a SegmentedControl, where it fits your page."
+            },
+            {
+              "prop": "people[].tone and cut",
+              "value": "as on Avatar",
+              "meaning": "The face of an agent. Give it the same one everywhere in the app."
+            },
+            {
+              "prop": "people",
+              "value": "without agents",
+              "meaning": "Suggestions and the switch that shows what agents wrote are left out."
+            }
+          ],
+          "accessibility": [
+            "label names the text, and every other text is in labels. Pass them in the user's language.",
+            "Alt with the arrow up or down moves a paragraph, so nobody needs to drag. labels.move says so.",
+            "Tab in a list moves an item in, and in a table goes on. Escape and then Tab leaves the text.",
+            "wrote says in words who wrote a sentence and which person approved it. The beds alone do not tell.",
+            "An agent never changes a sentence by itself. It suggests, or a person adds its text."
+          ],
+          "examples": [
+            {
+              "title": "A help page that an agent has read",
+              "kind": "good",
+              "code": "import { Editor, type EditorDocument, type EditorLabels, type EditorPerson, type EditorSuggestion } from \"@/components/ui/editor\"\n\ninterface Props {\n  page: string | EditorDocument\n  save: (page: EditorDocument) => void\n  people: EditorPerson[]\n  me: string\n  suggestions: EditorSuggestion[]\n  simplify: (sentence: string) => Promise<{ new: string; why: string } | { note: string }>\n  labels: EditorLabels\n}\n\nexport function HelpPage({ page, save, people, me, suggestions, simplify, labels }: Props) {\n  return (\n    <div className=\"h-160\">\n      <Editor\n        label=\"Returns and exchanges\" defaultValue={page} onValueChange={save} people={people} me={me} suggestions={suggestions}\n        asks={[{ label: \"Simplify\", by: \"writer\", run: simplify }]} labels={labels}\n      />\n    </div>\n  )\n}"
+            },
+            {
+              "title": "Tools of its own above the text",
+              "kind": "bad",
+              "violates": "no-raw-element",
+              "code": "import { Editor, type EditorLabels } from \"@/components/ui/editor\"\n\nexport function HelpPage({ page, makeBold, labels }: { page: string; makeBold: () => void; labels: EditorLabels }) {\n  return (\n    <div className=\"h-160\">\n      <button onClick={makeBold}>B</button>\n      <Editor label=\"Returns and exchanges\" defaultValue={page} people={[]} me=\"ada\" labels={labels} />\n    </div>\n  )\n}"
+            }
+          ],
+          "checks": [
+            "no-raw-element"
+          ],
+          "dependencies": [
+            "cn",
+            "prosemirror-commands",
+            "prosemirror-history",
+            "prosemirror-inputrules",
+            "prosemirror-keymap",
+            "prosemirror-model",
+            "prosemirror-schema-list",
+            "prosemirror-state",
+            "prosemirror-transform",
+            "prosemirror-view"
+          ],
+          "registryDependencies": [
+            "avatar",
+            "button",
+            "suggestions",
+            "switch",
+            "theme"
+          ],
+          "lib": [
+            "beds",
+            "document",
+            "document-authors",
+            "document-html",
+            "document-schema",
+            "document-sentences",
+            "editor-beds",
+            "editor-blocks",
+            "editor-paste",
+            "editor-people",
+            "editor-plugins",
+            "editor-source",
+            "editor-typing",
+            "lift-block",
+            "markdown",
+            "mentions",
+            "prose",
+            "suggest",
+            "words"
+          ],
+          "screen": {
+            "unavailable": "The text belongs to the app and to the people who write it. An agent suggests through the app, and a person accepts."
+          },
+          "changelog": [
+            {
+              "version": "0.2.0",
+              "notes": "Free. Takes and gives HTML as well as Markdown, shows and changes the source of a text, understands what is pasted, and turns Markdown into a look while it is typed."
+            },
+            {
+              "version": "0.1.1",
+              "notes": "An agent keeps its own tone and cut."
             },
             {
               "version": "0.1.0",
@@ -2619,6 +2917,175 @@
       }
     },
     {
+      "name": "suggestions",
+      "title": "Suggestions",
+      "description": "What an agent would change in a text: only the words that change are marked, with a reason, and a person says yes or no to each.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@sedef/button",
+        "@sedef/theme",
+        "@sedef/rolling-number"
+      ],
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "registry/sedef/lib/beds.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/suggest.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/lib/words.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/sedef/ui/suggestions.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.2.1",
+        "tier": "free",
+        "changelog": [
+          {
+            "version": "0.2.1",
+            "notes": "Free, along with Editor."
+          },
+          {
+            "version": "0.2.0",
+            "notes": "Numbers roll to their new value, digit by digit."
+          },
+          {
+            "version": "0.1.0",
+            "notes": "First version."
+          }
+        ],
+        "rules": {
+          "name": "suggestions",
+          "title": "Suggestions",
+          "kind": "component",
+          "group": "Agent",
+          "version": "0.2.1",
+          "tier": "free",
+          "summary": "What an agent would change in a text: only the words that change are marked, with a reason, and a person says yes or no to each.",
+          "keywords": [
+            "track changes",
+            "diff",
+            "review",
+            "accept",
+            "reject",
+            "proofread",
+            "rewrite",
+            "edit suggestions"
+          ],
+          "useWhen": [
+            "An agent has read a text and would write some places differently.",
+            "A person answers each change on its own before the text goes out."
+          ],
+          "avoidWhen": [
+            {
+              "when": "People also write in the text themselves.",
+              "use": "Editor, which brings Suggestions along."
+            },
+            {
+              "when": "Records change, not words.",
+              "use": "Impact Preview."
+            },
+            {
+              "when": "An agent needs a yes before it acts.",
+              "use": "Decision Card."
+            },
+            {
+              "when": "The whole text is written anew.",
+              "use": "Versions."
+            },
+            {
+              "when": "People talk about certain words before anything changes.",
+              "use": "Comments."
+            }
+          ],
+          "parts": [
+            {
+              "name": "SuggestedText",
+              "description": "Plain text with the changes marked in it: the old words are struck, the new ones stand on a plate. Leave an answered suggestion out of suggestions, and put an accepted one into the text with applySuggestion. The other words glide to their new place."
+            },
+            {
+              "name": "Suggestions",
+              "description": "The card for one suggestion at a time: face, why, source, and yes or no. The buttons stay where they are. Without a value and a note it fades away, so leave it on the page. note says that somebody is still looking."
+            }
+          ],
+          "variants": [
+            {
+              "prop": "value",
+              "value": "an id",
+              "meaning": "The suggestion that is spoken of. Give both parts the same value, and its sentence stands on a bed."
+            },
+            {
+              "prop": "value",
+              "value": "null",
+              "meaning": "None is spoken of. The marks stay, the card goes."
+            }
+          ],
+          "accessibility": [
+            "labels.change says old and new in one sentence for people who do not see the marks. Pass every label in the user's language.",
+            "Everything can be answered with the keyboard in the card. The marks in the text are only a shortcut for the mouse.",
+            "Offer a way back after an answer. A yes is quickly clicked.",
+            "why gives a reason, not praise for the new words. source says where the reason comes from."
+          ],
+          "examples": [
+            {
+              "title": "A letter before it goes out",
+              "kind": "good",
+              "code": "import * as React from \"react\"\nimport { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Button } from \"@/components/ui/button\"\nimport { applySuggestion, SuggestedText, type Suggestion, Suggestions } from \"@/components/ui/suggestions\"\n\nconst labels = {\n  title: (count: number) => `${count} suggestions`, accept: \"Accept\", refuse: \"Refuse\", previous: \"Previous\", next: \"Next\",\n  position: (at: number, count: number) => `${at} of ${count}`, change: (old: string, next: string) => `\"${old}\" becomes \"${next}\"`,\n}\n\nexport function Letter({ letter, ideas }: { letter: string; ideas: Suggestion[] }) {\n  const [now, setNow] = React.useState({ text: letter, open: ideas })\n  const [before, setBefore] = React.useState<typeof now>()\n  const [value, setValue] = React.useState(ideas[0]?.id ?? null)\n  const answer = (one: Suggestion, text: string) => {\n    const open = now.open.filter((other) => other !== one)\n    setBefore(now)\n    setNow({ text, open })\n    setValue(open[0]?.id ?? null)\n  }\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <SuggestedText text={now.text} suggestions={now.open} value={value} onValueChange={setValue} />\n      <Suggestions\n        suggestions={now.open} value={value} onValueChange={setValue} labels={labels} face={<Avatar kind=\"agent\" size=\"sm\"><AvatarFallback>W</AvatarFallback></Avatar>}\n        onAccept={(one) => answer(one, applySuggestion(now.text, one))} onRefuse={(one) => answer(one, now.text)}\n      />\n      {before && <Button variant=\"ghost\" size=\"sm\" onClick={() => setNow(before)}>Undo</Button>}\n    </div>\n  )\n}"
+            },
+            {
+              "title": "Accepting everything with a button of its own",
+              "kind": "bad",
+              "violates": "no-raw-element",
+              "code": "import { SuggestedText, type Suggestion } from \"@/components/ui/suggestions\"\n\nexport function Letter({ text, ideas, acceptAll }: { text: string; ideas: Suggestion[]; acceptAll: () => void }) {\n  return (\n    <div>\n      <SuggestedText text={text} suggestions={ideas} />\n      <button onClick={acceptAll}>Accept all</button>\n    </div>\n  )\n}"
+            }
+          ],
+          "checks": [
+            "no-raw-element"
+          ],
+          "dependencies": [
+            "cn"
+          ],
+          "registryDependencies": [
+            "button",
+            "theme",
+            "rolling-number"
+          ],
+          "lib": [
+            "beds",
+            "suggest",
+            "words"
+          ],
+          "screen": {
+            "unavailable": "Whether a suggestion is accepted is up to a person, and the text belongs to the app. An agent sends suggestions to the app, which shows them here."
+          },
+          "changelog": [
+            {
+              "version": "0.2.1",
+              "notes": "Free, along with Editor."
+            },
+            {
+              "version": "0.2.0",
+              "notes": "Numbers roll to their new value, digit by digit."
+            },
+            {
+              "version": "0.1.0",
+              "notes": "First version."
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "versions",
       "title": "Versions",
       "description": "The versions of one thing side by side on a bed. Pull the plate, and what stands above follows through the days.",
@@ -3474,9 +3941,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.2.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.1",
+            "notes": "The plate of FieldChoices rises from its bed."
+          },
           {
             "version": "0.2.0",
             "notes": "FieldChoices lays choices on one bed, FieldFix offers the right value, and an error takes the place of the description below the control."
@@ -3491,7 +3962,7 @@
           "title": "Field",
           "kind": "component",
           "group": "Input",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "tier": "free",
           "summary": "Connects a form control to its label, description and error message.",
           "keywords": [
@@ -3638,6 +4109,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.1",
+              "notes": "The plate of FieldChoices rises from its bed."
+            },
             {
               "version": "0.2.0",
               "notes": "FieldChoices lays choices on one bed, FieldFix offers the right value, and an error takes the place of the description below the control."

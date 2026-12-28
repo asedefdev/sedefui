@@ -436,12 +436,12 @@ function DecisionOptions({ className, multiple = false, options, value, onValueC
             .filter(Boolean)
             .join(" ") || undefined
         }
-        // The plate shows a single choice, so its mark only takes the focus.
+        // The plate shows a single choice. Its mark lies over the whole row and only takes the focus, so a fill would dim the plate.
         className={cn(
           "data-disabled:opacity-100",
           multiple
             ? "mt-px"
-            : "pointer-events-none absolute inset-0 size-auto rounded-lg bg-transparent transition *:hidden motion-reduce:transition-none",
+            : "pointer-events-none absolute inset-0 size-auto rounded-lg bg-transparent transition *:hidden data-checked:bg-transparent motion-reduce:transition-none",
         )}
       />
       <span className="flex min-w-0 grow flex-col gap-0.5 wrap-anywhere">
@@ -474,7 +474,7 @@ function DecisionOptions({ className, multiple = false, options, value, onValueC
       ref={smoothPlate}
       aria-hidden="true"
       data-under="label:has([data-checked])"
-      className="nacre absolute -z-1 rounded-lg bg-plate opacity-0 transition-opacity duration-200 data-on:opacity-100 motion-reduce:transition-none"
+      className="nacre absolute -z-1 rounded-lg bg-plate opacity-0 shadow-raised transition-opacity duration-200 data-on:opacity-100 motion-reduce:transition-none"
     />
   )
   const shared = {

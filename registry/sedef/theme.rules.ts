@@ -5,7 +5,7 @@ export default defineItem({
   title: "Theme",
   kind: "theme",
   group: "Foundation",
-  version: "0.3.1",
+  version: "0.4.0",
   tier: "free",
   summary:
     "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
@@ -268,7 +268,7 @@ export function Toolbar() {
       kind: "good",
       code: `import { defineTheme, themeCss } from "@/lib/define-theme"
 
-const theme = defineTheme({ brand: "#1d5fae", tint: 0.6, corner: 0.5, material: "solid" })
+const theme = defineTheme({ brand: "#1d5fae", tint: 0.24, corner: 0.5, material: "solid" })
 
 export function Brand({ children }: { children: React.ReactNode }) {
   return (
@@ -292,6 +292,11 @@ export function Brand({ children }: { children: React.ReactNode }) {
   dependencies: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono", "tw-animate-css"],
   registryDependencies: [],
   changelog: [
+    {
+      version: "0.4.0",
+      notes:
+        "tint reaches two and a half times as far, so that a theme can show its brand in the grays. For the look you had, multiply your value by 0.4. The ready themes look as before.",
+    },
     { version: "0.3.1", notes: "The tones are a little deeper in light, so that a tile keeps its outline on a bed." },
     { version: "0.3.0", notes: "Eight tones of the shell and eight cuts of the star, for the tiles of agents." },
     {

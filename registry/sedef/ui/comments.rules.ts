@@ -5,7 +5,7 @@ export default defineItem({
   title: "Comments",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "People and agents talk about certain words of a text. The words lie on a bed with a pearl beside them, and what an agent proposes goes into the text once a person takes it.",
@@ -119,5 +119,8 @@ export function Terms({ text, show }: { text: string; show: (id: string) => void
     unavailable:
       "The text and what is said about it belong to the app. An agent answers through the app, and a person takes its change.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Text that is marked never makes a page wider while its window gets narrower." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

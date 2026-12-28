@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { SuggestedText } from "@/registry/sedef/ui/suggestions"
 import { type Version, Versions } from "@/registry/sedef/ui/versions"
 import { peopleOf } from "./writer"
 import { faceOf } from "./writer"
@@ -41,7 +42,7 @@ const days: (Version & { text: string })[] = [
   },
 ]
 
-/** Pull the plate through the days, and go back to one of them. */
+/** Pull the plate through the days. The words that stay glide to their place. */
 export function VersionsExample() {
   const [versions, setVersions] = React.useState(days)
   const [value, setValue] = React.useState("4")
@@ -59,12 +60,7 @@ export function VersionsExample() {
   }
   return (
     <div className="flex w-full max-w-xl flex-col gap-4 rounded-3xl bg-card p-(--space-inset) text-start shadow-raised">
-      <p
-        key={value}
-        className="min-h-28 px-1.5 pt-1 text-lg text-pretty transition-opacity duration-250 motion-reduce:transition-none starting:opacity-0"
-      >
-        {shown.text}
-      </p>
+      <SuggestedText text={shown.text} suggestions={[]} className="min-h-28 px-1.5 pt-1 text-lg" />
       <Versions
         label="Versions"
         versions={versions}

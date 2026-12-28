@@ -5,15 +5,17 @@ export default defineItem({
   title: "Editor",
   kind: "component",
   group: "Agent",
-  version: "0.1.1",
-  tier: "pro",
+  version: "0.2.0",
+  tier: "free",
   summary:
-    "A text that people and agents write together. An agent only suggests, words glide when something changes, and every sentence knows who wrote it.",
+    "A text that people and agents write together, with Markdown and HTML in and out. An agent only suggests, and every sentence knows who wrote it.",
   keywords: [
     "rich text editor",
     "wysiwyg",
     "document",
     "markdown editor",
+    "html editor",
+    "source view",
     "co-writing",
     "authorship",
     "mentions",
@@ -34,7 +36,7 @@ export default defineItem({
     {
       name: "Editor",
       description:
-        "The text and everything around it. It fills its parent, so give that a height. defaultValue is Markdown or what onValueChange gave before; for another text, give it another key. Tools appear when words are selected. The handle beside a paragraph drags it, and an @ calls one of people. Each of asks is a button in the tools that has an agent look at the selected sentence. Through ref, insert adds what an agent wrote and replace brings back a version. markdownOf turns a document into Markdown, documentOf Markdown into a document, and versionsOf a history of texts into documents that know who wrote what.",
+        "The text and everything around it. It fills its parent, so give that a height. defaultValue is Markdown, HTML as { html }, or what onValueChange gave before; for another text, give it another key. Tools appear when words are selected. The handle beside a paragraph drags it, and an @ calls one of people. Each of asks is a button in the tools that has an agent look at the selected sentence. Through ref, insert adds what an agent wrote and replace brings back a version; both take Markdown and HTML, too. markdownOf and htmlOf turn a document into Markdown and clean HTML, documentOf either of them into a document, and versionsOf a history of texts into documents that know who wrote what. HTML is read in the browser only; the others work on a server, too.",
     },
   ],
   variants: [
@@ -48,6 +50,12 @@ export default defineItem({
       prop: "version",
       value: "a version",
       meaning: "Shows an older version, which cannot be changed. The text itself waits unchanged.",
+    },
+    {
+      prop: "source",
+      value: "markdown or html",
+      meaning:
+        "Shows what the text is made of, and lets people change it there. Whatever they leave alone keeps its author, and suggestions stay with their sentences. Put the switch for it, such as a SegmentedControl, where it fits your page.",
     },
     {
       prop: "people[].tone and cut",
@@ -124,12 +132,37 @@ export function HelpPage({ page, makeBold, labels }: { page: string; makeBold: (
     "prosemirror-view",
   ],
   registryDependencies: ["avatar", "button", "suggestions", "switch", "theme"],
-  lib: ["beds", "document", "editor-plugins", "lift-block", "markdown", "mentions", "prose", "suggest", "words"],
+  lib: [
+    "beds",
+    "document",
+    "document-authors",
+    "document-html",
+    "document-schema",
+    "document-sentences",
+    "editor-beds",
+    "editor-blocks",
+    "editor-paste",
+    "editor-people",
+    "editor-plugins",
+    "editor-source",
+    "editor-typing",
+    "lift-block",
+    "markdown",
+    "mentions",
+    "prose",
+    "suggest",
+    "words",
+  ],
   screen: {
     unavailable:
       "The text belongs to the app and to the people who write it. An agent suggests through the app, and a person accepts.",
   },
   changelog: [
+    {
+      version: "0.2.0",
+      notes:
+        "Free. Takes and gives HTML as well as Markdown, shows and changes the source of a text, understands what is pasted, and turns Markdown into a look while it is typed.",
+    },
     { version: "0.1.1", notes: "An agent keeps its own tone and cut." },
     { version: "0.1.0", notes: "First version." },
   ],

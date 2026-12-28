@@ -8,6 +8,7 @@ import { BlockedStates } from "./blocked"
 import { ChartStates } from "./chart"
 import { DataTableStates } from "./data-table"
 import { DecisionCardStates } from "./decision-card"
+import { EditorStates } from "./editor"
 import { FieldOriginStates } from "./field-origin"
 import { FileUploadStates } from "./file-upload"
 import { FilterBarStates } from "./filter-bar"
@@ -23,6 +24,7 @@ import { SegmentedControlStates } from "./segmented-control"
 import { SidebarStates } from "./sidebar"
 import { SourcedAnswerStates } from "./sourced-answer"
 import { StepperStates } from "./stepper"
+import { SuggestionsStates } from "./suggestions"
 import { TimeFieldStates } from "./time-field"
 import { TimeLeftStates } from "./time-left"
 import { TimelineStates } from "./timeline"
@@ -41,6 +43,7 @@ export const states: Record<string, ComponentType<{ long: boolean; arabic?: bool
   chart: ChartStates,
   "data-table": DataTableStates,
   "decision-card": DecisionCardStates,
+  editor: EditorStates,
   "field-origin": FieldOriginStates,
   "file-upload": FileUploadStates,
   "filter-bar": FilterBarStates,
@@ -56,6 +59,7 @@ export const states: Record<string, ComponentType<{ long: boolean; arabic?: bool
   sidebar: SidebarStates,
   "sourced-answer": SourcedAnswerStates,
   stepper: StepperStates,
+  suggestions: SuggestionsStates,
   "time-field": TimeFieldStates,
   "time-left": TimeLeftStates,
   timeline: TimelineStates,

@@ -43,7 +43,7 @@ npx sedefui@latest add button
   <img src="brand/pictures/report-light.png" alt="A form for a report: the agent suggests a value and says why, and beside it says back in one sentence what it will do.">
 </picture>
 
-There are 83 components and eight whole screens. 59 of the components and two of the screens are free, under the MIT license, together with the theme, the rules, the checker and the MCP server. The rest belong to Sedef UI Pro. Their rules are here too, so that people and agents know what there is, but their source is not. A free component never needs a pro one.
+There are 83 components and eight whole screens. 61 of the components and two of the screens are free, under the MIT license, together with the theme, the rules, the checker and the MCP server. The rest belong to Sedef UI Pro. Their rules are here too, so that people and agents know what there is, but their source is not. A free component never needs a pro one.
 
 ## Use the components
 
@@ -74,7 +74,7 @@ npm install --save-dev sedefui   # or: pnpm add -D, yarn add -D, bun add -d
 
 In a project that shadcn has made, its own colors come after the theme and win. The command says so, and `npx sedefui@latest add theme --overwrite` takes out the ones that Sedef sets.
 
-Two components bring a package of their own: `data-table` installs TanStack Table, and `editor`, which belongs to Pro, installs ProseMirror. No other component does.
+Two components bring a package of their own: `data-table` installs TanStack Table, and `editor` installs ProseMirror. No other component does.
 
 A whole screen comes with its components and with sample data in English, Turkish and Arabic, and is installed into `components/screens`:
 
@@ -89,7 +89,7 @@ Dress the components in your own colors with one function. It works out light an
 ```ts
 import { defineTheme, themeCss } from "@/lib/define-theme"
 
-const theme = defineTheme({ brand: "#1d5fae", tint: 0.6, corner: 0.5, material: "solid" })
+const theme = defineTheme({ brand: "#1d5fae", tint: 0.24, corner: 0.5, material: "solid" })
 const css = themeCss("north", theme) // applies where data-theme="north"
 ```
 

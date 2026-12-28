@@ -5,7 +5,7 @@ export default defineItem({
   title: "Field",
   kind: "component",
   group: "Input",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary: "Connects a form control to its label, description and error message.",
   keywords: ["form", "label", "validation", "error message", "help text", "fieldset", "legend"],
@@ -135,6 +135,7 @@ export function EmailField() {
     ],
   },
   changelog: [
+    { version: "0.2.1", notes: "The plate of FieldChoices rises from its bed." },
     {
       version: "0.2.0",
       notes:

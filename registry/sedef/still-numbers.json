@@ -4,6 +4,7 @@
   "registry/sedef/ui/data-table.tsx": [1, "The trigger of a Select. Its value rolls."],
   "registry/sedef/ui/date-picker.tsx": [1, "The days of a month. Another month slides in."],
   "registry/sedef/ui/decision-card.tsx": [1, "Holds the lines. Each of them rolls."],
+  "registry/sedef/ui/editor.tsx": [1, "A Button. Its label rolls."],
   "registry/sedef/ui/file-upload.tsx": [1, "The size of a file."],
   "registry/sedef/ui/month-picker.tsx": [1, "The name of a quarter."],
   "registry/sedef/ui/number-field.tsx": [2, "The input, over which the number rolls, and the limit, which stays."],

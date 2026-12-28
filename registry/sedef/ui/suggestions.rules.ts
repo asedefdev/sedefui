@@ -5,8 +5,8 @@ export default defineItem({
   title: "Suggestions",
   kind: "component",
   group: "Agent",
-  version: "0.2.0",
-  tier: "pro",
+  version: "0.2.1",
+  tier: "free",
   summary:
     "What an agent would change in a text: only the words that change are marked, with a reason, and a person says yes or no to each.",
   keywords: ["track changes", "diff", "review", "accept", "reject", "proofread", "rewrite", "edit suggestions"],
@@ -108,6 +108,7 @@ export function Letter({ text, ideas, acceptAll }: { text: string; ideas: Sugges
       "Whether a suggestion is accepted is up to a person, and the text belongs to the app. An agent sends suggestions to the app, which shows them here.",
   },
   changelog: [
+    { version: "0.2.1", notes: "Free, along with Editor." },
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },
   ],
