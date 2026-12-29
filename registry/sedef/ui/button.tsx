@@ -3,9 +3,9 @@ import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 
-/** The classes of a button, for a link or another element that should look like one. */
+/** The classes of a button, for a link or another element that should look like one. A finger may land a little above or below it. */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-[min(calc(var(--spacing)*1.5),var(--space-item))] rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition duration-200 ease-out outline-hidden active:not-aria-[haspopup]:scale-97 active:duration-75 select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-blocked:cursor-not-allowed data-blocked:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+  "relative inline-flex shrink-0 items-center justify-center gap-[min(calc(var(--spacing)*1.5),var(--space-item))] rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition duration-200 ease-out outline-hidden active:not-aria-[haspopup]:scale-97 active:duration-75 select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-blocked:cursor-not-allowed data-blocked:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:inset-y-[min(0px,calc((100%-2.5rem)/2))] motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
   {
     variants: {
       variant: {

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Conversation",
   kind: "component",
   group: "Agent",
-  version: "0.3.0",
+  version: "0.4.1",
   tier: "pro",
   summary:
     "What people and agents say and do about one piece of work, in one line of time. An agent's work stands in it as a single line.",
@@ -20,6 +20,9 @@ export default defineItem({
     "mentions",
     "attachments",
     "sent files",
+    "direct message",
+    "chat bubble",
+    "mobile chat",
   ],
   useWhen: [
     "People and agents talk about the same piece of work.",
@@ -36,12 +39,16 @@ export default defineItem({
     {
       name: "Conversation",
       description:
-        "The log. label names it. It keeps the newest in sight. When somebody reads further up it stays there, and a button with newestLabel goes back down. It fills its parent, so give that a height.",
+        "The log. label names it. It keeps the newest in sight. When somebody reads further up it stays there, and a button with newestLabel goes back down. It fills its parent, so give that a height. plain is for two people: faces and names are left out, and the words take the whole width. faces is the size of the Avatars.",
     },
     {
       name: "ConversationMessage",
       description:
-        "What somebody said. face is a small Avatar. With continued, the same one goes on, and neither face nor name is shown again. actions are buttons that answer it.",
+        "What somebody said. face is an Avatar. With continued, the same one goes on, and neither face nor name is shown again. own is for the words of the person who reads it: they stand on a bed at the end of the row. actions are buttons that answer it.",
+    },
+    {
+      name: "ConversationTime",
+      description: 'When the talk went on, such as "16:12" or "Yesterday". One quiet line between the messages.',
     },
     {
       name: "ConversationText",
@@ -63,6 +70,13 @@ export default defineItem({
     },
   ],
   variants: [
+    {
+      prop: "plain",
+      value: "true",
+      meaning:
+        "Two people, or a person and an agent. It can come and go with the width of the page, and nothing starts anew. Never with three, or nobody knows who has said it.",
+    },
+    { prop: "own", value: "true", meaning: "ConversationMessage: the person who reads this has written it." },
     { prop: "state", value: "working", meaning: "ConversationWork: it works. Light passes as far as progress says." },
     { prop: "state", value: "waiting", meaning: "It has a question. The line opens and shows question and actions." },
     {
@@ -77,6 +91,7 @@ export default defineItem({
     "It is a log, so what is new is read out. Put a number that counts up in aside, not in note.",
     "name is read out before the note of an agent, because its Avatar has no name of its own.",
     'downloadLabel is read out for each file. Put its name into it, such as "Download: report.pdf".',
+    "name is read out before every message, also where it is not shown.",
     "The list can be scrolled with the keyboard.",
     "An agent says what it has found and that it is the person's turn. It does not say that the task is done.",
   ],
@@ -125,6 +140,25 @@ export function Chat({ files }: { files: ConversationFile[] }) {
 }`,
     },
     {
+      title: "A person and an agent on a phone",
+      kind: "good",
+      code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Conversation, ConversationMessage, ConversationTime } from "@/components/ui/conversation"
+
+interface Message { id: string; name: string; mine: boolean; text: string }
+
+export function Chat({ narrow, day, messages }: { narrow: boolean; day: string; messages: Message[] }) {
+  return (
+    <Conversation plain={narrow} faces="default" label="Messages" newestLabel="To the newest">
+      <ConversationTime>{day}</ConversationTime>
+      {messages.map(({ id, name, mine, text }) => (
+        <ConversationMessage key={id} own={narrow && mine} name={name} face={<Avatar kind={mine ? "person" : "agent"}><AvatarFallback>{name[0]}</AvatarFallback></Avatar>}>{text}</ConversationMessage>
+      ))}
+    </Conversation>
+  )
+}`,
+    },
+    {
       title: "An answer with a button of its own",
       kind: "bad",
       violates: "no-raw-element",
@@ -162,6 +196,12 @@ export function Task({ merge }: { merge: () => void }) {
     ],
   },
   changelog: [
+    { version: "0.4.1", notes: "The size of a file is easier to read under the pointer." },
+    {
+      version: "0.4.0",
+      notes:
+        "For a talk between two, also on a phone: plain leaves out faces and names, own puts the person's own words at the end of the row, and ConversationTime says when. faces makes room for larger Avatars. No change in your code is needed.",
+    },
     { version: "0.3.0", notes: "ConversationFiles shows the files of a message." },
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },

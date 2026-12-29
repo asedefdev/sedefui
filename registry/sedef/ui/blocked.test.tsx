@@ -120,6 +120,17 @@ test("when the block ends, the same button works in place and nothing says that 
   expect(onSubmit).toHaveBeenCalledOnce()
   expect(popup()).toBeNull()
 })
+test("a button that its own press has blocked opens the reason on hover, too", async () => {
+  const onSubmit = (event: React.FormEvent) => event.preventDefault()
+  const screen = await render(example(false, { onSubmit }))
+  await button().click()
+  await screen.rerender(example(true, { onSubmit }))
+  await userEvent.hover(page.getByRole("textbox"))
+  await userEvent.hover(button())
+  await expect.poll(popup).not.toBeNull()
+  await userEvent.hover(page.getByRole("textbox"))
+  await expect.poll(popup).toBeNull()
+})
 test("a section says what is missing under a heading", async () => {
   await render(
     <BlockedSection title="Faturalar kapalı">

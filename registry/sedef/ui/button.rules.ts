@@ -5,7 +5,7 @@ export default defineItem({
   title: "Button",
   kind: "component",
   group: "Input",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary: "Starts an action: save, send, delete, open.",
   keywords: ["cta", "submit", "action", "icon button"],
@@ -163,6 +163,10 @@ export function DeleteButton({ remove }: { remove: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "A finger may land a little above or below it, so it can be reached in every density.",
+    },
     { version: "0.2.0", notes: "Secondary and destructive are quiet, and red is only in the icon. New: ButtonGroup." },
     { version: "0.1.0", notes: "First version." },
   ],

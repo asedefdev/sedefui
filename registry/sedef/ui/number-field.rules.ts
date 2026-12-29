@@ -14,8 +14,6 @@ export default defineItem({
     "stepper",
     "spinner",
     "spinbutton",
-    "slider",
-    "range slider",
     "currency",
     "money",
     "amount",

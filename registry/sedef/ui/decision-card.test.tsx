@@ -13,6 +13,11 @@ import {
   DecisionChange,
   DecisionChanges,
   DecisionContent,
+  DecisionDetails,
+  DecisionFact,
+  DecisionFacts,
+  DecisionItem,
+  DecisionNote,
   DecisionOptions,
   DecisionOutcome,
   DecisionPicture,
@@ -169,6 +174,7 @@ function Scoped() {
   )
 }
 test("while the scope is on, how to undo it is shown beside it, and nothing moves", async () => {
+  await page.viewport(1000, 700)
   await render(<Scoped />)
   const scope = page.getByRole("checkbox", { name: "Bu konuşmada bir daha sorma" })
   await expect.element(scope).not.toBeChecked()
@@ -178,7 +184,9 @@ test("while the scope is on, how to undo it is shown beside it, and nothing move
   await expect.element(scope).toBeChecked()
   await expect.element(page.getByText("Ayarlardan geri alabilirsiniz.")).toBeVisible()
   await expect.element(scope).toHaveAccessibleDescription("Ayarlardan geri alabilirsiniz.")
+  await settle()
   expect(height()).toBe(before)
+  await page.viewport(1280, 720)
 })
 
 const options = [
@@ -596,4 +604,194 @@ test("the chosen answer lies on the plate, and nothing dims it", async () => {
     await unmount()
   }
   setTheme("light")
+})
+
+/** A small picture that is always there. */
+const thermos =
+  "data:image/svg+xml," +
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8"/></svg>')
+interface OrderProps {
+  state?: DecisionState
+  picture?: string
+  onConfirm?: () => void
+}
+const Order = ({ state = "waiting", picture = thermos, onConfirm = () => {} }: OrderProps) => (
+  <DecisionCard kind="approve" state={state} compact openLabel="Kartı aç" closeLabel="Kartı kapat">
+    <DecisionAgent topic="Alışveriş" topicIcon={<svg data-testid="topic" />}>
+      Desk
+    </DecisionAgent>
+    <DecisionTitle>Siparişi vereyim mi?</DecisionTitle>
+    <DecisionItem picture={picture} icon={<svg data-testid="instead" />} detail="Beyaz, 710 ml">
+      Termos
+    </DecisionItem>
+    <DecisionFacts>
+      <DecisionFact name="Toplam" strong>
+        1.761,57 TL
+      </DecisionFact>
+      <DecisionFact name="Teslimat">Yarın</DecisionFact>
+    </DecisionFacts>
+    <DecisionNote>Bu sipariş geri alınamaz.</DecisionNote>
+    <DecisionDetails source="magaza.ornek.com.tr" label="Ayrıntılar" closeLabel="Kapat">
+      <p>Formun tamamı</p>
+    </DecisionDetails>
+    <DecisionActions
+      large
+      danger
+      confirmLabel="Siparişi ver"
+      onConfirm={onConfirm}
+      declineLabel="Vazgeç"
+      onDecline={onConfirm}
+    />
+    <DecisionOutcome aside="Termos" time="14.02">
+      {state === "waiting" ? null : "Sipariş verildi"}
+    </DecisionOutcome>
+  </DecisionCard>
+)
+function LiveOrder() {
+  const [state, setState] = React.useState<DecisionState>("waiting")
+  return <Order state={state} onConfirm={() => setState("approved")} />
+}
+
+test("a compact card becomes one line once it is decided, and keeps the focus", async () => {
+  await render(<LiveOrder />)
+  const before = height()
+  await button("Siparişi ver").click()
+  await settle()
+  expect(height()).toBeLessThan(before / 3)
+  await expect.element(page.getByText("Sipariş verildi")).toBeVisible()
+  await expect.element(page.getByText("14.02")).toBeVisible()
+  await expect.element(page.getByText("Beyaz, 710 ml")).not.toBeVisible()
+  // The card still has its name.
+  await expect.element(page.getByRole("group", { name: "Siparişi vereyim mi?" })).toBeVisible()
+  const line = button("Kartı aç")
+  await expect.element(line).toHaveFocus()
+  await expect.element(line).toHaveAccessibleDescription("Siparişi vereyim mi?")
+})
+test("a picture in a folded card is loaded once the card is opened", async () => {
+  // Nobody has this address. Asking for it is enough to see it.
+  const picture = `${location.origin}/thermos-${crypto.randomUUID()}.png`
+  const isAsked = () => performance.getEntriesByName(picture).length > 0
+  await render(<Order state="approved" picture={picture} />)
+  await settle()
+  await new Promise((done) => setTimeout(done, 300))
+  expect(isAsked()).toBe(false)
+  await button("Kartı aç").click()
+  await expect.poll(isAsked).toBe(true)
+})
+test("the line opens the card below it, stays in its place and closes it again", async () => {
+  await render(<Order state="approved" />)
+  await settle()
+  const mark = () => slot("decision-outcome").getBoundingClientRect()
+  const [folded, place] = [height(), mark()]
+  await button("Kartı aç").click()
+  await settle()
+  expect(height()).toBeGreaterThan(folded * 3)
+  expect(mark().top).toBeCloseTo(place.top, 0)
+  expect(mark().left).toBeCloseTo(place.left, 0)
+  await expect.element(page.getByText("Beyaz, 710 ml")).toBeVisible()
+  await expect.element(page.getByRole("button", { name: "Siparişi ver" })).not.toBeInTheDocument()
+  await expect.element(button("Kartı kapat")).toHaveAttribute("aria-expanded", "true")
+  await userEvent.keyboard("{Enter}")
+  await settle()
+  expect(height()).toBeCloseTo(folded, 0)
+  await expect.element(button("Kartı aç")).toHaveFocus()
+})
+test("it glides to its line, and nothing looks out of it meanwhile", async () => {
+  await render(<LiveOrder />)
+  const before = height()
+  slot("decision-actions").querySelectorAll("button")[1]!.click()
+  await new Promise((done) => setTimeout(done, 60))
+  expect(height()).toBeLessThan(before)
+  expect(height()).toBeGreaterThan(before / 4)
+  expect(getComputedStyle(slot("decision-card")).overflow).toBe("clip")
+})
+test("what failed is no line, because the person can try again", async () => {
+  await render(<Order state="failed" />)
+  await expect.element(button("Siparişi ver")).toBeVisible()
+  await expect.element(button("Kartı aç")).not.toBeInTheDocument()
+})
+test("the details stay open when the decision comes from elsewhere, and give the focus to the line", async () => {
+  const screen = await render(<Order />)
+  await page.getByRole("button", { name: /Ayrıntılar/ }).click()
+  await expect.element(page.getByRole("dialog", { name: "Ayrıntılar" })).toBeVisible()
+  await screen.rerender(<Order state="approved" />)
+  await settle()
+  await expect.element(page.getByText("Formun tamamı")).toBeVisible()
+  await button("Kapat").click()
+  await expect.element(button("Kartı aç")).toHaveFocus()
+})
+test("a picture that cannot be loaded gives its place to the icon", async () => {
+  const screen = await render(<Order />)
+  await expect.element(page.getByTestId("instead")).not.toBeInTheDocument()
+  const size = slot("decision-item").firstElementChild!.getBoundingClientRect()
+  await screen.rerender(<Order picture="data:image/png;base64,AAAA" />)
+  await expect.element(page.getByTestId("instead")).toBeInTheDocument()
+  const instead = slot("decision-item").firstElementChild!.getBoundingClientRect()
+  expect([instead.width, instead.height]).toEqual([size.width, size.height])
+})
+test("the fact that decides stands last, and a long one stays inside the card", async () => {
+  await page.viewport(320, 700)
+  await render(
+    <DecisionCard kind="approve" state="waiting">
+      <DecisionTitle>Göndereyim mi?</DecisionTitle>
+      <DecisionFacts>
+        <DecisionFact name="Toplam" strong>
+          1.761,57 TL
+        </DecisionFact>
+        <DecisionFact name="Uluslararası-gönderi-takip-numarası-ve-açıklaması">{"9".repeat(60)}</DecisionFact>
+      </DecisionFacts>
+      <DecisionDetails source={`${"cok-uzun-".repeat(8)}adres.ornek.com`} label="Ayrıntılar" closeLabel="Kapat">
+        x
+      </DecisionDetails>
+    </DecisionCard>,
+  )
+  const [strong, long] = [...document.querySelectorAll("[data-slot=decision-fact]")].map((one) =>
+    one.getBoundingClientRect(),
+  )
+  expect(strong!.top).toBeGreaterThanOrEqual(long!.bottom)
+  const card = slot("decision-card")
+  expect(card.scrollWidth).toBeLessThanOrEqual(card.clientWidth)
+  // The end of the address can be read.
+  const source = slot("decision-details").querySelector("bdi")!
+  expect(source.scrollWidth).toBeLessThanOrEqual(source.clientWidth + 1)
+  await page.viewport(1280, 720)
+})
+test("large buttons stand apart, and the one that confirms is wider", async () => {
+  await render(<Order />)
+  const [no, yes] = [...slot("decision-actions").querySelectorAll("button")].map((one) => one.getBoundingClientRect())
+  expect(yes!.width).toBeGreaterThan(no!.width)
+  expect(yes!.left).toBeGreaterThan(no!.right)
+  expect(yes!.height).toBeGreaterThanOrEqual(44)
+})
+test("a hint that has no room beside the words takes none until it is shown", async () => {
+  await page.viewport(320, 700)
+  const { container } = await render(<Scoped />)
+  const label = container.querySelector("[data-slot=decision-scope] label")!
+  expect(slot("decision-scope").offsetHeight).toBeCloseTo(label.getBoundingClientRect().height, 0)
+  await page.getByText("Bu konuşmada bir daha sorma").click()
+  await settle()
+  expect(slot("decision-scope").offsetHeight).toBeGreaterThan(label.getBoundingClientRect().height + 10)
+  await page.viewport(1280, 720)
+})
+test.each(["light", "dark"])("the parts of a card in a conversation are accessible in %s", async (theme) => {
+  setTheme(theme)
+  await render(
+    <>
+      <Order />
+      <Order state="approved" />
+      <DecisionContent label="Mesaj" moreLabel="Devamı" bubble>
+        Yarın görüşürüz.
+      </DecisionContent>
+      <DecisionItem date={{ month: "Oca", day: "14" }} detail="10.30">
+        Diş hekimi
+      </DecisionItem>
+      <DecisionItem icon={<svg />} tone="danger">
+        Eski dosyalar
+      </DecisionItem>
+      <DecisionNote tone="danger">Silinen geri gelmez.</DecisionNote>
+    </>,
+  )
+  await button("Kartı aç").click()
+  await settle()
+  await expectNoAxeViolations(document.body)
 })

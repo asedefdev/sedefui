@@ -12,3 +12,20 @@ export function splitName(name: string): [name: string, ending: string] {
   const dot = name.lastIndexOf(".")
   return dot > 0 ? [name.slice(0, dot), name.slice(dot)] : [name, ""]
 }
+
+/** Reads the accept attribute the way a browser does, because a dropped file does not pass through it. */
+export function accepts(accept: string | undefined, file: File) {
+  if (!accept) return true
+  const [name, type] = [file.name.toLowerCase(), file.type.toLowerCase()]
+  return accept
+    .toLowerCase()
+    .split(",")
+    .map((rule) => rule.trim())
+    .some((rule) =>
+      rule.startsWith(".")
+        ? name.endsWith(rule)
+        : rule.endsWith("/*")
+          ? type.startsWith(rule.slice(0, -1))
+          : rule !== "" && type === rule,
+    )
+}

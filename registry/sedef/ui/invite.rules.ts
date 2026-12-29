@@ -5,7 +5,7 @@ export default defineItem({
   title: "Invite",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "An invitation as one sentence over the names that were pasted: who, as what, and for how long. It finds slips, guests and those who are in already, and then shows everybody on their way in.",
@@ -108,5 +108,8 @@ export function TeamInvite({ labels }: { labels: InviteLabels }) {
     unavailable:
       "Whoever comes in is up to a person. An agent can hand addresses to the app, which puts them into the field, and never sends an invitation itself.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "A long text that holds no address no longer stops the page when it is pasted." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

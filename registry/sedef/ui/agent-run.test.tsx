@@ -147,6 +147,27 @@ test("pauses and resumes with one button that keeps its place, and cannot be pre
   await view.rerender(<Example state="done" onPause={pause} onResume={resume} />)
   expect(document.querySelector("button[aria-label=Durdur]")!.hasAttribute("inert")).toBe(true)
 })
+test("work that cannot be held in the middle has only a button that ends it", async () => {
+  const stop = vi.fn()
+  const run = (state: AgentRunState) => (
+    <AgentRun
+      label="Hatırlatmalar"
+      steps={plan}
+      state={state}
+      stateLabel="…"
+      labels={{ ...labels, stop: "Bitir" }}
+      onStop={stop}
+    />
+  )
+  const screen = await render(run("working"))
+  await expect.element(page.getByRole("button", { name: "Durdur" })).not.toBeInTheDocument()
+  await page.getByRole("button", { name: "Bitir" }).click()
+  expect(stop).toHaveBeenCalledOnce()
+  await screen.rerender(run("waiting"))
+  await expect.element(page.getByRole("button", { name: "Bitir" })).toBeVisible()
+  await screen.rerender(run("done"))
+  await expect.element(page.getByRole("button", { name: "Bitir" })).toHaveAttribute("inert")
+})
 test("a click on a step that is over opens what it did", async () => {
   await render(<Example />)
   const step = page.getByRole("button", { name: "Bul" })

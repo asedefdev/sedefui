@@ -43,7 +43,7 @@ npx sedefui@latest add button
   <img src="brand/pictures/report-light.png" alt="A form for a report: the agent suggests a value and says why, and beside it says back in one sentence what it will do.">
 </picture>
 
-There are 83 components and eight whole screens. 61 of the components and two of the screens are free, under the MIT license, together with the theme, the rules, the checker and the MCP server. The rest belong to Sedef UI Pro. Their rules are here too, so that people and agents know what there is, but their source is not. A free component never needs a pro one.
+There are 225 components and 48 whole screens. 123 of the components and seven of the screens are free, under the MIT license, together with the theme, the rules, the checker and the MCP server. The rest belong to Sedef UI Pro. Their rules are here too, so that people and agents know what there is, but their source is not. A free component never needs a pro one.
 
 ## Use the components
 

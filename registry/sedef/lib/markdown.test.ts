@@ -149,3 +149,33 @@ test("a long line does not take long", () => {
   }
   expect(performance.now() - start).toBeLessThan(1500)
 })
+
+test("two signs hold code with one in it", () => {
+  expect(pieces("Run ``a`` now")).toEqual([{ text: "Run " }, { text: "a", code: true }, { text: " now" }])
+  expect(pieces("`` `x` ``, ``a`b``")).toEqual([
+    { text: "`x`", code: true },
+    { text: ", " },
+    { text: "a`b", code: true },
+  ])
+  // Signs that do not close are only signs.
+  expect(pieces("a ``b` c")).toEqual(words("a ``b` c"))
+  expect(pieces("`**x**` and `[y](z)`")).toEqual([
+    { text: "**x**", code: true },
+    { text: " and " },
+    { text: "[y](z)", code: true },
+  ])
+})
+test("code in two signs is whole while it is written", () => {
+  expect(readable("Run ``a b")).toBe("Run ``a``")
+  expect(readable("Run ``a`b c")).toBe("Run ``a`b``")
+  expect(readable("Run ``a` ")).toBe("Run ``a``")
+  expect(readable("Run ``a`` now ")).toBe("Run ``a`` now")
+  expect(readable("Run `a b")).toBe("Run `a`")
+  expect(readable("Run `` ")).toBe("Run")
+})
+test("a long text without spaces can be read while it is written", () => {
+  const start = performance.now()
+  readable(`${"a".repeat(100_000)} and more`)
+  readable("[](".repeat(30_000))
+  expect(performance.now() - start).toBeLessThan(1000)
+})

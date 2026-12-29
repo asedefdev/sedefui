@@ -5,13 +5,23 @@ export default defineItem({
   title: "File Upload",
   kind: "component",
   group: "Input",
-  version: "0.2.1",
+  version: "0.3.0",
   tier: "free",
   summary: "Takes files by choosing or dropping, sorts out those that do not fit, and shows how each one is doing.",
-  keywords: ["dropzone", "drag and drop", "attachment", "file picker", "upload progress"],
+  keywords: [
+    "dropzone",
+    "drag and drop",
+    "attachment",
+    "file picker",
+    "upload progress",
+    "image picker",
+    "profile picture",
+    "avatar upload",
+  ],
   useWhen: [
     "The user adds documents or images to a record.",
     "Several files travel at once, and some of them may fail.",
+    "One picture stands for a person, an agent or a product, and is shown before it is saved. Use FileUploadPicture.",
   ],
   avoidWhen: [
     { when: "The user picks a file that is already in the app.", use: "Combobox, or Command for many files." },
@@ -34,13 +44,26 @@ export default defineItem({
       description:
         "One file with its size, status and progress. Needs a statusLabel and the user's locale. onRemove and onRetry add buttons, with their texts.",
     },
+    {
+      name: "FileUploadPicture",
+      description:
+        "One picture: what there is, and the ways to another one. It is chosen, dropped or pasted. Belongs in a FileUpload with maxFiles={1}.",
+    },
   ],
-  variants: [],
+  variants: [
+    {
+      prop: "shape",
+      value: "square | round | tile",
+      meaning: "Of FileUploadPicture: round for a person and tile for an agent, as an Avatar cuts them.",
+    },
+    { prop: "busy", value: "true", meaning: "Of FileUploadPicture: it is being sent. Light passes over it." },
+  ],
   accessibility: [
     "Say the limits in the area before the user picks a file: types, size and number.",
     "Say why a file was turned away in a FieldError or a Toast. The user must not have to guess.",
     'Name the file in removeLabel, such as "Remove contract.pdf".',
     'In error, say what the user can do. "Failed" is not enough.',
+    "FileUploadPicture says by itself when a file cannot be read as a picture. Type and size come from onReject, so say those in error.",
   ],
   examples: [
     {
@@ -67,6 +90,43 @@ export function Documents({ files, send, remove }: { files: UploadFile[]; send: 
 }`,
     },
     {
+      title: "The picture of a person",
+      kind: "good",
+      code: `import * as React from "react"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { FileUpload, FileUploadPicture } from "@/components/ui/file-upload"
+
+const words = { type: "Only pictures fit here.", size: "It is larger than 5 MB.", count: "Choose a single picture." }
+
+export function Portrait({ initials, onChange }: { initials: string; onChange: (file?: File) => void }) {
+  const [src, setSrc] = React.useState<string>()
+  const [error, setError] = React.useState<string>()
+  const show = (file?: File) => {
+    if (src) URL.revokeObjectURL(src)
+    setSrc(file && URL.createObjectURL(file))
+    setError(undefined)
+    onChange(file)
+  }
+  return (
+    <FileUpload accept="image/*" maxSize={5_000_000} maxFiles={1} onSelect={([file]) => show(file)} onReject={([one]) => setError(words[one!.reason])}>
+      <FileUploadPicture
+        label="Your picture"
+        shape="round"
+        src={src}
+        fallback={<Avatar><AvatarFallback>{initials}</AvatarFallback></Avatar>}
+        chooseLabel="Choose a picture"
+        changeLabel="Change"
+        removeLabel="Remove"
+        onRemove={() => show()}
+        brokenLabel="This picture cannot be read. Choose another one."
+        hint="PNG or JPG, up to 5 MB"
+        error={error}
+      />
+    </FileUpload>
+  )
+}`,
+    },
+    {
       title: "A raw file input",
       kind: "bad",
       violates: "no-raw-element",
@@ -81,6 +141,11 @@ export function Documents({ files, send, remove }: { files: UploadFile[]; send: 
   lib: ["files"],
   screen: { unavailable: "Files come from the user's device, so the app itself asks for them." },
   changelog: [
+    {
+      version: "0.3.0",
+      notes:
+        "FileUploadPicture takes one picture and shows it before it is saved. It can be chosen, dropped or pasted, and says so when it cannot be read.",
+    },
     {
       version: "0.2.1",
       notes:

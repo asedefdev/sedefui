@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarGroup, avatarTones } from "@/registry/sedef/ui/avatar"
+import { Avatar, AvatarFallback, AvatarGroup, AvatarTeam, avatarTones } from "@/registry/sedef/ui/avatar"
 
 const cuts = [1, 2, 3, 4, 5, 6, 7, 8] as const
 
@@ -45,6 +45,37 @@ export function AvatarStates({ long }: { long: boolean }) {
           </Avatar>
         </AvatarGroup>
       </div>
+      <div className="flex flex-wrap items-center gap-3">
+        {(["sm", "default", "lg", "xl"] as const).map((size) => (
+          <Avatar key={size} size={size}>
+            <AvatarFallback>{long ? "ŞÇ" : "AY"}</AvatarFallback>
+          </Avatar>
+        ))}
+        {(["sm", "default", "lg", "xl"] as const).map((size) => (
+          <Avatar key={size} kind="agent" tone="sea" cut={3} size={size}>
+            <AvatarFallback>{letters[0]}</AvatarFallback>
+          </Avatar>
+        ))}
+      </div>
+      {(["default", "lg", "xl"] as const).map((size) => (
+        <div key={size} className="flex flex-wrap items-center gap-4">
+          {[1, 2, 3, 4].map((count) => (
+            <AvatarTeam key={count} size={size}>
+              {avatarTones.slice(0, count).map((tone, index) =>
+                index === 1 ? (
+                  <Avatar key={tone}>
+                    <AvatarFallback>{long ? "ŞÇ" : "AY"}</AvatarFallback>
+                  </Avatar>
+                ) : (
+                  <Avatar key={tone} kind="agent" tone={avatarTones[index * 2]!} cut={cuts[index]!}>
+                    <AvatarFallback>{letters[index]}</AvatarFallback>
+                  </Avatar>
+                ),
+              )}
+            </AvatarTeam>
+          ))}
+        </div>
+      ))}
     </div>
   )
 }

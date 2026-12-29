@@ -17,13 +17,17 @@ const guides = [
 ]
 const customers = ["README.md", "packages/sedefui/README.md"]
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+/** Small numbers are written as words. */
+const inWords = (count: number) => words[count] ?? `${count}`
 
 test("the numbers in the guides are true", () => {
   const components = loadCatalog().filter(({ kind }) => kind === "component")
   const free = <T extends { tier: string }>(all: T[]) => all.filter(({ tier }) => tier === "free").length
   const readme = read("README.md")
-  expect(readme).toContain(`There are ${components.length} components and ${words[screens.length]} whole screens.`)
-  expect(readme).toContain(`${free(components)} of the components and ${words[free(screens)]} of the screens are free`)
+  expect(readme).toContain(`There are ${components.length} components and ${inWords(screens.length)} whole screens.`)
+  expect(readme).toContain(
+    `${free(components)} of the components and ${inWords(free(screens))} of the screens are free`,
+  )
   expect(read("CHANGELOG.md")).toContain(`${components.length} components, the theme`)
   expect(read("CHANGELOG.md")).toContain(`finds ${Object.keys(checks).length} kinds of mistakes`)
 })

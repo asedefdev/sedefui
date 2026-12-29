@@ -67,10 +67,10 @@ test.each([
   ["countdown", "time-left"],
   ["recurrence", "repeat"],
   ["number input", "number-field"],
-  ["slider", "number-field"],
+  ["slider", "slider"],
   ["quarter", "month-picker"],
   ["stars", "rating"],
-  ["tags", "values-input"],
+  ["tags", "tag-list"],
   ["notification center", "inbox"],
   ["snooze", "inbox"],
   ["inline comments", "comments"],
@@ -111,7 +111,7 @@ test("search ignores words that say nothing", async () => {
   expect((await call("search", { query: "the one for this" })).structuredContent).toEqual({ items: [] })
 })
 test("search without a match returns no items and says what exists", async () => {
-  const result = await call("search", { query: "carousel" })
+  const result = await call("search", { query: "hologram" })
   expect(result.structuredContent).toEqual({ items: [] })
   expect(text(result)).toContain("dialog")
 })

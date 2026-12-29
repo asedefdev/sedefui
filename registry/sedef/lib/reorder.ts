@@ -10,6 +10,8 @@ interface Options {
   parts: (id: string) => HTMLElement[]
   /** id takes the place of target. */
   onMove: (id: string, target: string) => void
+  /** While it is dragged, whose place it would take now. Nothing when it would go back. Use it to say what comes of it before the drop. */
+  onOver?: (id: string, target: string | undefined) => void
   /** Changes when they get other places for another reason. They slide there too. null while their places are not final. */
   layout?: string | null
 }
@@ -27,8 +29,8 @@ const scrolls = (element: HTMLElement, axis: "x" | "y") =>
  * Drag and drop within one row or one list. What is dragged follows the pointer, the others make room, and Escape puts everything back.
  * Call start on pointer down. The dragged elements carry data-dragging. Offer the keyboard another way.
  */
-export function useReorder({ ids, axis, parts, onMove, layout = "" }: Options) {
-  const latest = React.useRef({ ids, parts, onMove })
+export function useReorder({ ids, axis, parts, onMove, onOver, layout = "" }: Options) {
+  const latest = React.useRef({ ids, parts, onMove, onOver })
   const places = React.useRef(new Map<string, number>())
   /** Where the drop left them, while the new order is on its way. */
   const dropped = React.useRef<{ id: string; from: Map<string, number> }>(undefined)
@@ -80,7 +82,7 @@ export function useReorder({ ids, axis, parts, onMove, layout = "" }: Options) {
   const remember = () => look(true)
 
   React.useLayoutEffect(() => {
-    latest.current = { ids, parts, onMove }
+    latest.current = { ids, parts, onMove, onOver }
   })
   React.useLayoutEffect(() => {
     if (layout === null) return
@@ -157,10 +159,12 @@ export function useReorder({ ids, axis, parts, onMove, layout = "" }: Options) {
           last.start + last.size - own.start - own.size,
         )
         const [start, end] = [own.start + by, own.start + by + own.size]
+        const was = to
         const middle = (one: { start: number; size: number }) => one.start + one.size / 2
         to = from
         while (to < boxes.length - 1 && to >= from && end > middle(boxes[to + 1]!)) to++
         while (to > 0 && to <= from && start < middle(boxes[to - 1]!)) to--
+        if (to !== was) latest.current.onOver?.(id, to === from ? undefined : boxes[to]!.id)
         boxes.forEach((one, index) => {
           const away = index > from && index <= to ? -step : index < from && index >= to ? step : 0
           for (const element of one.elements) move(element, one === own ? by : away)
@@ -184,6 +188,7 @@ export function useReorder({ ids, axis, parts, onMove, layout = "" }: Options) {
         cancelAnimationFrame(frame)
         holder.style.cursor = ""
         const goal = boxes[cancelled ? from : to]!
+        if (to !== from) latest.current.onOver?.(id, undefined)
         const ended = { id, from: new Map(boxes.map((one) => [one.id, one.start + shift(one.elements[0]!)])) }
         for (const { elements } of boxes)
           for (const element of elements) {

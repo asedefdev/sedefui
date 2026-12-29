@@ -157,9 +157,19 @@ test("no prop lets an agent write code or styles", () => {
 test("the catalog lists items by group, foundation first", () => {
   const groups = rules.map((rule) => rule.group)
   expect([...new Set(groups)]).toEqual(
-    ["Foundation", "Agent", "Input", "Overlay", "Navigation", "Display"].filter((group) =>
-      groups.includes(group as never),
-    ),
+    [
+      "Foundation",
+      "Agent",
+      "Data",
+      "Numbers",
+      "Process",
+      "Trust",
+      "Build",
+      "Input",
+      "Overlay",
+      "Navigation",
+      "Display",
+    ].filter((group) => groups.includes(group as never)),
   )
   expect(rules.every((rule) => rule.group)).toBe(true)
 })
@@ -214,9 +224,13 @@ test("every screen can be installed, with its data and with all that it uses", (
     expect(registryDependencies, name).toEqual(expect.arrayContaining(pieces.map((piece) => `@sedef/${piece}`)))
   }
 })
-test("a screen that ships passes our own checks", async () => {
+test("whatever lands beside the components passes our own checks", async () => {
+  const paths = registry.items.flatMap(({ files }) => files ?? []).map(({ path }) => path)
+  // Its papers are drawings of what other companies have printed, in their colors and not in ours.
   const { findings } = await checkPaths(
-    screens.filter(hasSource).map(({ file }) => `examples/${file}.tsx`),
+    [...new Set(paths)].filter(
+      (path) => path.endsWith(".tsx") && !path.startsWith("registry/sedef/ui/") && !path.endsWith("/review-papers.tsx"),
+    ),
     fileURLToPath(new URL("..", import.meta.url)),
   )
   expect(findings).toEqual([])
@@ -239,7 +253,14 @@ test("whatever is free works without anything that is paid for", () => {
         [...code.matchAll(/components\/ui\/([\w-]+)"/g)].filter((match) => paid.has(`@sedef/${match[1]}`)),
         name,
       ).toEqual([])
-  // A screen with a pro piece in it is pro itself, and one without is free.
-  for (const { name, meta, registryDependencies } of blocks)
-    expect(meta?.tier, name).toBe(registryDependencies!.some((one) => paid.has(one)) ? "pro" : "free")
+  // A screen is a finished page, so it is pro even when all its pieces are free. These are the exceptions.
+  expect(blocks.filter(({ meta }) => meta?.tier === "free").map(({ name }) => name)).toEqual([
+    "screen-report",
+    "screen-sales",
+    "screen-sign-in",
+    "screen-invite",
+    "screen-setup",
+    "screen-maintenance",
+    "screen-no-access",
+  ])
 })

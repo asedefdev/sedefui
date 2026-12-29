@@ -19,10 +19,18 @@ type AvatarProps = StyledProps<AvatarPrimitive.Root.Props> & {
   tone?: AvatarTone
   /** Which part of the star the tile shows. Only with a tone. */
   cut?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-  /** "sm" stands in a line of text. */
-  size?: "default" | "sm"
+  /** "sm" stands in a line of text, "lg" at the head of a card or in a list on a phone, "xl" on a page about one of them. The letters grow with it, also when a className sets another size. */
+  size?: keyof typeof sizes
   /** The agent is at work. Light passes over it until it is done. */
   busy?: boolean
+}
+
+/** All of them follow the density. */
+const sizes = {
+  sm: "size-[calc(var(--mark-size)+0.375rem)]",
+  default: "size-[calc(var(--control-height)-0.25rem)]",
+  lg: "size-[calc(var(--control-height)+0.5rem)]",
+  xl: "size-[calc(var(--control-height)+1.75rem)]",
 }
 
 /** The circle, or the tile of an agent. Pass aria-label with the name when no visible name is beside it. */
@@ -40,8 +48,8 @@ function Avatar({ className, kind = "person", size = "default", tone, cut = 1, b
       role={named ? "img" : undefined}
       aria-hidden={named ? undefined : true}
       className={cn(
-        "group/avatar relative flex shrink-0 overflow-hidden select-none",
-        size === "sm" ? "size-[calc(var(--mark-size)+0.375rem)]" : "size-[calc(var(--control-height)-0.25rem)]",
+        "group/avatar @container-[size] relative flex shrink-0 overflow-hidden select-none",
+        sizes[size],
         // Light passes under the letters, and over a picture.
         kind === "agent"
           ? "nacre-wait facets rounded-[calc(32%*min(1,var(--corner)*2))] has-data-[slot=avatar-image]:after:z-0"
@@ -75,7 +83,9 @@ function AvatarFallback({ className, ...props }: StyledProps<AvatarPrimitive.Fal
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-[inherit] text-xs font-medium group-data-[kind=agent]/avatar:font-semibold group-data-[size=sm]/avatar:text-[0.625rem] group-data-[size=sm]/avatar:leading-none",
+        "flex size-full items-center justify-center rounded-[inherit] text-[length:max(var(--text-xs),44cqi-0.25rem)]/none font-medium group-data-[kind=agent]/avatar:font-semibold group-data-[size=sm]/avatar:text-[length:max(0.625rem,44cqi-0.25rem)]",
+        // In the tile of a team, letters that nobody could read are left out. The tone and the picture remain.
+        "in-data-[slot=avatar-team]:text-[length:46cqi]! @max-[1.2rem]:in-data-[slot=avatar-team]:opacity-0",
         className,
       )}
       {...props}
@@ -102,4 +112,34 @@ function AvatarGroup({ className, ...props }: AvatarGroupProps) {
   )
 }
 
-export { Avatar, AvatarFallback, AvatarGroup, AvatarImage, avatarTones, type AvatarTone }
+/** Each lies in its corner of the tile. Two stand across from each other, so that they are larger, and a third stands in the middle. */
+const team = cn(
+  "grid shrink-0 grid-cols-2 grid-rows-2 *:size-[96%] *:nth-[n+5]:hidden",
+  "*:even:justify-self-end *:nth-[n+3]:self-end",
+  "*:only:col-span-2 *:only:row-span-2 *:only:size-full",
+  "[&:has(>:nth-child(2):last-child)>*]:[grid-area:1/1/3/3] [&:has(>:nth-child(2):last-child)>*]:size-[calc(48%+6%*min(1,var(--corner)*2))] [&:has(>:nth-child(2):last-child)>:last-child]:self-end",
+  "[&>:nth-child(3):last-child]:col-span-2 [&>:nth-child(3):last-child]:w-[48%] [&>:nth-child(3):last-child]:justify-self-center",
+)
+
+type AvatarTeamProps = React.ComponentProps<"span"> & {
+  /** Its name. Leave it out when the name is written beside it, so it is not read twice. */
+  "aria-label"?: string
+  /** As large as an Avatar of the same size. */
+  size?: keyof typeof sizes
+}
+
+/** Up to four Avatars in the place of one, for a room, a team or a group chat. Those after the fourth are not shown. */
+function AvatarTeam({ className, size = "default", ...props }: AvatarTeamProps) {
+  const named = Boolean(props["aria-label"])
+  return (
+    <span
+      data-slot="avatar-team"
+      role={named ? "img" : undefined}
+      aria-hidden={named ? undefined : true}
+      className={cn(team, sizes[size], className)}
+      {...props}
+    />
+  )
+}
+
+export { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AvatarTeam, avatarTones, type AvatarTone }

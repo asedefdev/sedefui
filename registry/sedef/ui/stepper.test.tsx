@@ -152,3 +152,99 @@ test.each(["light", "dark"])("has no axe violations in %s", async (theme) => {
   await settle()
   await expectNoAxeViolations(screen.container)
 })
+
+type Work = "working" | "stopped" | "offline" | "done"
+const long = (state: Work, more: { time?: string; log?: string } = {}) => (
+  <div style={{ width: 320 }}>
+    <Stepper aria-label="Hazırlık" progress="1 / 2" orientation="vertical">
+      <StepperItem
+        state={state}
+        stateLabel={{ working: "Sürüyor", stopped: "Durduruldu", offline: "Bağlantı yok", done: "Bitti" }[state]}
+        {...(more.time ? { time: more.time } : { since: began, locale: "tr-TR" })}
+        details={more.log ?? "14:02 ana sayfa"}
+        detailsLabel="Günlük"
+      >
+        <StepperTitle>Kopya kuruluyor</StepperTitle>
+      </StepperItem>
+      <StepperItem state="upcoming" time="5 dk">
+        <StepperTitle>Karşılaştırılacak</StepperTitle>
+      </StepperItem>
+    </Stepper>
+  </div>
+)
+let began = Date.now()
+const slot = (name: string) => document.querySelector<HTMLElement>(`[data-slot=${name}]`)!
+const light = () => getComputedStyle(slot("stepper-ring"), "::after")
+
+test("light goes round the step that is being done, and stands still without a connection", async () => {
+  const screen = await render(long("working"))
+  await settle()
+  expect(items()[0]!.getAttribute("aria-current")).toBe("step")
+  expect(light().animationPlayState).toBe("running")
+  await screen.rerender(long("offline"))
+  await expect.poll(() => light().animationPlayState).toBe("paused")
+  expect(items()[0]!.getAttribute("aria-current")).toBe("step")
+  await expect.element(page.getByText("Bağlantı yok")).toBeVisible()
+  await screen.rerender(long("done", { time: "4:12" }))
+  await settle()
+  expect(light().opacity).toBe("0")
+  expect(items()[0]!.getAttribute("aria-current")).toBeNull()
+})
+test("the time counts while the step is working, and stays when it is stopped", async () => {
+  began = Date.now() - 3_725_000
+  const screen = await render(long("working"))
+  const time = () => slot("stepper-time").textContent!
+  const first = time()
+  expect(first).toMatch(/^1:02:0\d$/)
+  await expect.poll(time, { timeout: 3000 }).not.toBe(first)
+  await screen.rerender(long("stopped"))
+  await settle()
+  const last = time()
+  await new Promise((done) => setTimeout(done, 1200))
+  expect(time()).toBe(last)
+})
+test("a step with details opens them in place, and a log stays at its end until somebody scrolls", async () => {
+  const lines = (count: number) => Array.from({ length: count }, (_, index) => `satır ${index}`).join("\n")
+  const screen = await render(long("working", { log: lines(60) }))
+  const button = page.getByRole("button", { name: /Kopya kuruluyor.*Günlük/ })
+  await expect.element(button).toHaveAttribute("aria-expanded", "false")
+  const height = items()[0]!.offsetHeight
+  await button.click()
+  await settle()
+  await expect.element(button).toHaveAttribute("aria-expanded", "true")
+  expect(items()[0]!.offsetHeight).toBeGreaterThan(height + 100)
+  const log = page.getByRole("region", { name: "Günlük" }).element()
+  const below = () => log.scrollHeight - log.scrollTop - log.clientHeight
+  expect(below()).toBeLessThan(2)
+  await screen.rerender(long("working", { log: lines(80) }))
+  await expect.poll(below).toBeLessThan(2)
+  log.scrollTop = 0
+  await new Promise(requestAnimationFrame)
+  await screen.rerender(long("working", { log: lines(90) }))
+  await new Promise(requestAnimationFrame)
+  expect(log.scrollTop).toBe(0)
+  // The plate lies under all of it.
+  await settle()
+  expect(document.querySelector<HTMLElement>("[data-under]")!.offsetHeight).toBe(items()[0]!.offsetHeight)
+})
+test("the way to the next step fills when one is done, and times stand one under the other", async () => {
+  const screen = await render(long("working"))
+  const filled = () => getComputedStyle(slot("stepper-way"), "::before").scale
+  expect(filled()).toBe("1 0")
+  await screen.rerender(long("done", { time: "4:12" }))
+  await settle()
+  expect(["1", "none"]).toContain(filled())
+  const ends = [...document.querySelectorAll("[data-slot=stepper-time]")].map(
+    (one) => one.getBoundingClientRect().right,
+  )
+  expect(ends[0]).toBeCloseTo(ends[1]!, 0)
+  const box = slot("stepper")
+  expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+})
+test.each(["light", "dark"])("long work has no axe violations in %s", async (theme) => {
+  setTheme(theme)
+  const screen = await render(long("offline"))
+  await page.getByRole("button").click()
+  await settle()
+  await expectNoAxeViolations(screen.container)
+})

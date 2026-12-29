@@ -69,6 +69,22 @@ test("many tabs scroll sideways instead of widening the page", async () => {
   // A browser scrolls by whole pixels, and a tab may end between two.
   await expect.poll(() => document.activeElement!.getBoundingClientRect().right).toBeLessThan(376)
 })
+test("the plate stays under its tab when the page turns to a language that is read the other way", async () => {
+  const names = ["Content", "Settings and access", "History"]
+  const page = (direction: "ltr" | "rtl") => (
+    <DirectionProvider direction={direction}>
+      <div dir={direction}>
+        <Example names={names} />
+      </div>
+    </DirectionProvider>
+  )
+  const screen = await render(page("ltr"))
+  await settle()
+  await screen.rerender(page("rtl"))
+  await settle()
+  const left = (element: Element) => Math.round(element.getBoundingClientRect().left)
+  expect(left(document.querySelector("[data-slot=tabs-indicator]")!)).toBe(left(tab("Content").element()))
+})
 test.each(["light", "dark"])("has no axe violations in %s", async (theme) => {
   setTheme(theme)
   await render(<Example />)

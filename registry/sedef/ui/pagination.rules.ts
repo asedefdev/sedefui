@@ -5,7 +5,7 @@ export default defineItem({
   title: "Pagination",
   kind: "component",
   group: "Navigation",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary: "Moves between the pages of a long list.",
   keywords: ["pager", "page numbers", "next page", "previous page", "paging"],
@@ -88,6 +88,7 @@ export function MemberPages({ go }: { go: (step: number) => void }) {
   registryDependencies: ["theme", "button", "rolling-number"],
   screen: { unavailable: "Data Table brings its own." },
   changelog: [
+    { version: "0.2.1", notes: "With 11 to 25 pages, all round numbers are named along the way of PaginationTrack." },
     {
       version: "0.2.0",
       notes: "The pages lie on one bed and a plate goes along. New: PaginationTrack for many pages.",

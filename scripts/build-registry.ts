@@ -9,7 +9,19 @@ import { type CssRules, fonts, radiusScale, themeRules, tokens } from "../regist
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 
-const groups: ItemGroup[] = ["Foundation", "Agent", "Input", "Overlay", "Navigation", "Display"]
+const groups: ItemGroup[] = [
+  "Foundation",
+  "Agent",
+  "Data",
+  "Numbers",
+  "Process",
+  "Trust",
+  "Build",
+  "Input",
+  "Overlay",
+  "Navigation",
+  "Display",
+]
 
 /** Reads every *.rules.ts file, by group and then by name. */
 export async function readRules(): Promise<ItemRules[]> {
@@ -103,6 +115,15 @@ const themeItem = ({ name, title, summary }: (typeof sampleThemes)[number]): Reg
 
 const importsOf = (source: string) => [...source.matchAll(/from "([^"]+)"/g)].map((match) => match[1]!)
 
+/** The files that come with the theme and with these components. */
+const broughtBy = (items: string[], rules: ItemRules[]) =>
+  new Set([
+    ...themeFields.files.map(({ path }) => path),
+    ...items
+      .flatMap((item) => rules.find((rule) => rule.name === item)?.lib ?? [])
+      .map((lib) => `registry/sedef/${libFile(lib)}`),
+  ])
+
 /** A screen with its data. It is the same code that the site shows, so what is installed is what was seen. */
 export function screenItem({ name, title, tier, summary, file }: Screen, rules: ItemRules[]): RegistryItem {
   const folder = "examples"
@@ -120,16 +141,24 @@ export function screenItem({ name, title, tier, summary, file }: Screen, rules: 
     }
   const under = (place: string) =>
     [...imports].filter((from) => from.startsWith(place)).map((from) => from.slice(place.length))
+  const pathOf = (lib: string) => `registry/sedef/${libFile(lib)}`
+  // Whatever no item brings comes with the screen, and so does what that needs itself.
+  const seen = new Set<string>()
+  for (let next = under("@/registry/sedef/lib/"); next.length > 0; next = under("@/registry/sedef/lib/")) {
+    const fresh = next.filter(
+      (lib) => !seen.has(lib) && !broughtBy(under("@/registry/sedef/ui/"), rules).has(pathOf(lib)),
+    )
+    if (fresh.length === 0) break
+    for (const lib of fresh) {
+      seen.add(lib)
+      for (const from of importsOf(readFileSync(root + pathOf(lib), "utf8")))
+        imports.add(from.startsWith("./") ? `@/registry/sedef/lib/${from.slice(2)}` : from)
+    }
+  }
   const items = ["theme", ...under("@/registry/sedef/ui/").sort()]
-  // Whatever no item brings comes with the screen.
-  const brought = new Set([
-    ...themeFields.files.map(({ path }) => path),
-    ...items
-      .flatMap((item) => rules.find((rule) => rule.name === item)?.lib ?? [])
-      .map((lib) => `registry/sedef/${libFile(lib)}`),
-  ])
-  const own = under("@/registry/sedef/lib/")
-    .map((lib) => `registry/sedef/${libFile(lib)}`)
+  const brought = broughtBy(items, rules)
+  const own = [...seen]
+    .map(pathOf)
     .filter((path) => !brought.has(path))
     .sort()
   return {

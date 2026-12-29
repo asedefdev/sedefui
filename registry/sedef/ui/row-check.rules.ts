@@ -4,8 +4,8 @@ export default defineItem({
   name: "row-check",
   title: "Row Check",
   kind: "component",
-  group: "Agent",
-  version: "0.1.0",
+  group: "Data",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Out of a whole file only the rows that need a person, as one question for all rows that share it. Both answers stand side by side in every row before one is chosen.",
@@ -111,5 +111,8 @@ export function PriceRows({ questions, labels }: { questions: CheckQuestion[]; l
     unavailable:
       "The rows belong to a file in the app. An agent hands its questions to the app, which shows them here, and never answers them itself.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone the question has the whole width to itself." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

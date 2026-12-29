@@ -47,7 +47,7 @@ export function readTime(typed: string) {
     .replace("م", "pm")
     .replace(/([ap])\.m\.?$/, "$1m")
   const [, first, second, half] =
-    /^(\d{1,2})[^\da-z]*(\d{2})?\s*(am|pm)?$/.exec(text) ?? /^(\d)(\d{2})\s*(am|pm)?$/.exec(text) ?? []
+    /^(\d{1,2})(?:[^\da-z]*(\d{2})\s*|[^\da-z]*)(am|pm)?$/.exec(text) ?? /^(\d)(\d{2})\s*(am|pm)?$/.exec(text) ?? []
   if (!first) return undefined
   const hour = half ? (Number(first) % 12) + (half === "pm" ? 12 : 0) : Number(first)
   const minute = Number(second ?? 0)
@@ -81,13 +81,15 @@ export function sayTime(minute: number, locale: string) {
 export const sayRange = (from: number, to: number, locale: string) =>
   `${sayTime(from, locale)} – ${sayTime(to, locale)}`
 /** Such as "1 hr 30 min" or "2 days 4 hr". A number and its unit stay on one line. */
-export function sayLength(minutes: number, locale: string) {
+export function sayLength(length: number, locale: string) {
+  // First to whole minutes, or 59.7 of them would be "60 min".
+  const minutes = Math.round(length)
   const unit = (value: number, unit: string) =>
     clean(new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "short" }).format(value)).replace(
       " ",
       "\u00a0",
     )
-  const [days, hours, rest] = [Math.floor(minutes / 1440), Math.floor((minutes % 1440) / 60), Math.round(minutes % 60)]
+  const [days, hours, rest] = [Math.floor(minutes / 1440), Math.floor((minutes % 1440) / 60), minutes % 60]
   const said = [
     days > 0 && unit(days, "day"),
     hours > 0 && unit(hours, "hour"),

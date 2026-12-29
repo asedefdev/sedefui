@@ -24,12 +24,14 @@ const controls = new Set([
   "MonthPicker",
   "NumberField",
   "Rating",
+  "Slider",
   "TimeField",
+  "ToggleGroup",
   "ValuesInput",
 ])
 const groups = new Set(["Field", "FieldItem", "FieldSet"])
 /** Groups of choices, which take their name from the legend of a FieldSet. */
-const namedByLegend = new Set(["RadioGroup", "Rating", "SegmentedControl"])
+const namedByLegend = new Set(["RadioGroup", "Rating", "SegmentedControl", "ToggleGroup"])
 /** The part that ties a control or a label to its counterpart. A choice belongs to its FieldItem, not to the group. */
 const groupOf = (element: Element) => [...ancestors(element)].find((outer) => groups.has(outer.sedef ?? ""))
 
@@ -62,6 +64,8 @@ export const fieldLabel: Check = ({ code, elements }) => {
       )
     )
       continue
+    // The title of a Setting names the control in it.
+    if (around.some((element) => element.sedef === "Setting" && hasValue(element, "title"))) continue
     const field = groupOf(input)
     const isName = (element: Element) =>
       element.sedef === "FieldLabel" || (element.sedef === "FieldLegend" && namedByLegend.has(input.sedef!))

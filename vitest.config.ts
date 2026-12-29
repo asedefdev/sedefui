@@ -17,23 +17,30 @@ const baseUi = [
   "checkbox-group",
   "collapsible",
   "combobox",
+  "context-menu",
   "dialog",
   "field",
   "fieldset",
   "input",
   "menu",
   "number-field",
+  "otp-field",
+  "password-field",
   "popover",
   "preview-card",
   "progress",
   "radio",
   "direction-provider",
   "radio-group",
+  "scroll-area",
   "select",
+  "separator",
   "slider",
   "switch",
   "tabs",
   "toast",
+  "toggle",
+  "toggle-group",
   "tooltip",
   "use-render",
   "merge-props",
@@ -43,6 +50,14 @@ export default defineConfig({
   test: {
     projects: [
       {
+        plugins: [react()],
+        resolve: {
+          alias: {
+            "@": fileURLToPath(new URL(".", import.meta.url)).replace(/\/$/, ""),
+            // The examples have no packages of their own.
+            react: `${registry}/node_modules/react`,
+          },
+        },
         test: {
           name: "node",
           environment: "node",
@@ -56,6 +71,8 @@ export default defineConfig({
         plugins: [react(), tailwindcss()],
         optimizeDeps: {
           include: [
+            "react-dom/client",
+            "react-dom/server",
             "react",
             "react-dom",
             "react/jsx-dev-runtime",
@@ -69,7 +86,13 @@ export default defineConfig({
             "vitest-browser-react",
           ],
         },
-        resolve: { alias: { "@/registry": registry } },
+        resolve: {
+          alias: {
+            "@": fileURLToPath(new URL(".", import.meta.url)).replace(/\/$/, ""),
+            // The examples have no packages of their own.
+            react: `${registry}/node_modules/react`,
+          },
+        },
         test: {
           name: "browser",
           include: ["sedef/**/*.test.tsx"],

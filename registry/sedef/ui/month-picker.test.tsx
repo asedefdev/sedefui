@@ -32,8 +32,8 @@ const month = (name: string) => page.getByRole("button", { name, exact: true })
 const panel = () => document.querySelector("[data-slot=month-picker-content][data-open]")
 const sent = () => new FormData(document.querySelector("form")!).getAll("period")
 const chosen = () =>
-  [...document.querySelectorAll("[data-month][data-in]")].map((one) => one.getAttribute("aria-label"))
-const focused = () => document.activeElement?.getAttribute("aria-label")
+  [...document.querySelectorAll("[data-month][data-in]")].map((one) => one.firstElementChild!.textContent)
+const focused = () => document.activeElement?.querySelector(".sr-only")?.textContent
 const open = async () => {
   await trigger().click()
   await expect.poll(panel).toBeTruthy()

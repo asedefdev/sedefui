@@ -99,6 +99,7 @@ function* elementsIn(node: unknown): Generator<AnyElement> {
 /**
  * These call a hook that also works on the server, so they need a real render here.
  * Base UI's useRender calls one in the browser and none on the server. StepperItem calls useId.
+ * SegmentedControl measures its names, so its file says "use client".
  */
 const usesRender = new Set([
   "BreadcrumbLink",
@@ -108,6 +109,8 @@ const usesRender = new Set([
   "Combobox",
   "Select",
   "SelectTrigger",
+  "SegmentedControl",
+  "SegmentedControlItem",
 ])
 
 /** Their files say "use client", because Combobox listens to its own list, or because a ref makes them change size or text smoothly, lets them follow the density of their trigger, moves their plate, or makes them glass. */

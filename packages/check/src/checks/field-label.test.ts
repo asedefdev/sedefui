@@ -10,11 +10,14 @@ test.each([
   `<Textarea />`,
   `<div><Checkbox />Accept</div>`,
   `<Switch />`,
+  `<SettingsSection title="Mail"><Switch /></SettingsSection>`,
   `<DatePicker placeholder="Day" />`,
   `<MonthPicker placeholder="Month" />`,
   `<NumberField locale="en" unit="days" />`,
   `<Rating words={["Bad", "Good"]} />`,
   `<TimeField locale="en" />`,
+  `<Slider defaultValue={3} />`,
+  `<ToggleGroup />`,
   `<ValuesInput placeholder="Tags" />`,
   `<ComboboxInput triggerLabel="Show" placeholder="City" />`,
   `<Select items={[]}><SelectTrigger><SelectValue placeholder="Role" /></SelectTrigger></Select>`,
@@ -26,6 +29,7 @@ test.each([
 
 test.each([
   `<Field><FieldLabel>Email</FieldLabel><Input /></Field>`,
+  `<Setting title="Send a copy"><Switch /></Setting>`,
   `<Field><div><FieldLabel>Email</FieldLabel></div><div><Input /></div></Field>`,
   `<Input aria-label="Email" />`,
   `<Input aria-labelledby="x" />`,

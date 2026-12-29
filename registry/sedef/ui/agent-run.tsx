@@ -11,6 +11,7 @@ import {
   MinusIcon,
   PauseIcon,
   PlayIcon,
+  StopIcon,
   TriangleAlertIcon,
   UserIcon,
   XIcon,
@@ -47,8 +48,11 @@ interface AgentStep {
 }
 
 interface AgentRunLabels {
-  pause: string
-  resume: string
+  /** Needed with onPause. */
+  pause?: string
+  resume?: string
+  /** Needed with onStop. */
+  stop?: string
   /** Names the handle of a step that has not begun. */
   move: (title: string) => string
   /** Says how the handle works, such as "Drag it, or press the up and down arrow keys". */
@@ -73,8 +77,11 @@ interface AgentRunProps extends Omit<React.ComponentProps<"section">, "children"
   /** How long it has worked, such as "0:42". Leave out the time it was paused or waited. */
   time?: React.ReactNode
   labels: AgentRunLabels
-  onPause: () => void
-  onResume: () => void
+  /** Holds it for a while. It needs onResume, too. An agent at work needs this, onStop, or both. */
+  onPause?: () => void
+  onResume?: () => void
+  /** Ends it, for work that cannot be held in the middle. It needs labels.stop. */
+  onStop?: () => void
   /** Gets the ids of all steps in their new order. Without it, steps stay where they are. */
   onOrderChange?: (ids: string[]) => void
   /** Without it, steps cannot be taken out. */
@@ -122,6 +129,7 @@ function AgentRun({
   labels,
   onPause,
   onResume,
+  onStop,
   onOrderChange,
   onRemove,
   ...props
@@ -171,6 +179,10 @@ function AgentRun({
     focus.current = undefined
   })
   const canPause = state === "working" || state === "paused"
+  const canStop = canPause || state === "waiting"
+  /** What is drawn in an icon is half as wide as the icon, and it ends where the results of the steps do. */
+  const last = "-me-[calc((var(--control-height-sm)-var(--icon-size)/2)/2)]"
+  const button = "transition motion-reduce:transition-none"
 
   return (
     <section
@@ -180,7 +192,7 @@ function AgentRun({
       className={cn("group/run flex w-full min-w-0 flex-col gap-(--space-item) text-sm", className)}
       {...props}
     >
-      {/* Begins where the marks of the steps do, and ends where their results do. What is drawn in the icon is half as wide as the icon. */}
+      {/* Begins where the marks of the steps do, and ends where their results do. */}
       <div className="flex min-h-(--control-height-sm) min-w-0 items-center gap-(--space-item) px-[calc(var(--plate-inset)+var(--space-inset)*0.75)] text-muted-foreground">
         <p
           ref={smoothText}
@@ -190,22 +202,35 @@ function AgentRun({
           {stateLabel}
         </p>
         {time !== undefined && <RollingNumber>{time}</RollingNumber>}
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          inert={!canPause}
-          className={cn(
-            "ms-auto -me-[calc((var(--control-height-sm)-var(--icon-size)/2)/2)]",
-            !canPause && "opacity-0",
+        <span className="ms-auto flex">
+          {onPause && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              inert={!canPause}
+              className={cn(button, !onStop && last, !canPause && "opacity-0")}
+              aria-label={state === "paused" ? labels.resume : labels.pause}
+              onClick={state === "paused" ? onResume : onPause}
+            >
+              <span className="grid *:[grid-area:1/1] *:transition *:duration-200 motion-reduce:*:transition-none">
+                <PauseIcon className={state === "paused" ? "scale-50 opacity-0" : ""} />
+                <PlayIcon className={state === "paused" ? "" : "scale-50 opacity-0"} />
+              </span>
+            </Button>
           )}
-          aria-label={state === "paused" ? labels.resume : labels.pause}
-          onClick={state === "paused" ? onResume : onPause}
-        >
-          <span className="grid *:[grid-area:1/1] *:transition *:duration-200 motion-reduce:*:transition-none">
-            <PauseIcon className={state === "paused" ? "scale-50 opacity-0" : ""} />
-            <PlayIcon className={state === "paused" ? "" : "scale-50 opacity-0"} />
-          </span>
-        </Button>
+          {onStop && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              inert={!canStop}
+              className={cn(button, last, !canStop && "opacity-0")}
+              aria-label={labels.stop}
+              onClick={onStop}
+            >
+              <StopIcon />
+            </Button>
+          )}
+        </span>
       </div>
       <span hidden id={help}>
         {labels.moveHelp}

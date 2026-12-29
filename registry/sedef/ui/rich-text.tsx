@@ -6,23 +6,38 @@ import { cn } from "cn"
 import { scaleOf } from "@/registry/sedef/lib/beds"
 import { CheckIcon, CopyIcon } from "@/registry/sedef/lib/icons"
 import { type Block, blocksOf, type Piece, readable } from "@/registry/sedef/lib/markdown"
+import { markCalls, withoutHalfCall } from "@/registry/sedef/lib/markdown-mentions"
 import { prose } from "@/registry/sedef/lib/prose"
 import { Button } from "@/registry/sedef/ui/button"
+import { Mention, type MentionedPerson } from "@/registry/sedef/ui/mention"
 
-type RichTextProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** Markdown. HTML in it stays text, and a picture becomes a link. */
-  text: string
-  /** It is still being written. Give the text as far as it has come, again and again. */
-  busy?: boolean
-  /** Names the button that copies a piece of code. */
-  copyLabel: string
-  /** The highest heading level that fits the page around it. */
-  heading?: 2 | 3 | 4 | 5 | 6
+/** How the app draws what is its own. */
+interface Drawing {
+  /** Those whose names become chips when the text calls them with an @. An @ in code or in a link stays as it is. */
+  mentions?: MentionedPerson[]
+  /** One id for each call, in the order of the text. It tells two people with the same name apart. */
+  called?: string[]
+  /** Draws a name in another way, such as with the link of a router: <Mention face={…} render={<Link href="…" />}>{name}</Mention> */
+  renderMention?: (person: MentionedPerson, name: string) => React.ReactNode
+  /** Draws a link in another way, such as with a router. Return undefined to leave one as it is. */
+  renderLink?: (link: { href: string; children: React.ReactNode }) => React.ReactNode
 }
+type RichTextProps = Omit<React.ComponentProps<"div">, "children"> &
+  Drawing & {
+    /** Markdown. HTML in it stays text, and a picture becomes a link. */
+    text: string
+    /** It is still being written. Give the text as far as it has come, again and again. */
+    busy?: boolean
+    /** Names the button that copies a piece of code. */
+    copyLabel: string
+    /** The highest heading level that fits the page around it. */
+    heading?: 2 | 3 | 4 | 5 | 6
+  }
 
 const word = "transition-opacity duration-300 ease-out motion-reduce:transition-none starting:opacity-0"
-function Words({ all }: { all: Piece[] }) {
+function Words({ all, mentions, renderMention, renderLink }: { all: Piece[] } & Drawing) {
   return all.map((piece, index) => {
+    const person = piece.person === undefined ? undefined : mentions?.find(({ id }) => id === piece.person)
     let words: React.ReactNode = piece.text.split(/(\s+)/).map((one, at) =>
       /\S/.test(one) ? (
         <span key={at} data-word="" className={word}>
@@ -32,11 +47,21 @@ function Words({ all }: { all: Piece[] }) {
         one
       ),
     )
+    if (person)
+      words = (
+        <span data-word="" className={word}>
+          {renderMention?.(person, piece.text) ?? (
+            <Mention face={person.face} href={person.href}>
+              {piece.text}
+            </Mention>
+          )}
+        </span>
+      )
     if (piece.code) words = <code>{words}</code>
     if (piece.italic) words = <em>{words}</em>
     if (piece.bold) words = <strong>{words}</strong>
     if (piece.href)
-      words = (
+      words = renderLink?.({ href: piece.href, children: words }) ?? (
         <a
           href={piece.href}
           className="rounded-sm outline-hidden transition focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
@@ -93,7 +118,7 @@ function Code({ text, copyLabel }: { text: string; copyLabel: string }) {
   )
 }
 
-interface PartProps {
+interface PartProps extends Omit<Drawing, "called"> {
   block: Block
   copyLabel: string
   heading: number
@@ -105,14 +130,14 @@ const Part = React.memo(
       const Tag = `h${Math.max(rest.heading, block.level)}` as "h2"
       return (
         <Tag data-level={block.level}>
-          <Words all={block.text} />
+          <Words all={block.text} {...rest} />
         </Tag>
       )
     }
     if (block.type === "paragraph")
       return (
         <p>
-          <Words all={block.text} />
+          <Words all={block.text} {...rest} />
         </p>
       )
     if (block.type === "code") return <Code text={block.text} copyLabel={rest.copyLabel} />
@@ -126,7 +151,7 @@ const Part = React.memo(
     if (block.type === "list") {
       const items = block.items.map((item, index) => (
         <li key={index}>
-          <Words all={item.text} />
+          <Words all={item.text} {...rest} />
           <Parts blocks={item.blocks} {...rest} />
         </li>
       ))
@@ -138,7 +163,7 @@ const Part = React.memo(
           <tr>
             {block.head.map((cell, index) => (
               <th key={index} scope="col">
-                <Words all={cell} />
+                <Words all={cell} {...rest} />
               </th>
             ))}
           </tr>
@@ -148,7 +173,7 @@ const Part = React.memo(
             <tr key={index}>
               {row.map((cell, column) => (
                 <td key={column}>
-                  <Words all={cell} />
+                  <Words all={cell} {...rest} />
                 </td>
               ))}
             </tr>
@@ -161,17 +186,32 @@ const Part = React.memo(
     a.block.raw === b.block.raw &&
     a.block.type === b.block.type &&
     a.copyLabel === b.copyLabel &&
-    a.heading === b.heading,
+    a.heading === b.heading &&
+    // Apps write these in place, so they are new each time. Only a part that has a name or a link in it has to follow.
+    (!a.block.raw.includes("@") || (a.mentions === b.mentions && a.renderMention === b.renderMention)) &&
+    (!/\]\(|https?:/i.test(a.block.raw) || a.renderLink === b.renderLink),
 )
-const Parts = ({ blocks, ...rest }: { blocks: Block[]; copyLabel: string; heading: number }) =>
+const Parts = ({ blocks, ...rest }: { blocks: Block[] } & Omit<PartProps, "block">) =>
   blocks.map((block, index) => <Part key={index} block={block} {...rest} />)
 
 /** Markdown, also while it is being written. Whole words appear, so no line breaks anew, and light passes only over the line that is being written. */
-function RichText({ className, text, busy = false, copyLabel, heading = 2, ...props }: RichTextProps) {
+function RichText({
+  className,
+  text,
+  busy = false,
+  copyLabel,
+  heading = 2,
+  mentions,
+  called,
+  renderMention,
+  renderLink,
+  ...props
+}: RichTextProps) {
   const root = React.useRef<HTMLDivElement>(null)
   const line = React.useRef<HTMLSpanElement>(null)
-  const shown = busy ? readable(text) : text
-  const blocks = React.useMemo(() => blocksOf(shown), [shown])
+  const shown = busy ? withoutHalfCall(readable(text), mentions ?? []) : text
+  const plain = React.useMemo(() => blocksOf(shown), [shown])
+  const blocks = React.useMemo(() => markCalls(plain, mentions ?? [], called), [plain, mentions, called])
   React.useLayoutEffect(() => {
     const [own, light] = [root.current!, line.current!]
     if (!busy) return
@@ -222,7 +262,14 @@ function RichText({ className, text, busy = false, copyLabel, heading = 2, ...pr
         />
       </span>
       <div ref={root} className={prose}>
-        <Parts blocks={blocks} copyLabel={copyLabel} heading={heading} />
+        <Parts
+          blocks={blocks}
+          copyLabel={copyLabel}
+          heading={heading}
+          mentions={mentions}
+          renderMention={renderMention}
+          renderLink={renderLink}
+        />
       </div>
     </div>
   )

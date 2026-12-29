@@ -5,6 +5,8 @@ export interface Piece {
   italic?: true
   code?: true
   href?: string
+  /** The id of the one whose name this is. Nothing in this file sets it: see lib/markdown-mentions. */
+  person?: string
 }
 /** One entry of a list. It may hold a list of its own. */
 export interface Item {
@@ -29,12 +31,12 @@ export const safeLink = (href: string) =>
 const inline = new RegExp(
   [
     /\\([!-/:-@[-`{-~])/u, // 1: a sign that is meant as it stands
-    /`([^`]+)`/u, // 2
-    /!?\[([^\]]+)\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)(?:\s+"[^"]*")?\)/u, // 3 and 4
-    /\*\*(?=\S)(.+?)(?<=\S)\*\*(?!\*)/u, // 5
-    /(?<![\p{L}\p{N}_])__(?=\S)(.+?)(?<=\S)__(?![\p{L}\p{N}_])/u, // 6
-    /\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?!\*)/u, // 7
-    /(?<![\p{L}\p{N}_])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![\p{L}\p{N}_])/u, // 8
+    /(?<!`)(`+)(?!`)([^]+?)(?<!`)\2(?!`)/u, // 2 and 3: two or more signs hold code that has one in it
+    /!?\[([^[\]]+)\]\(([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)(?:\s+"[^"]*")?\)/u, // 4 and 5
+    /\*\*(?=\S)(.+?)(?<=\S)\*\*(?!\*)/u, // 6
+    /(?<![\p{L}\p{N}_])__(?=\S)(.+?)(?<=\S)__(?![\p{L}\p{N}_])/u, // 7
+    /\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?!\*)/u, // 8
+    /(?<![\p{L}\p{N}_])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![\p{L}\p{N}_])/u, // 9
     /https?:\/\/[^\s<>()]*[^\s<>().,;:!?'"*_]/u, // An address that stands by itself
   ]
     .map((one) => one.source)
@@ -62,9 +64,10 @@ export function pieces(text: string, look: Omit<Piece, "text"> = {}): Piece[] {
   for (const found of text.matchAll(inline)) {
     add(text.slice(end, found.index))
     end = found.index + found[0].length
-    const [whole, sign, code, words, href, bold, alsoBold, italic, alsoItalic] = found
+    const [whole, sign, , code, words, href, bold, alsoBold, italic, alsoItalic] = found
     if (sign !== undefined) add(sign)
-    else if (code) add(code, { code: true })
+    // One space on both sides only keeps a sign away from the marks.
+    else if (code) add(/^ .*[^ ].* $/s.test(code) ? code.slice(1, -1) : code, { code: true })
     else if (words) all.push(...pieces(words, { ...look, ...(safeLink(href!) && { href: safeLink(href!) }) }))
     else if (bold ?? alsoBold) all.push(...pieces((bold ?? alsoBold)!, { ...look, bold: true }))
     else if (italic ?? alsoItalic) all.push(...pieces((italic ?? alsoItalic)!, { ...look, italic: true }))
@@ -196,7 +199,7 @@ export function blocksOf(text: string, depth = 0): Block[] {
 /** What can be shown of a text that is still being written. Half a word, half a row and half a mark wait. */
 export function readable(text: string) {
   if ((text.match(/^ {0,3}```/gm)?.length ?? 0) % 2) return text.slice(0, text.lastIndexOf("\n") + 1)
-  const lines = text.slice(0, text.search(/\S*$/)).split("\n")
+  const lines = text.slice(0, text.search(/(?<!\S)\S*$/)).split("\n")
   const last = lines.at(-1)!
   if (last.trimStart().startsWith("|") || /^\s*(?:#{1,6}|[-*+]|\d+[.)]|>|`+\w*)?\s*$/.test(last)) lines.pop()
   // A table begins once its head is complete.
@@ -214,8 +217,17 @@ export function readable(text: string) {
   }
   const line = shown.slice(start)
   if (/^\s*```/.test(line)) return shown
-  half("`", (line.split("`").length - 1) % 2 === 1)
-  const rest = line.replace(/`[^`]*(?:`|$)|\\./g, "").replace(/^\s*[*+-] /, "")
+  // Code that is still open closes with as many signs as it began with. Some of them may be there already.
+  const open = (line.match(/`+/g) ?? []).reduce<string | undefined>(
+    (mark, run) => (mark === undefined ? run : run === mark ? undefined : mark),
+    undefined,
+  )
+  if (open) {
+    const [end] = /`*$/.exec(shown)!
+    shown = shown.slice(0, shown.length - end.length)
+    if (line.replace(/`*$/, "").includes(open)) shown += open
+  }
+  const rest = line.replace(/(?<!`)(`+)(?!`)(?:.*?(?<!`)\1(?!`)|.*$)|\\./g, "").replace(/^\s*[*+-] /, "")
   // The inner one closes first.
   half("*", (rest.replaceAll("**", "").match(/\*(?=\S)|(?<=\S)\*/g)?.length ?? 0) % 2 === 1)
   half("_", /(?<![\p{L}\p{N}_])_(?=[^\s_])[^_]*$/u.test(rest))

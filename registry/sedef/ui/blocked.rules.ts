@@ -8,7 +8,7 @@ export default defineItem({
   title: "Blocked",
   kind: "component",
   group: "Overlay",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: "A button that cannot be used yet, and says why and who can change that.",
   keywords: ["disabled button", "permission", "locked", "no access", "disabled reason", "upgrade"],
@@ -75,5 +75,8 @@ export function Publish({ approved, publish }: { approved: boolean; publish: () 
   dependencies: ["@base-ui/react", "cn"],
   registryDependencies: ["button", "empty", "popover", "theme"],
   screen: { unavailable: "Only the app knows what the user may do, so it blocks actions by itself." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "A button that its own press has blocked gives the reason on hover, too." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

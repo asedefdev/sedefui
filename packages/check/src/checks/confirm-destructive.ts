@@ -1,13 +1,10 @@
 import type { Check } from "../context"
 import { ancestors, type Element, isForeign, readProp } from "../jsx-tree"
 
+const presses = new Set(["Button", "ContextMenuItem", "DropdownMenuItem"])
 const isDestructive = (element: Element) => {
   const variant = readProp(element, "variant")
-  return (
-    (element.sedef === "Button" || element.sedef === "DropdownMenuItem") &&
-    typeof variant === "object" &&
-    variant.text === "destructive"
-  )
+  return presses.has(element.sedef ?? "") && typeof variant === "object" && variant.text === "destructive"
 }
 const acts = (element: Element) => {
   const type = readProp(element, "type")

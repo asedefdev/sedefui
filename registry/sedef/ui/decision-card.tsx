@@ -10,6 +10,7 @@ import {
   BotIcon,
   CheckIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   MinusIcon,
   SearchIcon,
   TriangleAlertIcon,
@@ -20,7 +21,15 @@ import { type Act, useOnce } from "@/registry/sedef/lib/use-once"
 import { Blocked, BlockedReason } from "@/registry/sedef/ui/blocked"
 import { Button } from "@/registry/sedef/ui/button"
 import { Checkbox } from "@/registry/sedef/ui/checkbox"
-import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/registry/sedef/ui/dialog"
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/sedef/ui/dialog"
 import { RadioGroup, RadioGroupItem } from "@/registry/sedef/ui/radio-group"
 import { RollingNumber } from "@/registry/sedef/ui/rolling-number"
 
@@ -45,10 +54,35 @@ type DecisionCardProps = React.ComponentProps<"div"> & {
   /** "approve" when the agent wants to do something, "choose" when it asks something. */
   kind: "approve" | "choose"
   state: DecisionState
-}
+} & (
+    | {
+        /** Once it is decided, only one line of it stays. A click on the line shows the rest. For a conversation with many decisions. */
+        compact: true
+        /** Says what a click on the line does, for screen readers, such as "Show the decision". */
+        openLabel: string
+        closeLabel: string
+      }
+    | { compact?: false; openLabel?: undefined; closeLabel?: undefined }
+  )
 
-/** One decision. Takes kind and state. A decided card stays, and shows its outcome. */
-function DecisionCard({ className, kind, state, ...props }: DecisionCardProps) {
+/** Its title. Of a card that is only a line, the line. */
+const focusOn = (card: HTMLElement) =>
+  (
+    card.querySelector<HTMLElement>("[data-slot=decision-fold]") ??
+    card.querySelector<HTMLElement>("[data-slot=decision-title]")
+  )?.focus()
+
+/** One decision. Takes kind and state. A decided card stays, and shows its outcome. With compact it becomes one line, which opens again. */
+function DecisionCard({
+  className,
+  kind,
+  state,
+  compact = false,
+  openLabel,
+  closeLabel,
+  children,
+  ...props
+}: DecisionCardProps) {
   const root = React.useRef<HTMLDivElement | null>(null)
   const ownId = React.useId()
   const titleId = React.useContext(TitleId) ?? ownId
@@ -68,8 +102,13 @@ function DecisionCard({ className, kind, state, ...props }: DecisionCardProps) {
     const at = cards.indexOf(card)
     const next =
       [...cards.slice(at + 1), ...cards.slice(0, at)].find((other) => other.dataset.state === "waiting") ?? card
-    next.querySelector<HTMLElement>("[data-slot=decision-title]")?.focus()
+    focusOn(next)
   }, [state])
+
+  // Whatever becomes of it next is a new line, which nobody has opened.
+  const [openedAs, setOpenedAs] = React.useState<DecisionState>()
+  const isLine = compact && isSettled(state)
+  const isFolded = isLine && openedAs !== state
 
   const [ref] = React.useState(() => (element: HTMLDivElement | null) => {
     root.current = element
@@ -85,16 +124,46 @@ function DecisionCard({ className, kind, state, ...props }: DecisionCardProps) {
         data-kind={kind}
         data-state={state}
         data-settled={isSettled(state) ? "" : undefined}
+        data-line={isLine ? "" : undefined}
+        data-folded={isFolded ? "" : undefined}
         data-agent-mark={state === "waiting" ? "on" : "off"}
         className={cn(
           "group/decision grid w-full min-w-0 grid-cols-1 content-start rounded-2xl bg-card p-(--space-section) text-sm text-card-foreground shadow-raised transition duration-300 *:mt-(--space-stack) [&>:first-child]:mt-0 data-settled:bg-[color-mix(in_srgb,var(--foreground)_4%,var(--background))] data-settled:shadow-none motion-reduce:transition-none",
+          isLine && line,
           className,
         )}
         {...props}
-      />
+      >
+        {children}
+        {isLine && (
+          <button
+            type="button"
+            data-slot="decision-fold"
+            aria-expanded={!isFolded}
+            aria-describedby={titleId}
+            onClick={() => setOpenedAs(isFolded ? state : undefined)}
+            className="relative col-start-1 row-start-1 -mx-(--space-section) mt-[calc(var(--space-stack)*-1)]! -mb-(--space-stack) flex cursor-default items-center justify-end rounded-[inherit] pe-(--space-section) text-muted-foreground transition outline-hidden hover:bg-foreground/4 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none"
+          >
+            {/* The card follows the change of these words, and glides to its new height. */}
+            <span className="sr-only">{isFolded ? openLabel : closeLabel}</span>
+            <ChevronDownIcon
+              className={cn(
+                "size-(--icon-size) transition-transform duration-200 motion-reduce:transition-none",
+                !isFolded && "rotate-180",
+              )}
+            />
+          </button>
+        )}
+      </div>
     </Decision>
   )
 }
+
+/** The line stays where it is, and the rest of the card opens below it. The buttons are gone for good, and need no room. */
+const line = cn(
+  "overflow-clip pt-(--space-stack) data-folded:pb-(--space-stack)",
+  "*:transition-opacity *:duration-200 motion-reduce:*:transition-none data-folded:*:not-data-[slot=decision-fold]:not-data-[slot=decision-outcome]:hidden *:data-[slot=decision-actions]:hidden starting:*:not-data-[slot=decision-outcome]:opacity-0",
+)
 
 interface DecisionAgentProps {
   className?: string
@@ -102,6 +171,9 @@ interface DecisionAgentProps {
   face?: React.ReactNode
   /** The picture in the round mark of an agent without a face. A small robot by default. */
   icon?: React.ReactNode
+  /** What it is about, in a word or two below the name, such as "Shopping". It wants a larger face, such as an Avatar with size lg. */
+  topic?: React.ReactNode
+  topicIcon?: React.ReactNode
   /** Stands at the end, such as "2 minutes ago" or "Expires in 1 hour". */
   aside?: React.ReactNode
   /** The name of the agent. */
@@ -109,7 +181,7 @@ interface DecisionAgentProps {
 }
 
 /** Who asks. Comes first in the card. Its face, or a mark in the color of the brand, steps back once a person has decided. */
-function DecisionAgent({ className, face, icon, aside, children }: DecisionAgentProps) {
+function DecisionAgent({ className, face, icon, topic, topicIcon, aside, children }: DecisionAgentProps) {
   return (
     <div data-slot="decision-agent" className={cn("flex min-w-0 items-center gap-2.5 text-sm", className)}>
       {face ? (
@@ -122,12 +194,23 @@ function DecisionAgent({ className, face, icon, aside, children }: DecisionAgent
       ) : (
         <span
           aria-hidden="true"
-          className="flex size-[calc(var(--mark-size)+0.625rem)] shrink-0 items-center justify-center rounded-full bg-brand text-brand-foreground transition-colors duration-300 group-data-settled/decision:bg-foreground/10 group-data-settled/decision:text-muted-foreground motion-reduce:transition-none [&_svg]:size-(--icon-size)"
+          className={cn(
+            "flex shrink-0 items-center justify-center rounded-full bg-brand text-brand-foreground transition-colors duration-300 group-data-settled/decision:bg-foreground/10 group-data-settled/decision:text-muted-foreground motion-reduce:transition-none [&_svg]:size-(--icon-size)",
+            topic ? "size-[calc(var(--control-height)+0.5rem)]" : "size-[calc(var(--mark-size)+0.625rem)]",
+          )}
         >
           {icon ?? <BotIcon />}
         </span>
       )}
-      <span className="min-w-0 truncate font-medium">{children}</span>
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate font-medium">{children}</span>
+        {topic && (
+          <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground [&>svg]:size-(--icon-size) [&>svg]:shrink-0">
+            {topicIcon}
+            <span className="truncate">{topic}</span>
+          </span>
+        )}
+      </span>
       {aside && <RollingNumber className="ms-auto shrink-0 text-muted-foreground">{aside}</RollingNumber>}
     </div>
   )
@@ -163,6 +246,200 @@ function DecisionReason({ className, ...props }: React.ComponentProps<"p">) {
       )}
       {...props}
     />
+  )
+}
+
+interface DecisionItemProps {
+  className?: string
+  /** The address of a picture of it. When it cannot be loaded, the icon stands in its place. */
+  picture?: string
+  icon?: React.ReactNode
+  /** For an appointment, a leaf of the calendar in the place of the picture. */
+  date?: { month: string; day: string }
+  /** What tells it apart from others like it, such as "White, 710 ml". */
+  detail?: React.ReactNode
+  /** "danger" when it will be gone afterwards. */
+  tone?: "default" | "danger"
+  children: React.ReactNode
+}
+
+/** The one thing it is about, such as what will be bought: its picture, its name and a detail. */
+function DecisionItem({ className, picture, icon, date, detail, tone = "default", children }: DecisionItemProps) {
+  const [missing, setMissing] = React.useState<string>()
+  const tile = "grid size-[calc(var(--control-height)+1.25rem)] shrink-0 place-items-center rounded-xl bg-bed"
+  return (
+    <div
+      data-slot="decision-item"
+      className={cn("mt-(--space-inset)! flex min-w-0 items-center gap-(--space-stack)", className)}
+    >
+      {picture !== undefined && picture !== missing ? (
+        <img
+          // In a card that is folded it is not even loaded. It stands before src, or the browser would not wait.
+          loading="lazy"
+          src={picture}
+          alt=""
+          draggable={false}
+          className={cn(tile, "object-cover")}
+          onError={() => setMissing(picture)}
+          // It may have failed before React was there.
+          ref={(image) => {
+            if (image?.complete && image.naturalWidth === 0) setMissing(picture)
+          }}
+        />
+      ) : date ? (
+        <span className={cn(tile, "content-center text-center")}>
+          <span className="text-xs/none text-muted-foreground">{date.month}</span>{" "}
+          <span className="mt-1 text-[calc(var(--text-sm)*1.43)]/none font-semibold">{date.day}</span>
+        </span>
+      ) : (
+        icon && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              tile,
+              "[&_svg]:size-[calc(var(--icon-size)*1.5)]",
+              tone === "danger" && "bg-destructive/10 text-destructive",
+            )}
+          >
+            {icon}
+          </span>
+        )
+      )}
+      <span className="flex min-w-0 flex-col gap-0.5 wrap-anywhere">
+        <span ref={smoothText} className="font-medium">
+          {children}
+        </span>
+        {detail !== undefined && (
+          <span ref={smoothText} className="text-muted-foreground">
+            {detail}
+          </span>
+        )}
+      </span>
+    </div>
+  )
+}
+
+/** What a person needs to know to decide, as names and values, such as the amount and the day. */
+function DecisionFacts({ className, ...props }: React.ComponentProps<"dl">) {
+  return (
+    <dl
+      data-slot="decision-facts"
+      className={cn("mt-(--space-inset)! flex min-w-0 flex-col gap-(--space-item)", className)}
+      {...props}
+    />
+  )
+}
+
+interface DecisionFactProps {
+  className?: string
+  name: React.ReactNode
+  /** The one that decides, such as the total. It stands last, and larger. */
+  strong?: boolean
+  /** Its value. */
+  children: React.ReactNode
+}
+
+/** One line of DecisionFacts. strong is for the one that decides, such as the total. */
+function DecisionFact({ className, name, strong = false, children }: DecisionFactProps) {
+  return (
+    <div
+      data-slot="decision-fact"
+      className={cn(
+        // A value that does not fit beside its name goes below it, and still ends where the others do.
+        "flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 wrap-anywhere",
+        strong && "order-last mt-(--space-item) text-[calc(var(--text-sm)*1.43)]/[1.4] font-semibold tracking-tight",
+        className,
+      )}
+    >
+      <dt className={cn("max-w-full", !strong && "text-muted-foreground")}>{name}</dt>
+      <dd ref={smoothText} className="ms-auto max-w-full text-end">
+        {children}
+      </dd>
+    </div>
+  )
+}
+
+/** One sentence that a person must not miss, such as that it cannot be undone. */
+function DecisionNote({
+  className,
+  tone = "warning",
+  children,
+  ...props
+}: React.ComponentProps<"p"> & { tone?: "warning" | "danger" }) {
+  return (
+    <p
+      data-slot="decision-note"
+      data-tone={tone}
+      className={cn("mt-(--space-inset)! flex min-w-0 items-start gap-2 font-medium wrap-anywhere", className)}
+      {...props}
+    >
+      <TriangleAlertIcon
+        className={cn(
+          "mt-[calc((1lh-var(--icon-size))/2)] size-(--icon-size) shrink-0",
+          tone === "danger" ? "text-destructive" : "text-warning",
+        )}
+      />
+      <span className="min-w-0">{children}</span>
+    </p>
+  )
+}
+
+interface DecisionDetailsProps {
+  className?: string
+  /** Where it goes, such as the name of the site. It is never cut, because the end of a long address says whose it is. */
+  source?: string
+  /** What a click shows, such as "Details". It is the title of the window, too. */
+  label: string
+  closeLabel: string
+  /** All of it, such as the form that will be sent. */
+  children: React.ReactNode
+}
+
+/** A row that says where it goes, and opens all that will be sent. It stays open when the decision comes from elsewhere. */
+function DecisionDetails({ className, source, label, closeLabel, children }: DecisionDetailsProps) {
+  const row = React.useRef<HTMLButtonElement>(null)
+  return (
+    <Dialog>
+      <DialogTrigger
+        ref={row}
+        data-slot="decision-details"
+        className={cn(
+          "-mx-(--space-item) flex min-h-(--control-height) min-w-0 cursor-default items-center gap-x-4 rounded-lg px-(--space-item) py-1 text-start transition outline-hidden hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+          className,
+        )}
+      >
+        {source !== undefined && (
+          <bdi dir="ltr" className="min-w-0 wrap-anywhere">
+            {source}
+          </bdi>
+        )}
+        <span className="ms-auto flex shrink-0 items-center gap-1 text-muted-foreground first:ms-0 first:grow first:justify-between">
+          {label}
+          <ChevronRightIcon className="size-(--icon-size) rtl:-scale-x-100" />
+        </span>
+      </DialogTrigger>
+      <DialogContent
+        closeLabel={closeLabel}
+        className="max-w-xl"
+        // Its row may have gone into the line of a decided card meanwhile.
+        finalFocus={() => {
+          const card = row.current?.closest<HTMLElement>("[data-slot=decision-card]")
+          return card?.dataset.folded === undefined
+            ? true
+            : (card.querySelector<HTMLElement>("[data-slot=decision-fold]") ?? true)
+        }}
+      >
+        <DialogHeader>
+          <DialogTitle>{label}</DialogTitle>
+          {source !== undefined && (
+            <DialogDescription className="wrap-anywhere">
+              <bdi dir="ltr">{source}</bdi>
+            </DialogDescription>
+          )}
+        </DialogHeader>
+        <DialogBody className="flex flex-col gap-(--space-stack) pb-(--space-section)">{children}</DialogBody>
+      </DialogContent>
+    </Dialog>
   )
 }
 
@@ -221,6 +498,8 @@ interface DecisionContentProps {
   label: string
   /** Letters of one width, for a command or for code. */
   code?: boolean
+  /** For a message to a person. It looks like one, and stands on the side of whoever writes. */
+  bubble?: boolean
   /** Stands over the end as long as there is more to read, such as "More". It goes on by one page. */
   moreLabel: string
   /** Exactly what will be sent or run. It is shown as plain text, never as a link, as formatting or as HTML. */
@@ -228,7 +507,14 @@ interface DecisionContentProps {
 }
 
 /** The thing itself that will be sent or run, so that nobody has to trust what the agent says about it. */
-function DecisionContent({ className, label, code = false, moreLabel, children }: DecisionContentProps) {
+function DecisionContent({
+  className,
+  label,
+  code = false,
+  bubble = false,
+  moreLabel,
+  children,
+}: DecisionContentProps) {
   const view = React.useRef<HTMLDivElement>(null)
   const [isLong, setIsLong] = React.useState(false)
   const [hasMore, setHasMore] = React.useState(false)
@@ -252,7 +538,14 @@ function DecisionContent({ className, label, code = false, moreLabel, children }
     }
   }, [])
   return (
-    <div data-slot="decision-content" className={cn("relative min-w-0 overflow-hidden rounded-xl bg-bed", className)}>
+    <div
+      data-slot="decision-content"
+      className={cn(
+        "relative min-w-0 overflow-hidden rounded-xl bg-bed",
+        bubble && "w-fit max-w-[92%] justify-self-end rounded-2xl rounded-ee-md",
+        className,
+      )}
+    >
       {/* Its height cuts a line in half, so that even without the button it looks as if it goes on. */}
       <div
         ref={view}
@@ -266,6 +559,7 @@ function DecisionContent({ className, label, code = false, moreLabel, children }
           className={cn(
             "p-(--space-inset) whitespace-pre-wrap wrap-anywhere [unicode-bidi:plaintext]",
             code && "font-mono text-[0.8125rem]/relaxed",
+            bubble && "px-(--space-stack) py-(--space-item)",
             isLong && "pb-[calc(var(--space-inset)+var(--control-height-sm))]",
           )}
         >
@@ -360,6 +654,7 @@ function DecisionPicture({ className, src, alt, openLabel, closeLabel, missingLa
         )}
       >
         <img
+          loading="lazy"
           src={src}
           alt={alt}
           draggable={false}
@@ -514,7 +809,7 @@ function DecisionScope({ className, checked, onCheckedChange, undo, children }: 
   const { state } = useDecision()
   const id = React.useId()
   return (
-    <div data-slot="decision-scope" className={cn("flex min-w-0 flex-wrap items-start gap-x-3 gap-y-1", className)}>
+    <div data-slot="decision-scope" className={cn("flex min-w-0 flex-wrap items-start gap-x-3", className)}>
       <label className="flex min-w-0 items-start gap-2.5">
         <Checkbox
           checked={checked}
@@ -531,9 +826,10 @@ function DecisionScope({ className, checked, onCheckedChange, undo, children }: 
       <span
         id={`${id}-undo`}
         data-on={checked ? "" : undefined}
-        className="invisible min-w-0 wrap-anywhere text-muted-foreground opacity-0 transition-[opacity,visibility] duration-200 data-on:visible data-on:opacity-100 motion-reduce:transition-none"
+        // Where it does not fit beside the words, it opens a line of its own.
+        className="invisible grid min-w-0 grid-rows-[0fr] wrap-anywhere text-muted-foreground opacity-0 transition-[grid-template-rows,opacity,visibility] duration-200 data-on:visible data-on:grid-rows-[1fr] data-on:opacity-100 motion-reduce:transition-none"
       >
-        {undo}
+        <span className="min-h-0 overflow-hidden">{undo}</span>
       </span>
     </div>
   )
@@ -547,18 +843,24 @@ type DecisionActionsProps = {
   onConfirm: Act
   /** Why the person cannot confirm yet, such as "Choose a language first". While it is set, the button says so and does nothing else. */
   blockedReason?: string
+  /** Two buttons that stand apart and are easy to touch, the one that confirms wider. For the one card that a person has to look at now. */
+  large?: boolean
+  /** It cannot be undone, or something is lost. The button that confirms is red. */
+  danger?: boolean
 } & ({ declineLabel: string; onDecline: Act } | { declineLabel?: undefined; onDecline?: undefined })
 
 /** The outcome is shown in the same place, so both lie in the last row. */
 const last =
   "col-start-1 row-start-20 transition-[opacity,visibility] duration-200 data-hidden:invisible data-hidden:opacity-0 motion-reduce:transition-none"
 
-/** The buttons. confirmLabel says what happens. A double click decides once. When onConfirm returns a promise, the button waits for it, so let the promise end once the new state is there. blockedReason says why the person cannot confirm yet. */
+/** The buttons. confirmLabel says what happens. large makes them easy to touch, and danger is for what cannot be undone. A double click decides once. When onConfirm returns a promise, the button waits for it, so let the promise end once the new state is there. blockedReason says why the person cannot confirm yet. */
 function DecisionActions({
   className,
   confirmLabel,
   onConfirm,
   blockedReason,
+  large = false,
+  danger = false,
   declineLabel,
   onDecline,
 }: DecisionActionsProps) {
@@ -572,20 +874,24 @@ function DecisionActions({
       return act()
     })
   const waits = running || state === "sending"
+  const size = large ? "lg" : "default"
   return (
     <div
       data-slot="decision-actions"
       data-hidden={isSettled(state) ? "" : undefined}
       className={cn(
         "mt-(--space-section)! flex flex-wrap self-center rounded-[calc(var(--radius)+var(--plate-inset))] group-data-[state=failed]/decision:mt-3! *:grow",
-        onDecline && "bg-bed p-(--plate-inset)",
+        large
+          ? "gap-(--space-item) *:h-[calc(var(--control-height)+0.75rem)]"
+          : onDecline && "bg-bed p-(--plate-inset)",
         last,
         className,
       )}
     >
       {onDecline && (
         <Button
-          variant="ghost"
+          variant={large ? "secondary" : "ghost"}
+          size={size}
           pending={waits && chosen === "decline"}
           disabled={waits}
           onClick={() => decide("decline", onDecline)}
@@ -596,7 +902,17 @@ function DecisionActions({
       <Blocked
         when={blockedReason !== undefined && !waits && !isSettled(state)}
         render={
-          <Button pending={waits && chosen === "confirm"} disabled={waits} onClick={() => decide("confirm", onConfirm)}>
+          <Button
+            size={size}
+            pending={waits && chosen === "confirm"}
+            disabled={waits}
+            onClick={() => decide("confirm", onConfirm)}
+            className={cn(
+              large && "basis-1/2",
+              danger &&
+                "bg-[oklch(from_var(--destructive)_0.51_0.165_h)] text-white hover:bg-[oklch(from_var(--destructive)_0.45_0.155_h)]",
+            )}
+          >
             <RollingNumber>{confirmLabel}</RollingNumber>
           </Button>
         }
@@ -622,8 +938,15 @@ const outcomeColor = {
   failed: "bg-destructive text-background",
 }
 
+interface DecisionOutcomeProps extends React.ComponentProps<"p"> {
+  /** What it was about, such as the name of the thing. A card that is only a line needs it. */
+  aside?: React.ReactNode
+  /** When it was decided. */
+  time?: React.ReactNode
+}
+
 /** What came of it. It takes the place of the buttons. After "failed" they stay, so that the person can try again. */
-function DecisionOutcome({ className, children, ...props }: React.ComponentProps<"p">) {
+function DecisionOutcome({ className, aside, time, children, ...props }: DecisionOutcomeProps) {
   const { state } = useDecision()
   const ended = state === "waiting" || state === "sending" ? undefined : state
   const Icon = ended && outcomeIcon[ended]
@@ -636,6 +959,8 @@ function DecisionOutcome({ className, children, ...props }: React.ComponentProps
         "mt-(--space-section)! flex min-w-0 items-center gap-2.5 self-center font-medium wrap-anywhere",
         last,
         state === "failed" && "row-start-19",
+        // The arrow that opens the card stands at the end.
+        "group-data-line/decision:row-start-1 group-data-line/decision:mt-0! group-data-line/decision:pe-[calc(var(--icon-size)+0.625rem)]",
         className,
       )}
       {...props}
@@ -651,7 +976,13 @@ function DecisionOutcome({ className, children, ...props }: React.ComponentProps
           <Icon className="size-[calc(var(--icon-size)*0.875)]" strokeWidth={2.5} />
         </span>
       )}
-      <span className="min-w-0">{children}</span>
+      <span className="min-w-0 group-data-folded/decision:truncate">{children}</span>
+      {aside !== undefined && (
+        <span className="min-w-0 font-normal text-muted-foreground group-data-folded/decision:grow group-data-folded/decision:basis-0 group-data-folded/decision:truncate">
+          {aside}
+        </span>
+      )}
+      {time !== undefined && <span className="ms-auto shrink-0 font-normal text-muted-foreground">{time}</span>}
     </p>
   )
 }
@@ -794,6 +1125,11 @@ export {
   DecisionChange,
   DecisionChanges,
   DecisionContent,
+  DecisionDetails,
+  DecisionFact,
+  DecisionFacts,
+  DecisionItem,
+  DecisionNote,
   DecisionOptions,
   DecisionOutcome,
   DecisionPicture,

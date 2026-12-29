@@ -4,7 +4,7 @@ export default defineItem({
   name: "table",
   title: "Table",
   kind: "component",
-  group: "Display",
+  group: "Data",
   version: "0.1.0",
   tier: "free",
   summary: "Compares records in rows and columns.",

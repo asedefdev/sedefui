@@ -19,6 +19,7 @@ export type CheckId =
   | "answer-sources"
   | "permission-use"
   | "handoff-note"
+  | "notice-parts"
 
 /** A check in words. How it looks at code is in packages/check. */
 export interface CheckDefinition {
@@ -28,8 +29,22 @@ export interface CheckDefinition {
   fix: string
 }
 
-/** The groups of the menu. */
-export type ItemGroup = "Foundation" | "Agent" | "Input" | "Overlay" | "Navigation" | "Display"
+/**
+ * The groups of the menu. Data is work on many rows, Numbers is what stands behind a figure, Process is steps and signatures,
+ * Trust is who may do and who did what, and Build is where people shape the app themselves.
+ */
+export type ItemGroup =
+  | "Foundation"
+  | "Agent"
+  | "Data"
+  | "Numbers"
+  | "Process"
+  | "Trust"
+  | "Build"
+  | "Input"
+  | "Overlay"
+  | "Navigation"
+  | "Display"
 
 /** A value an agent may give. A source, an action and a link are names that the app or Sedef checks. */
 export type ScreenProp = { description: string; required?: true } & (
@@ -91,7 +106,7 @@ export interface Screen {
   title: string
   tier: Tier
   summary: string
-  /** What it is made of, by the names of the items. */
+  /** What it is made of, by the names of the items. All of them are there when it opens, and the one that is seen first comes first. */
   pieces: string[]
   /** What a person asks their coding agent for. */
   ask: string

@@ -70,7 +70,10 @@ function relevance(item: ItemRules, query: string[]): number {
       const present = new Set(words(text))
       return total + weight * query.filter((word) => present.has(word)).length
     },
-    named * 8 + (6 * named) / Math.max(name.length, 1),
+    named * 8 +
+      (6 * named) / Math.max(name.length, 1) +
+      // The whole question is another name for it.
+      (query.length > 0 && item.keywords.some((keyword) => words(keyword).join(" ") === query.join(" ")) ? 4 : 0),
   )
 }
 

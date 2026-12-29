@@ -70,12 +70,14 @@ const over = (a: string, b: string, part: number) => {
   return hexOf(rgbOf(a).map((x, i) => x * part + below[i]! * (1 - part)))
 }
 
-interface Lch {
+/** A color by how light it is from 0 to 1, how strong, and its hue in degrees, as OKLCH counts them. */
+export interface Lch {
   l: number
   c: number
   h: number
 }
-function toLch(hex: string): Lch {
+/** Into OKLCH. It takes a color such as "#1d5fae". */
+export function toLch(hex: string): Lch {
   const [r, g, b] = rgbOf(hex).map(toLinear) as Rgb
   const x = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
   const y = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
@@ -91,7 +93,7 @@ function toLch(hex: string): Lch {
   }
 }
 /** From OKLCH, where equal steps look equal. */
-function lch(l: number, c: number, h: number): string {
+export function lch(l: number, c: number, h: number): string {
   const [p, q] = [c * Math.cos((h * Math.PI) / 180), c * Math.sin((h * Math.PI) / 180)]
   const x = (l + 0.3963377774 * p + 0.2158037573 * q) ** 3
   const y = (l - 0.1055613458 * p - 0.0638541728 * q) ** 3

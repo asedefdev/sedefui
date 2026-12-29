@@ -18,6 +18,7 @@ export function AgentRunStates({ long }: { long: boolean }) {
   const labels: AgentRunLabels = {
     pause: "Pause",
     resume: "Resume",
+    stop: "Stop",
     person: "You",
     move: (title) => `Move ${title}`,
     moveHelp: "Drag it, or press the up and down arrow keys.",
@@ -119,6 +120,15 @@ export function AgentRunStates({ long }: { long: boolean }) {
           onRemove={none}
         />
       ))}
+      <AgentRun
+        label={long ? "Yarıda bekletilemeyen iş" : "Work that can only be stopped"}
+        steps={steps.working}
+        state="working"
+        stateLabel={words.working}
+        time="1:08"
+        labels={labels}
+        onStop={none}
+      />
     </div>
   )
 }

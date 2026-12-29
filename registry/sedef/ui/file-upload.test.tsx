@@ -10,6 +10,8 @@ import {
   FileUploadArea,
   FileUploadItem,
   FileUploadList,
+  FileUploadPicture,
+  type FileUploadPictureProps,
   FileUploadTrigger,
   type UploadFile,
 } from "./file-upload"
@@ -221,4 +223,90 @@ test.each(["light", "dark"])("has no axe violations in %s", async (theme) => {
   setTheme(theme)
   const screen = await render(<Example initial={files} onRetry={() => {}} />)
   await expectNoAxeViolations(screen.container)
+})
+
+/** One dot. */
+const dot =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+const onPicture = vi.fn()
+const one = (
+  props: Partial<FileUploadPictureProps> = {},
+  upload: Partial<React.ComponentProps<typeof FileUpload>> = {},
+) => (
+  <main>
+    <FileUpload accept="image/*" maxFiles={1} onSelect={onPicture} {...upload}>
+      <FileUploadPicture
+        label="Botun resmi"
+        fallback={<span>B</span>}
+        chooseLabel="Resim seç"
+        changeLabel="Değiştir"
+        removeLabel="Kaldır"
+        onRemove={() => {}}
+        brokenLabel="Bu resim açılamadı."
+        hint="En çok 5 MB"
+        {...props}
+      />
+    </FileUpload>
+  </main>
+)
+const group = () => page.getByRole("group", { name: "Botun resmi" })
+const press = (name: string) => page.getByRole("button", { name })
+afterEach(() => onPicture.mockClear())
+
+test("a picture that is chosen, dropped or pasted goes to the app", async () => {
+  await render(one())
+  await userEvent.upload(input(), file("a.png", "image/png"))
+  const items = (name: string) => {
+    const data = new DataTransfer()
+    data.items.add(file(name, "image/png"))
+    return data
+  }
+  const send = (event: Event) => group().element().dispatchEvent(event)
+  send(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: items("b.png") }))
+  send(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: items("c.png") }))
+  expect(onPicture.mock.calls.map(([files]) => names(files))).toEqual([["a.png"], ["b.png"], ["c.png"]])
+  // Text that is pasted is left alone.
+  const text = new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: new DataTransfer() })
+  send(text)
+  expect(text.defaultPrevented).toBe(false)
+})
+test("a picture is shown over what stood there, and only then it can be removed", async () => {
+  const onRemove = vi.fn()
+  const screen = await render(one({ onRemove }))
+  await expect.element(press("Resim seç")).toBeVisible()
+  expect(document.querySelector("[inert]")).toHaveTextContent("Kaldır")
+  await screen.rerender(one({ onRemove, src: dot }))
+  await expect.poll(() => getComputedStyle(group().element().querySelector("img")!).opacity).toBe("1")
+  await expect.element(press("Değiştir")).toBeVisible()
+  await press("Kaldır").click()
+  expect(onRemove).toHaveBeenCalledOnce()
+  await expect.element(press("Değiştir")).toHaveFocus()
+})
+test("a picture that cannot be read says so, and the face from before is there again", async () => {
+  const screen = await render(one({ src: dot }))
+  await screen.rerender(one({ src: "data:image/png;base64,AAAA" }))
+  await expect.element(page.getByRole("alert")).toHaveTextContent("Bu resim açılamadı.")
+  await expect.element(press("Resim seç")).toBeVisible()
+  await screen.rerender(one({ src: dot }))
+  await expect.element(page.getByRole("alert")).not.toBeInTheDocument()
+  await expect.element(page.getByText("En çok 5 MB")).toBeVisible()
+})
+test("an error of the app takes the place of the hint, and a disabled one takes nothing", async () => {
+  const screen = await render(one({ error: "Yalnızca resim." }))
+  await expect.element(page.getByRole("alert")).toHaveTextContent("Yalnızca resim.")
+  await screen.rerender(one({ src: dot }, { disabled: true }))
+  const data = new DataTransfer()
+  data.items.add(file("a.png", "image/png"))
+  group()
+    .element()
+    .dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: data }))
+  expect(onPicture).not.toHaveBeenCalled()
+  await expect.element(press("Kaldır")).toBeDisabled()
+})
+test.each(["light", "dark"])("a picture has no accessibility problems in %s", async (theme) => {
+  setTheme(theme)
+  await render(one({ src: dot, error: "Yalnızca resim." }))
+  await settle()
+  await expectNoAxeViolations(document.body)
+  setTheme("light")
 })

@@ -8,7 +8,7 @@ export default defineItem({
   version: "0.1.0",
   tier: "free",
   summary: "A list of actions that opens from a button.",
-  keywords: ["menu", "actions menu", "context menu", "overflow menu", "more button", "kebab", "three dots"],
+  keywords: ["menu", "actions menu", "overflow menu", "more button", "kebab", "three dots"],
   useWhen: [
     "A row or a page has several actions and only one or two deserve a button.",
     "The user switches a few view options on or off.",

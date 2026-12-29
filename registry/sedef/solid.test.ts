@@ -11,7 +11,7 @@ const files = globSync(["registry/sedef/ui/*.tsx", "examples/**/*.tsx", "apps/*/
 const line =
   /^(?:border(?:-[xytblrse])?|border-(?:dashed|border|input|brand|destructive)|divide-[xy]|[hw]-px|(?:bg|before:bg|after:bg)-border|ring-[12]|bg-(?:linear|radial|conic|gradient)\S*)$/
 /** People who ask for more contrast, or who move with the keyboard, do get a line. So does whoever turns colors off. */
-const asked = /(?:contrast-more|focus|forced-colors)[a-z-]*\]?:/
+const asked = /(?:contrast-more|focus|forced-colors)[a-z-]*(?:\/[a-z]+)?\]?:/
 
 test.each(files)("%s draws no lines", (file) => {
   const strings = [...readFileSync(root + file, "utf8").matchAll(/"([^"\n]*)"|`([^`]*)`/g)].map(

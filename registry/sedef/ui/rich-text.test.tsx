@@ -116,3 +116,40 @@ test.each(["light", "dark"] as const)("is accessible in %s", async (theme) => {
   await settle()
   await expectNoAxeViolations(container)
 })
+
+const people = [
+  { id: "d1", name: "Deniz Kaya", href: "#d1" },
+  { id: "d2", name: "Deniz Kaya", href: "#d2" },
+  { id: "l", name: "Ledger" },
+]
+
+test("a name that is called becomes a chip, and code, links and addresses are left alone", async () => {
+  const text = "**@Deniz Kaya** ask @Ledger, not @Nobody. `@Ledger` [@Ledger](/x) a@Ledger.example\n\n- @Ledger again"
+  await render(<RichText text={text} copyLabel="Copy" mentions={people} called={["d2", "l", "l"]} />)
+  const chips = [...document.querySelectorAll("[data-slot=mention]")]
+  expect(chips.map((one) => one.getAttribute("href"))).toEqual(["#d2", null, null])
+  expect(document.querySelector("code")!.textContent).toBe("@Ledger")
+  await expect.element(page.getByRole("link", { name: "@Ledger" })).toHaveAttribute("href", "/x")
+})
+
+test("a name that is only half there while the text comes in does not flash", async () => {
+  const { rerender } = await render(<RichText text="Ask @Led" busy copyLabel="Copy" mentions={people} />)
+  expect(document.body.textContent).not.toContain("@Led")
+  await rerender(<RichText text="Ask @Ledger now" copyLabel="Copy" mentions={people} />)
+  expect(document.querySelectorAll("[data-slot=mention]")).toHaveLength(1)
+})
+
+test("the app draws a link and a name itself", async () => {
+  await render(
+    <RichText
+      text="[terms](/terms) and [out](https://x.example), @Ledger"
+      copyLabel="Copy"
+      mentions={people}
+      renderLink={({ href, children }) => (href.startsWith("/") ? <a href={`/app${href}`}>{children}</a> : undefined)}
+      renderMention={(person, name) => <b data-id={person.id}>{name}</b>}
+    />,
+  )
+  await expect.element(page.getByRole("link", { name: "terms" })).toHaveAttribute("href", "/app/terms")
+  await expect.element(page.getByRole("link", { name: /out/ })).toHaveAttribute("href", "https://x.example")
+  expect(document.querySelector("[data-id=l]")!.textContent).toBe("Ledger")
+})

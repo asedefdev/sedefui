@@ -5,7 +5,7 @@ export default defineItem({
   title: "Rich Text",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.2.1",
   tier: "free",
   summary:
     "The Markdown an agent writes, shown while it writes. Nothing jumps, and light passes only over the line that is being written.",
@@ -19,7 +19,7 @@ export default defineItem({
     { when: "People change the text.", use: "Editor." },
     {
       when: "The text has no Markdown in it, such as the words of a person in a conversation.",
-      use: "A paragraph, or Conversation Text.",
+      use: "A paragraph, or MentionText from Mention when people are called in it.",
     },
     { when: "The answer is records to sort, filter or select.", use: "Data Table." },
   ],
@@ -31,6 +31,18 @@ export default defineItem({
     },
   ],
   variants: [
+    {
+      prop: "mentions",
+      value: '[{ id: "ledger", name: "Ledger", face: <Avatar … />, href: "/agents/ledger" }]',
+      meaning:
+        "Those whose names become chips when the text calls them with an @. Code and links are left alone. called tells two with the same name apart.",
+    },
+    {
+      prop: "renderLink",
+      value: "({ href, children }) => <Link href={href}>{children}</Link>",
+      meaning:
+        "Draws a link with your router. Return undefined to leave one as it is. renderMention does the same for a name.",
+    },
     {
       prop: "busy",
       value: "true",
@@ -83,8 +95,8 @@ export function Answer({ text, again }: { text: string; again: () => void }) {
   ],
   checks: ["no-raw-element"],
   dependencies: ["cn"],
-  registryDependencies: ["button", "theme"],
-  lib: ["beds", "markdown", "prose"],
+  registryDependencies: ["button", "mention", "theme"],
+  lib: ["beds", "markdown", "markdown-mentions", "mentions", "prose"],
   screen: {
     parts: [
       {
@@ -97,5 +109,13 @@ export function Answer({ text, again }: { text: string; again: () => void }) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.2.1", notes: "A long text without spaces, such as an address or a code, no longer slows it down." },
+    {
+      version: "0.2.0",
+      notes:
+        "mentions shows a name as a chip with a face. renderLink and renderMention let the app draw a link or a name itself. Code between two or more backticks may hold backticks of its own.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

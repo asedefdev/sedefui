@@ -5,7 +5,7 @@ export default defineItem({
   title: "Decision Card",
   kind: "component",
   group: "Agent",
-  version: "0.4.1",
+  version: "0.5.1",
   tier: "free",
   summary:
     "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
@@ -18,6 +18,8 @@ export default defineItem({
     "inbox",
     "exact text",
     "screenshot",
+    "order",
+    "collapse decided",
   ],
   useWhen: [
     "An agent needs a yes before it does something.",
@@ -32,18 +34,43 @@ export default defineItem({
   parts: [
     {
       name: "DecisionCard",
-      description: "One decision. Takes kind and state. A decided card stays, and shows its outcome.",
+      description:
+        "One decision. Takes kind and state. A decided card stays, and shows its outcome. With compact it becomes one line, which opens again.",
     },
     {
       name: "DecisionAgent",
       description:
-        "Who asks. Comes first. aside stands at the end, such as when it was asked, and face takes the Avatar of an agent that has one, the same as everywhere in the app. Without it stands a round mark, whose picture icon replaces.",
+        "Who asks. Comes first. aside stands at the end, such as when it was asked, and face takes the Avatar of an agent that has one, the same as everywhere in the app. Without it stands a round mark, whose picture icon replaces. topic says below the name what it is about, in a word or two, and wants a face of size lg.",
     },
     {
       name: "DecisionTitle",
       description: "What the agent wants or asks, in one sentence. Takes level for the heading, 3 by default.",
     },
     { name: "DecisionReason", description: "Why, in one or two sentences." },
+    {
+      name: "DecisionItem",
+      description:
+        "The one thing it is about, such as what will be bought: its picture, its name and a detail. Without a picture it takes an icon, or date for a leaf of the calendar. tone is danger when it will be gone afterwards.",
+    },
+    {
+      name: "DecisionFacts",
+      description: "What a person needs to know to decide, as names and values, such as the amount and the day.",
+    },
+    {
+      name: "DecisionFact",
+      description:
+        "One line of DecisionFacts. strong is for the one that decides, such as the total. It stands last, and larger.",
+    },
+    {
+      name: "DecisionNote",
+      description:
+        "One sentence that a person must not miss, such as that it cannot be undone. tone is warning or danger.",
+    },
+    {
+      name: "DecisionDetails",
+      description:
+        "A row that says where it goes, and opens all that will be sent. source is never cut, because the end of a long address says whose it is. It stays open when the decision comes from elsewhere.",
+    },
     {
       name: "DecisionChanges",
       description:
@@ -57,7 +84,7 @@ export default defineItem({
     {
       name: "DecisionContent",
       description:
-        "Exactly what will be sent or run, as plain text, such as an email or a command. A long one scrolls in its place, and moreLabel says that it goes on. Pass the text that the app really sends, never a summary by the agent. Characters that nobody would see are spelled out. code is for commands.",
+        "Exactly what will be sent or run, as plain text, such as an email or a command. A long one scrolls in its place, and moreLabel says that it goes on. Pass the text that the app really sends, never a summary by the agent. Characters that nobody would see are spelled out. code is for commands, and bubble for a message to a person.",
     },
     {
       name: "DecisionPicture",
@@ -77,11 +104,12 @@ export default defineItem({
     {
       name: "DecisionActions",
       description:
-        "The buttons. confirmLabel says what happens. A double click decides once. When onConfirm returns a promise, the button waits for it, so let the promise end once the new state is there. blockedReason says why the person cannot confirm yet.",
+        "The buttons. confirmLabel says what happens. large makes them easy to touch, and danger is for what cannot be undone. A double click decides once. When onConfirm returns a promise, the button waits for it, so let the promise end once the new state is there. blockedReason says why the person cannot confirm yet.",
     },
     {
       name: "DecisionOutcome",
-      description: "What came of it, in the place of the buttons. After failed the buttons stay.",
+      description:
+        "What came of it, in the place of the buttons. After failed the buttons stay. aside names the thing it was about and time says when, which a compact card needs.",
     },
     {
       name: "DecisionQueue",
@@ -96,6 +124,12 @@ export default defineItem({
       meaning: "The agent wants to do something. Needs DecisionChanges or DecisionContent.",
     },
     { prop: "kind", value: "choose", meaning: "The agent asks something. Use DecisionOptions or a field of your own." },
+    {
+      prop: "compact",
+      value: "true",
+      meaning:
+        "For a conversation with many decisions. Once decided, one line stays. Needs openLabel and closeLabel, and an aside in DecisionOutcome.",
+    },
     { prop: "state", value: "waiting", meaning: "Nobody has decided. The only state with the agent mark." },
     { prop: "state", value: "sending", meaning: "Decided and on its way." },
     { prop: "state", value: "approved", meaning: "A person said yes." },
@@ -154,6 +188,33 @@ export function SendEmail({ state, email, screen, send, decline }: Props) {
       <DecisionContent label="The email" moreLabel="More">{email}</DecisionContent>
       <DecisionActions confirmLabel="Send the email" onConfirm={send} declineLabel="Do not send" onDecline={decline} />
       <DecisionOutcome>{state === "approved" ? "Sent" : "Nothing was sent"}</DecisionOutcome>
+    </DecisionCard>
+  )
+}`,
+    },
+    {
+      title: "An assistant wants to buy something, in a conversation",
+      kind: "good",
+      code: `import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { DecisionActions, DecisionAgent, DecisionCard, DecisionContent, DecisionDetails, DecisionFact, DecisionFacts, DecisionItem, DecisionNote, DecisionOutcome, type DecisionState, DecisionTitle } from "@/components/ui/decision-card"
+import { CartIcon } from "@/lib/more-icons"
+
+interface Props { state: DecisionState; time?: string; form: string; order: () => Promise<void>; decline: () => Promise<void> }
+
+export function Order({ state, time, form, order, decline }: Props) {
+  return (
+    <DecisionCard kind="approve" state={state} compact openLabel="Show the order" closeLabel="Hide the order">
+      <DecisionAgent topic="Shopping" topicIcon={<CartIcon />} face={<Avatar kind="agent" tone="lagoon" cut={8} size="lg"><AvatarFallback>De</AvatarFallback></Avatar>}>Desk</DecisionAgent>
+      <DecisionTitle>Place this order?</DecisionTitle>
+      <DecisionItem picture="/thermos.jpg" icon={<CartIcon />} detail="White, 710 ml">Travel mug</DecisionItem>
+      <DecisionFacts>
+        <DecisionFact name="Delivery">Tomorrow</DecisionFact>
+        <DecisionFact name="Total" strong>€42.90</DecisionFact>
+      </DecisionFacts>
+      <DecisionNote>The shop takes nothing back.</DecisionNote>
+      <DecisionDetails source="shop.example.com" label="Details" closeLabel="Close"><DecisionContent label="The form" moreLabel="More">{form}</DecisionContent></DecisionDetails>
+      <DecisionActions large confirmLabel="Place the order" onConfirm={order} declineLabel="Do not buy" onDecline={decline} />
+      <DecisionOutcome aside="Travel mug" time={time}>{state === "approved" ? "Ordered" : "Not ordered"}</DecisionOutcome>
     </DecisionCard>
   )
 }`,
@@ -261,6 +322,12 @@ export function Reminders({ send }: { send: () => void }) {
     ],
   },
   changelog: [
+    { version: "0.5.1", notes: "The pictures of a folded card are loaded when it is opened." },
+    {
+      version: "0.5.0",
+      notes:
+        "For cards in a conversation: compact leaves one line of a decided card, and DecisionItem, DecisionFacts, DecisionNote and DecisionDetails say at a glance what it is about. DecisionAgent takes a topic, DecisionActions large and danger, DecisionContent bubble, DecisionOutcome aside and time. The hint of DecisionScope takes no room while it is off. No change in your code is needed.",
+    },
     { version: "0.4.1", notes: "The chosen answer stands out from the others: nothing dims its plate any more." },
     { version: "0.4.0", notes: "DecisionAgent takes the face of the agent." },
     { version: "0.3.1", notes: "Characters that are spelled out can be read well in every theme." },

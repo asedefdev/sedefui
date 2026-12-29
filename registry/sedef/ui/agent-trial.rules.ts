@@ -5,7 +5,7 @@ export default defineItem({
   title: "Agent Trial",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "The same work done twice, with the old and with the new instructions. Only what came out different is shown, and people say which is better before they see which one is new.",
@@ -90,5 +90,8 @@ export function Answers({ cases, labels, act }: { cases: TrialCase[]; labels: Ag
   registryDependencies: ["theme", "button", "rolling-number"],
   lib: ["suggest", "words"],
   screen: { unavailable: "A person judges the work of the agent here. If the agent drew it, it would judge itself." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "The quiet button is as easy to read as the main one, on a plate in the dark, too." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

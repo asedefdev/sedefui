@@ -52,7 +52,7 @@ test("single-primary and confirm-destructive are warnings", () => {
     Object.values(checks)
       .filter((c) => c.severity === "warning")
       .map((c) => c.id),
-  ).toEqual(["single-primary", "confirm-destructive", "disabled-reason"])
+  ).toEqual(["single-primary", "confirm-destructive", "disabled-reason", "notice-parts"])
 })
 test("every guideline topic has four to six entries", () => {
   expect(Object.keys(guidelines).sort()).toEqual(["copy", "density", "layout", "motion", "states"])

@@ -4,7 +4,7 @@ export default defineItem({
   name: "data-table",
   title: "Data Table",
   kind: "component",
-  group: "Display",
+  group: "Data",
   version: "0.2.0",
   tier: "free",
   summary:

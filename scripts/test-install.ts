@@ -46,7 +46,8 @@ const types: Record<string, string> = {
   ".json": "application/json",
   ".woff2": "font/woff2",
 }
-const server = createServer((request, response) => {
+// shadcn keeps its connections while it installs packages, and would find them closed after five seconds.
+const server = createServer({ keepAliveTimeout: 120_000 }, (request, response) => {
   const path = normalize(new URL(request.url ?? "/", "http://localhost").pathname)
   const file = path.startsWith("/r/")
     ? join(root, "examples/viewer/public", path)
@@ -93,7 +94,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 ${paid.imports}
 ${whole.map(({ component, file }) => `import { ${component} } from "@/components/screens/${file}"`).join("\n")}
 
-const screens: Record<string, () => React.JSX.Element> = { ${whole.map(({ name, component }) => `${name}: () => <div className="h-dvh"><${component} language="en" /></div>`).join(", ")} }
+const screens: Record<string, () => React.JSX.Element> = { ${whole.map(({ name, component }) => `"${name}": () => <div className="h-dvh"><${component} language="en" /></div>`).join(", ")} }
 
 const roles = [{ value: "editor", label: "Editor" }, { value: "viewer", label: "Viewer" }]
 
@@ -310,7 +311,9 @@ async function main() {
     run("npx", ["--no-install", "vite", "build"]),
   ])
   const report = await checkPaths(["src"], app)
-  if (report.errors > 0) throw new Error(JSON.stringify(report.findings, null, 2))
+  // The papers are drawings of what other companies have printed, in their colors and not in ours.
+  const mistakes = report.findings.filter(({ file, severity }) => severity === "error" && !/review-papers/.test(file))
+  if (mistakes.length > 0) throw new Error(JSON.stringify(mistakes, null, 2))
 
   const browser = await chromium.launch()
   try {
@@ -462,5 +465,5 @@ try {
   server.close()
   server.closeAllConnections()
   if (process.env.KEEP) console.log(`kept ${app}`)
-  else rmSync(folder, { recursive: true, force: true })
+  else rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
 }

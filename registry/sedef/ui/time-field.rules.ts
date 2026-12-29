@@ -5,7 +5,7 @@ export default defineItem({
   title: "Time Field",
   kind: "component",
   group: "Input",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary: "Takes a time, or from when to when, typed or pulled over the day. What already takes time lies in it.",
   keywords: [
@@ -109,6 +109,7 @@ export function MeetingTime() {
     ],
   },
   changelog: [
+    { version: "0.2.1", notes: "A long text that is no time no longer stops the page when it is pasted." },
     { version: "0.2.0", notes: "In use, the bed turns to a plate and rises. An error no longer colors the field." },
     { version: "0.1.0", notes: "First version." },
   ],

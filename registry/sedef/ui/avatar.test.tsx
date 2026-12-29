@@ -4,7 +4,7 @@ import { render } from "vitest-browser-react"
 import { expectNoAxeViolations } from "@/registry/test/axe"
 import { setTheme } from "@/registry/test/theme"
 import { tones } from "@/registry/sedef/theme.tokens"
-import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, avatarTones } from "./avatar"
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AvatarTeam, avatarTones } from "./avatar"
 
 const pixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 const avatar = (src: string, label?: string) => (
@@ -175,4 +175,56 @@ test.each(["ltr", "rtl"])("in a group people overlap, and the tile of an agent c
   expect([first.mask, between(first.box, tile.box)]).toEqual(["none", 2])
   expect(tile.mask).toContain("radial-gradient")
   expect(between(tile.box, last.box)).toBe(-6)
+})
+
+test("the letters grow with the size, also with one that the app sets", async () => {
+  const letters = (props: { size?: "sm" | "lg" | "xl"; className?: string }) => (
+    <Avatar {...props}>
+      <AvatarFallback>AL</AvatarFallback>
+    </Avatar>
+  )
+  await render(
+    <>
+      {letters({ size: "sm" })}
+      {letters({})}
+      {letters({ size: "lg" })}
+      {letters({ size: "xl" })}
+      {letters({ className: "size-24" })}
+    </>,
+  )
+  const all = [...document.querySelectorAll<HTMLElement>("[data-slot=avatar-fallback]")]
+  const wide = all.map((one) => one.parentElement!.getBoundingClientRect().width)
+  const high = all.map((one) => Number.parseFloat(getComputedStyle(one).fontSize))
+  expect(wide).toEqual([...wide].sort((a, b) => a - b))
+  expect(new Set(wide).size).toBe(5)
+  expect(high[0]).toBe(10)
+  expect(high[1]).toBeCloseTo(12, 1)
+  expect(high.slice(1)).toEqual([...high.slice(1)].sort((a, b) => a - b))
+  expect(high[4]).toBeGreaterThan(36)
+})
+test.each([1, 2, 3, 4, 6])("a team of %i lies in the place of one", async (count) => {
+  await render(
+    <AvatarTeam size="xl" aria-label="Warehouse">
+      {Array.from({ length: count }, (_, index) => (
+        <Avatar key={index} kind={index % 2 ? "person" : "agent"}>
+          <AvatarFallback>{index}</AvatarFallback>
+        </Avatar>
+      ))}
+    </AvatarTeam>,
+  )
+  const tile = document.querySelector("[data-slot=avatar-team]")!.getBoundingClientRect()
+  const faces = [...document.querySelectorAll("[data-slot=avatar]")]
+    .map((one) => one.getBoundingClientRect())
+    .filter((one) => one.width > 0)
+  expect(faces).toHaveLength(Math.min(4, count))
+  await expect.element(page.getByRole("img", { name: "Warehouse" })).toBeVisible()
+  for (const face of faces) {
+    expect(face.width).toBeCloseTo(face.height, 1)
+    expect(face.left).toBeGreaterThanOrEqual(tile.left - 0.1)
+    expect(face.right).toBeLessThanOrEqual(tile.right + 0.1)
+    expect(face.bottom).toBeLessThanOrEqual(tile.bottom + 0.1)
+  }
+  // Together they reach all four sides.
+  expect(Math.min(...faces.map((one) => one.top))).toBeCloseTo(tile.top, 0)
+  expect(Math.max(...faces.map((one) => one.bottom))).toBeCloseTo(tile.bottom, 0)
 })

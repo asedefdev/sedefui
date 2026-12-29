@@ -5,7 +5,7 @@ export default defineItem({
   title: "App Help",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "An agent that answers by the screen a person is on. It leaves its panel, goes to the place on the screen, and stands beside it until the person has used it.",
@@ -116,5 +116,8 @@ export function Help(props: AppHelpProps) {
     unavailable:
       "It shows places in the app around it, and a screen that an agent draws has none of their names. Your agent answers with a HelpTopic instead.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "The quiet button is as easy to read as the main one, on a plate in the dark, too." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

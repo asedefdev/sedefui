@@ -4,7 +4,7 @@ export default defineItem({
   name: "document-check",
   title: "Document Check",
   kind: "component",
-  group: "Agent",
+  group: "Data",
   version: "0.1.0",
   tier: "pro",
   summary:

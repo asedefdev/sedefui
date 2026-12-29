@@ -49,9 +49,11 @@ function Blocked({ when, render: given, children }: BlockedProps) {
   return (
     <Popover.Root
       open={when && asked}
-      onOpenChange={(open, { reason }) => {
+      onOpenChange={(open, { reason, cancel }) => {
         // Pressing the button again asks again. It does not hide the answer.
         if (when && (open || reason !== "trigger-press")) setOpen(open)
+        // Told, not only left out: else it counts as opened by a press, and no longer opens on hover.
+        else cancel()
       }}
     >
       <Popover.Trigger

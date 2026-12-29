@@ -4,7 +4,7 @@ export default defineItem({
   name: "paste-table",
   title: "Paste Table",
   kind: "component",
-  group: "Input",
+  group: "Data",
   version: "0.1.0",
   tier: "pro",
   summary:

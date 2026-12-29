@@ -22,6 +22,9 @@ import { Rating, RatingValue } from "@/components/ui/rating"
 import { TimeField } from "@/components/ui/time-field"
 import { ValuesInput } from "@/components/ui/values-input"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { ContextMenuItem } from "@/components/ui/context-menu"
+import { Slider } from "@/components/ui/slider"
+import { ToggleGroup } from "@/components/ui/toggle-group"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { AgentRun } from "@/components/ui/agent-run"
@@ -29,6 +32,8 @@ import { PromptArea, PromptGoal, PromptInput, PromptWays } from "@/components/ui
 import { AnswerSources, AnswerText, SourcedAnswer } from "@/components/ui/sourced-answer"
 import { Permission, PermissionLimit, PermissionUse } from "@/components/ui/agent-permissions"
 import { Handoff, HandoffActions, HandoffNote, HandoffSentence } from "@/components/ui/handoff"
+import { Notice } from "@/components/ui/notice"
+import { Setting, SettingsSection } from "@/components/ui/settings-list"
 import { Trash, Other } from "somewhere"
 `
 /** Runs the checks on JSX placed in a component that imports every Sedef part. */

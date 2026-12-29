@@ -4,7 +4,7 @@ export default defineItem({
   name: "usage",
   title: "Usage",
   kind: "component",
-  group: "Display",
+  group: "Numbers",
   version: "0.1.0",
   tier: "free",
   summary:

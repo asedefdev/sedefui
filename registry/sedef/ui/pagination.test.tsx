@@ -184,6 +184,15 @@ test("many pages: keys turn one page, ten pages, and go to both ends", async () 
   expect(go.mock.calls.flat()).toEqual([4, 2, 13, 1, 84, 1])
   await expect.element(slider()).toHaveAttribute("aria-valuetext", "3 / 84")
 })
+test.each([
+  [4, ["2", "3", "4"]],
+  [20, ["5", "10", "15", "20"]],
+  [84, ["20", "40", "60", "80"]],
+])("many pages: of %d, round ones are named along the way", async (total, named) => {
+  await render(track({ total, page: 1 }))
+  const marks = [...document.querySelectorAll('[data-slot="pagination-track"] span[aria-hidden]')]
+  expect(marks.map((one) => one.textContent).filter((one) => one && one !== "1")).toEqual(named)
+})
 test("many pages: in rtl the left arrow goes on", async () => {
   document.documentElement.dir = "rtl"
   const go = vi.fn()

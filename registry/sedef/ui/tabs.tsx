@@ -1,5 +1,7 @@
 "use client"
 
+import * as React from "react"
+import { useDirection } from "@base-ui/react/direction-provider"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cn } from "cn"
 
@@ -24,6 +26,20 @@ type TabsListProps = StyledProps<TabsPrimitive.List.Props> &
   /** Names the row of tabs, or points to the heading that does. */
   ({ "aria-label": string } | { "aria-labelledby": string })
 
+/** The plate under the chosen tab. Base UI measures while it renders, so it has to render once more after the page has turned around. */
+function Indicator() {
+  const direction = useDirection()
+  const [, measure] = React.useReducer((times: number) => times + 1, 0)
+  React.useLayoutEffect(() => measure(), [direction])
+  return (
+    <TabsPrimitive.Indicator
+      ref={lightOnMove}
+      data-slot="tabs-indicator"
+      className="nacre absolute top-(--active-tab-top) right-(--active-tab-right) bottom-(--active-tab-bottom) left-(--active-tab-left) -z-1 rounded-md bg-plate transition-[left,right,top,bottom] ease-out [transition-duration:400ms,200ms,400ms,200ms] data-[activation-direction=left]:[transition-duration:200ms,400ms,200ms,200ms] data-[activation-direction=up]:[transition-duration:200ms,200ms,200ms,400ms] motion-reduce:transition-none"
+    />
+  )
+}
+
 /** The row of tabs. Needs an aria-label. It scrolls sideways when it does not fit. */
 function TabsList({ className, children, activateOnFocus = true, ...props }: TabsListProps) {
   return (
@@ -37,11 +53,7 @@ function TabsList({ className, children, activateOnFocus = true, ...props }: Tab
       {...props}
     >
       {children}
-      <TabsPrimitive.Indicator
-        ref={lightOnMove}
-        data-slot="tabs-indicator"
-        className="nacre absolute top-(--active-tab-top) right-(--active-tab-right) bottom-(--active-tab-bottom) left-(--active-tab-left) -z-1 rounded-md bg-plate transition-[left,right,top,bottom] ease-out [transition-duration:400ms,200ms,400ms,200ms] data-[activation-direction=left]:[transition-duration:200ms,400ms,200ms,200ms] data-[activation-direction=up]:[transition-duration:200ms,200ms,200ms,400ms] motion-reduce:transition-none"
-      />
+      <Indicator />
     </TabsPrimitive.List>
   )
 }

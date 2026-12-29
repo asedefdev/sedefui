@@ -5,7 +5,7 @@ export default defineItem({
   title: "Avatar",
   kind: "component",
   group: "Display",
-  version: "0.3.0",
+  version: "0.4.0",
   tier: "free",
   summary:
     "A small picture or the initials of who did something. People are round, agents are a tile, in ink or in a tone of their own.",
@@ -19,6 +19,9 @@ export default defineItem({
     "bot avatar",
     "agent color",
     "bot face",
+    "group chat picture",
+    "room avatar",
+    "large avatar",
   ],
   useWhen: [
     "A person appears in a list, a comment or a menu.",
@@ -36,6 +39,11 @@ export default defineItem({
     {
       name: "AvatarGroup",
       description: "Overlaps a few people. Agents stand beside them, whole. Needs an aria-label.",
+    },
+    {
+      name: "AvatarTeam",
+      description:
+        "Up to four Avatars in the place of one, for a room, a team or a group chat. It takes the sizes of Avatar, and leaves out letters that would be too small to read. Without a name beside it, it needs an aria-label.",
     },
   ],
   variants: [
@@ -57,6 +65,13 @@ export default defineItem({
         "Which part of the star the tile shows. Only with a tone. Keep both with the agent, so that it looks the same everywhere.",
     },
     { prop: "size", value: "sm", meaning: "For a line of text, a card or a comment." },
+    { prop: "size", value: "lg", meaning: "For a list on a phone, or the head of a card or a page." },
+    {
+      prop: "size",
+      value: "xl",
+      meaning:
+        "For a page about one of them. For a size in between give className a size, such as size-14. The letters grow with it.",
+    },
     { prop: "busy", value: "true", meaning: "The agent is at work. Light passes over it. Say it in words, too." },
   ],
   accessibility: [
@@ -96,6 +111,22 @@ export function AgentName({ agent }: { agent: Agent }) {
 }`,
     },
     {
+      title: "The room of a team",
+      kind: "good",
+      code: `import { Avatar, AvatarFallback, AvatarTeam, type AvatarTone } from "@/components/ui/avatar"
+
+interface Agent { id: string; name: string; tone: AvatarTone; cut: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 }
+
+export function Room({ name, members }: { name: string; members: Agent[] }) {
+  return (
+    <div className="flex items-center gap-3">
+      <AvatarTeam size="lg">{members.map((agent) => <Avatar key={agent.id} kind="agent" tone={agent.tone} cut={agent.cut}><AvatarFallback>{agent.name[0]}</AvatarFallback></Avatar>)}</AvatarTeam>
+      <h2>{name}</h2>
+    </div>
+  )
+}`,
+    },
+    {
       title: "Account button without a name",
       kind: "bad",
       violates: "icon-button-name",
@@ -112,6 +143,11 @@ export function Account() {
   registryDependencies: ["theme"],
   screen: { unavailable: "It needs the picture and name of a real person, which come from the app." },
   changelog: [
+    {
+      version: "0.4.0",
+      notes:
+        "Two larger sizes, lg and xl. The letters grow with the size, also when a className sets it. AvatarTeam shows up to four in the place of one.",
+    },
     {
       version: "0.3.0",
       notes:

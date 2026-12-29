@@ -5,7 +5,7 @@ export default defineItem({
   title: "Tabs",
   kind: "component",
   group: "Navigation",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: "Switches between views of the same thing without leaving the page.",
   keywords: ["tab bar", "tab panel", "switch view", "sections"],
@@ -83,5 +83,11 @@ export function PageViews() {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "The plate stays under its tab when the page turns to a language that is read the other way.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

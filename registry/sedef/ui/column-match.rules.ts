@@ -4,7 +4,7 @@ export default defineItem({
   name: "column-match",
   title: "Column Match",
   kind: "component",
-  group: "Input",
+  group: "Data",
   version: "0.1.0",
   tier: "pro",
   summary:

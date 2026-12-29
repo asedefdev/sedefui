@@ -237,7 +237,6 @@ function MonthGrid({
                 type="button"
                 disabled={!isOpen(count)}
                 tabIndex={count === stop ? 0 : -1}
-                aria-label={`${name.long} ${year}`}
                 aria-pressed={isIn}
                 aria-current={countOf(now) === count ? "date" : undefined}
                 onPointerDown={(event) => {
@@ -268,9 +267,10 @@ function MonthGrid({
                 }}
                 data-month={count}
                 data-in={isIn ? "" : undefined}
-                className="h-[calc(var(--control-height)-var(--plate-inset))] cursor-default rounded-md px-2 text-muted-foreground transition-colors duration-200 outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-35 data-in:font-medium data-in:text-foreground aria-[current=date]:underline aria-[current=date]:decoration-2 aria-[current=date]:underline-offset-4 motion-reduce:transition-none forced-colors:data-in:outline-2"
+                className="relative h-[calc(var(--control-height)-var(--plate-inset))] cursor-default rounded-md px-2 text-muted-foreground transition-colors duration-200 outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-35 data-in:font-medium data-in:text-foreground aria-[current=date]:underline aria-[current=date]:decoration-2 aria-[current=date]:underline-offset-4 motion-reduce:transition-none forced-colors:data-in:outline-2"
               >
-                {name.short}
+                <span className="sr-only">{`${name.long} ${year}`}</span>
+                <span aria-hidden="true">{name.short}</span>
               </button>
             )
           })}

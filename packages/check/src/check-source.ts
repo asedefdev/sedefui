@@ -7,6 +7,7 @@ import { fieldLabel } from "./checks/field-label"
 import { iconButtonName } from "./checks/icon-button-name"
 import { noRawElement } from "./checks/no-raw-element"
 import { noRawValues } from "./checks/no-raw-values"
+import { noticeParts } from "./checks/notice-parts"
 import { requiresPart } from "./checks/requires-part"
 import { runPause } from "./checks/run-pause"
 import { singlePrimary } from "./checks/single-primary"
@@ -62,6 +63,7 @@ const all: Record<CheckId, Check> = {
     part: ["PermissionLimit", "PermissionUse"],
   }),
   "handoff-note": requiresPart({ check: "handoff-note", parent: "Handoff", part: "HandoffNote" }),
+  "notice-parts": noticeParts,
 }
 
 function lineCounter(code: string) {

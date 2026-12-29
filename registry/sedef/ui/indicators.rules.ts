@@ -4,7 +4,7 @@ export default defineItem({
   name: "indicators",
   title: "Indicators",
   kind: "component",
-  group: "Display",
+  group: "Numbers",
   version: "0.2.1",
   tier: "free",
   summary:

@@ -136,7 +136,8 @@ type PaginationTrackProps = Omit<React.ComponentProps<"div">, "children"> & {
 function marksOf(total: number) {
   const size = 10 ** Math.floor(Math.log10(total / 5))
   const step = [1, 2, 5, 10].map((one) => one * size).find((one) => one >= total / 5)!
-  const half = Math.max(1, Math.round(step / 2))
+  // A step of 5 has no half, and marks beside it would never be round.
+  const half = Math.max(1, Number.isInteger(step / 2) ? step / 2 : step)
   return Array.from({ length: Math.floor(total / half) }, (_, index) => (index + 1) * half).map((page) => ({
     page,
     isNamed: page % step === 0,

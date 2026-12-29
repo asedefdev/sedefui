@@ -4,7 +4,7 @@ import * as React from "react"
 import { Progress } from "@base-ui/react/progress"
 import { cn } from "cn"
 
-import { formatSize, splitName } from "@/registry/sedef/lib/files"
+import { accepts, formatSize, splitName } from "@/registry/sedef/lib/files"
 import {
   CircleAlertIcon,
   CircleCheckIcon,
@@ -13,7 +13,7 @@ import {
   UploadIcon,
   XIcon,
 } from "@/registry/sedef/lib/icons"
-import { smoothList, smoothText } from "@/registry/sedef/lib/motion"
+import { smoothHeight, smoothList, smoothText } from "@/registry/sedef/lib/motion"
 import { Button, type ButtonProps } from "@/registry/sedef/ui/button"
 
 /** A file in the list, and how far it is. */
@@ -45,23 +45,6 @@ function useUpload() {
   const upload = React.useContext(Upload)
   if (!upload) throw new Error("The parts of FileUpload must be inside it.")
   return upload
-}
-
-/** Reads the accept attribute the way a browser does, because a dropped file does not pass through it. */
-function accepts(accept: string | undefined, file: File) {
-  if (!accept) return true
-  const [name, type] = [file.name.toLowerCase(), file.type.toLowerCase()]
-  return accept
-    .toLowerCase()
-    .split(",")
-    .map((rule) => rule.trim())
-    .some((rule) =>
-      rule.startsWith(".")
-        ? name.endsWith(rule)
-        : rule.endsWith("/*")
-          ? type.startsWith(rule.slice(0, -1))
-          : rule !== "" && type === rule,
-    )
 }
 
 type FileUploadProps = Omit<React.ComponentProps<"div">, "onSelect"> & {
@@ -145,9 +128,9 @@ const droppedFiles = (data: DataTransfer) =>
     .filter((item) => item.kind === "file" && !item.webkitGetAsEntry()?.isDirectory)
     .flatMap((item) => item.getAsFile() ?? [])
 
-/** Where files can be dropped. It holds the text and the trigger. */
-function FileUploadArea({ className, children, ...props }: React.ComponentProps<"div">) {
-  const { disabled, open, take } = useUpload()
+/** What a place needs to take files that are dropped on it, and to show that it will. */
+function useDrop() {
+  const { disabled, take } = useUpload()
   const [over, setOver] = React.useState(false)
   // A file is being dragged somewhere over the window. The area shows itself before the pointer has found it.
   const [near, setNear] = React.useState(false)
@@ -172,25 +155,33 @@ function FileUploadArea({ className, children, ...props }: React.ComponentProps<
   }, [])
   const inside = (event: React.DragEvent) =>
     event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)
+  return {
+    "data-near": near && !disabled ? "" : undefined,
+    "data-over": over ? "" : undefined,
+    "data-disabled": disabled ? "" : undefined,
+    // Even when disabled, a dropped file must not replace the page. So it always takes the pointer.
+    onDragOver: (event: React.DragEvent) => event.preventDefault(),
+    onDragEnter: () => setOver(!disabled),
+    onDragLeave: (event: React.DragEvent) => {
+      if (!inside(event)) setOver(false)
+    },
+    onDrop: (event: React.DragEvent) => {
+      event.preventDefault()
+      setOver(false)
+      if (!disabled) take(droppedFiles(event.dataTransfer))
+    },
+  }
+}
+
+/** Where files can be dropped. It holds the text and the trigger. */
+function FileUploadArea({ className, children, ...props }: React.ComponentProps<"div">) {
+  const { disabled, open } = useUpload()
   return (
     <div
       data-slot="file-upload-area"
-      data-near={near && !disabled ? "" : undefined}
-      data-over={over ? "" : undefined}
-      data-disabled={disabled ? "" : undefined}
+      {...useDrop()}
       onClick={(event) => {
         if (!disabled && !(event.target as Element).closest("button, a, input")) open()
-      }}
-      // Even when disabled, a dropped file must not replace the page. So it always takes the pointer.
-      onDragOver={(event) => event.preventDefault()}
-      onDragEnter={() => setOver(!disabled)}
-      onDragLeave={(event) => {
-        if (!inside(event)) setOver(false)
-      }}
-      onDrop={(event) => {
-        event.preventDefault()
-        setOver(false)
-        if (!disabled) take(droppedFiles(event.dataTransfer))
       }}
       className={cn(
         "group/area flex flex-col items-center gap-3 rounded-xl bg-foreground/4 p-(--space-section) text-center text-sm text-muted-foreground transition duration-200 not-data-disabled:hover:bg-foreground/6 data-disabled:opacity-50 data-disabled:**:data-[slot=file-upload-trigger]:opacity-100 data-near:bg-brand/8! data-over:bg-brand/16! motion-reduce:transition-none",
@@ -225,6 +216,185 @@ function FileUploadTrigger({ className, variant = "outline", onClick, ...props }
       }}
       {...props}
     />
+  )
+}
+
+const pictureShapes = {
+  square: "rounded-xl",
+  round: "rounded-full",
+  tile: "rounded-[calc(32%*min(1,var(--corner)*2))]",
+}
+
+interface FileUploadPictureProps {
+  className?: string
+  /** Names it for screen readers, such as "Picture of the bot". */
+  label: string
+  /** The picture there is, or the one just chosen: an address, or one made with URL.createObjectURL. */
+  src?: string
+  /** Stands there while there is no picture, such as an Avatar with a letter. It is stretched to the whole place. */
+  fallback?: React.ReactNode
+  /** "round" for a person, "tile" for an agent, as an Avatar cuts them. */
+  shape?: keyof typeof pictureShapes
+  /** On the button while there is no picture, such as "Choose a picture". */
+  chooseLabel: string
+  /** On the button once there is one, such as "Change". */
+  changeLabel: string
+  /** On the button that takes it away, such as "Remove". */
+  removeLabel?: string
+  /** Without it, the picture can only be changed. */
+  onRemove?: () => void
+  /** Said when the file is not a picture after all, such as "This picture cannot be read. Choose another one." */
+  brokenLabel: string
+  /** What fits, such as "PNG or JPG, up to 5 MB". */
+  hint?: string
+  /** What was wrong with the last one, and what to do. It takes the place of the hint. */
+  error?: string
+  /** It is being sent. Light passes over it. */
+  busy?: boolean
+  /** More that can be done, such as a button for another color. */
+  children?: React.ReactNode
+}
+
+/** One picture: what there is, and the ways to another one. It is chosen, dropped or pasted. Belongs in a FileUpload with maxFiles={1}. */
+function FileUploadPicture({
+  className,
+  label,
+  src,
+  fallback,
+  shape = "square",
+  chooseLabel,
+  changeLabel,
+  removeLabel,
+  onRemove,
+  brokenLabel,
+  hint,
+  error,
+  busy = false,
+  children,
+}: FileUploadPictureProps) {
+  const { disabled, open, take, trigger } = useUpload()
+  // The one before stays until the next one is there, so the place is never empty.
+  const [shown, setShown] = React.useState<string>()
+  const [broken, setBroken] = React.useState<string>()
+  const isBroken = src !== undefined && broken === src
+  const isThere = src !== undefined && !isBroken
+  const wrong = error ?? (isBroken ? brokenLabel : undefined)
+  const said = wrong ?? hint
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      aria-busy={busy || undefined}
+      data-slot="file-upload-picture"
+      {...useDrop()}
+      onPaste={(event) => {
+        const files = [...event.clipboardData.files]
+        if (disabled || files.length === 0) return
+        event.preventDefault()
+        take(files)
+      }}
+      className={cn(
+        "group/area flex min-w-0 items-center gap-(--space-stack) rounded-2xl bg-foreground/4 p-(--space-stack) text-sm transition-colors duration-200 data-near:bg-brand/8! data-over:bg-brand/16! motion-reduce:transition-none",
+        className,
+      )}
+    >
+      <span
+        aria-hidden="true"
+        data-slot="file-upload-preview"
+        onClick={() => {
+          if (!disabled) open()
+        }}
+        className={cn(
+          "relative isolate grid size-[calc(var(--control-height)*2)] shrink-0 place-items-center overflow-hidden bg-foreground/7",
+          pictureShapes[shape],
+        )}
+      >
+        <span className="absolute inset-0 grid place-items-center text-muted-foreground *:size-full *:rounded-[inherit] [&>svg]:size-6">
+          {fallback ?? <UploadIcon />}
+        </span>
+        {[...new Set([shown, isBroken ? undefined : src])].map(
+          (one) =>
+            one !== undefined && (
+              <img
+                key={one}
+                src={one}
+                alt=""
+                draggable={false}
+                // It may have loaded or failed before React was there.
+                ref={(picture) => {
+                  if (!picture?.complete) return
+                  if (picture.naturalWidth > 0) setShown(one)
+                  else setBroken(one)
+                }}
+                onLoad={() => setShown(one)}
+                onError={() => setBroken(one)}
+                className={cn(
+                  "absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 motion-reduce:transition-none",
+                  isThere && one === shown && "opacity-100",
+                )}
+              />
+            ),
+        )}
+        <span
+          data-busy={busy ? "" : undefined}
+          className={cn(
+            "nacre-wait absolute inset-0 opacity-0 transition-opacity duration-300 motion-reduce:transition-none",
+            busy && "opacity-100",
+          )}
+        />
+        {/* What will happen when the file is let go. */}
+        <span className="absolute inset-0 grid place-items-center bg-brand text-brand-foreground opacity-0 transition-opacity duration-200 group-data-over/area:opacity-100 motion-reduce:transition-none">
+          <UploadIcon className="size-6" />
+        </span>
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-(--space-item)">
+        <div className="-ms-(--space-item) flex min-w-0 flex-wrap items-center gap-y-(--space-item)">
+          <FileUploadTrigger
+            size="sm"
+            variant="secondary"
+            className="ms-(--space-item) bg-plate shadow-raised transition duration-200 hover:bg-plate motion-reduce:transition-none"
+          >
+            <span ref={smoothText}>{isThere ? changeLabel : chooseLabel}</span>
+          </FileUploadTrigger>
+          {onRemove && (
+            <span
+              inert={!isThere}
+              className={cn(
+                "grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-250 ease-out motion-reduce:transition-none",
+                isThere && "grid-cols-[1fr] opacity-100",
+              )}
+            >
+              <span className="min-w-0 overflow-clip [overflow-clip-margin:4px]">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={disabled}
+                  className="ms-(--space-item)"
+                  onClick={() => {
+                    trigger.current?.focus()
+                    onRemove()
+                  }}
+                >
+                  {removeLabel}
+                </Button>
+              </span>
+            </span>
+          )}
+          {children && <span className="ms-(--space-item) flex flex-wrap gap-(--space-item)">{children}</span>}
+        </div>
+        {/* An error is read out. The hint is not, because it was there before. */}
+        <p
+          ref={smoothHeight}
+          role={wrong === undefined ? undefined : "alert"}
+          className={cn(
+            "min-w-0 text-xs text-pretty wrap-anywhere text-muted-foreground transition-colors duration-200 empty:hidden motion-reduce:transition-none",
+            wrong !== undefined && "text-destructive",
+          )}
+        >
+          {said && <span ref={smoothText}>{said}</span>}
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -361,6 +531,8 @@ export {
   FileUploadArea,
   FileUploadItem,
   FileUploadList,
+  FileUploadPicture,
+  type FileUploadPictureProps,
   FileUploadTrigger,
   type RejectedFile,
   type UploadFile,

@@ -2,6 +2,29 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.3.0
+
+- There are now 225 components, the theme, five ready themes and 48 whole screens. 123 of the components and seven of the screens are free.
+- For agents: runs that can be stopped, answers with their sources, plans, tests, budgets, memory, rights, and decisions that fold into one line.
+- For data: grids for hundreds of thousands of rows, a pivot, trees, spreads, flows, and views that can be saved and shared.
+- For work: forms with sections, imports, merges, approvals, steps, calendars, work plans and settings.
+- For numbers: parts of a whole over time, what went together with what, plans against what happened, and a sentence whose numbers can be pulled.
+- For money: lines of an invoice, price steps, one amount in several places, balances, who owes what, what can be paid today, and an income statement that opens down to the invoice.
+- For agents at work: what they did while you were away, which model is enough, what they have in their hands, tests that show what a new sentence made worse, and one bar that stops them all.
+- For planning: shifts, load, hours, days of a year, and goals that say whether they will be reached.
+- For systems: a query with what it would read, a live log, deliveries that failed, where a number comes from, and how long a service was down.
+- For places and paper: a map of a warehouse, scanning, a tour, a signature, pages that can be sorted, and a sheet that looks on paper as it does on the screen.
+- For decisions: offers side by side, votes, risks, an organization, links between records, and a talk whose decisions are written down.
+- Amounts are read in one way everywhere, also with the minus at the end or in brackets.
+- For phones: `tab-bar`, `prompt-area` in one line, and `conversation` for two people.
+- For the builder of a page: `page-preview` shows the live page beside the draft, `before-after` compares two pictures, and `picture-cards` lists what was made.
+- `prompt-area` takes a photo, offers ideas, and carries an answer or a list of what will be published. `stepper` shows long work with its time and its log. `code-view` shows what git says has changed.
+- `ranking`, `unfold`, and a line of `notice` whose room is kept.
+- What is written on a button is also what a person can say to press it, in months, weekdays and copied values too. Our tests now ask for that.
+- More icons, among them a cart, a key, a shield, a wallet and a terminal.
+- A screen brings everything that its helpers need.
+- `sedefui check` finds 17 kinds of mistakes, and knows that the title of a `Setting` names its control.
+
 ## 0.2.0
 
 - `editor` and `suggestions` are free. The editor takes and gives Markdown and HTML, understands what is pasted from other programs, and shows and changes the source of a text.

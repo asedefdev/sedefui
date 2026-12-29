@@ -359,6 +359,7 @@ const pass = "750ms cubic-bezier(0.2, 0.8, 0.2, 1)"
  * - nacre: lib/motion.ts lets it pass when the plate moves.
  * - nacre-toggle: it passes by itself when the element gets or loses data-checked.
  * - nacre-wait: it goes on passing while the element has aria-busy="true" or data-busy.
+ * - nacre-ring: a small ring for work that takes long. The light goes round it while it has data-busy, and with data-still as well it stays where it is.
  * Set --nacre to var(--nacre-on-ink) where the surface is dark on light, or light on dark.
  */
 const nacre: CssRules = {
@@ -389,6 +390,26 @@ const nacre: CssRules = {
       opacity: "var(--nacre, var(--nacre-on-plate))",
       "animation-play-state": "running",
     },
+    // The head of the light is ink, so that it can be seen on every ground, and the shell shines behind it.
+    ".nacre-ring": { position: "relative", "border-radius": "50%" },
+    ".nacre-ring::before, .nacre-ring::after": {
+      content: '""',
+      position: "absolute",
+      inset: "0",
+      "border-radius": "50%",
+      mask: "radial-gradient(farthest-side, transparent calc(100% - 2.5px), black calc(100% - 2px))",
+      opacity: "0",
+      transition: "opacity 200ms",
+    },
+    ".nacre-ring::before": { "background-color": "currentColor" },
+    ".nacre-ring::after": {
+      background:
+        "conic-gradient(transparent 8%, var(--nacre-1) 32%, var(--nacre-2) 48%, var(--nacre-3) 62%, currentColor 88%)",
+      animation: "nacre-round 1.4s linear infinite paused",
+    },
+    ".nacre-ring[data-busy]::before": { opacity: "0.12" },
+    ".nacre-ring[data-busy]::after": { opacity: "1", "animation-play-state": "running" },
+    ".nacre-ring[data-still]::after": { opacity: "0.45", "animation-play-state": "paused" },
     // A plate between two edges. The edge in front leaves first, and the one behind follows.
     ".glide": {
       transition:
@@ -400,12 +421,18 @@ const nacre: CssRules = {
       ".glide, .nacre-toggle::after": { transition: "none" },
       // The light does not move. While work goes on, it lies still over the whole surface.
       ".nacre-wait::after": { animation: "none", translate: "0", transition: "none" },
+      // The ring does not turn. It breathes, and holds its breath when nothing is heard of the work.
+      ".nacre-ring::before, .nacre-ring::after": { transition: "none" },
+      ".nacre-ring[data-busy]::after": { animation: "nacre-breathe 2s ease-in-out infinite alternate" },
+      ".nacre-ring[data-still]::after": { animation: "none" },
     },
     "@media (forced-colors: active)": {
       ".nacre::after, .nacre-toggle::after, .nacre-wait::after": { display: "none" },
     },
   },
   "@keyframes nacre": { to: { translate: "101%" } },
+  "@keyframes nacre-round": { to: { rotate: "1turn" } },
+  "@keyframes nacre-breathe": { from: { opacity: "0.3" }, to: { opacity: "1" } },
 }
 
 const active = ":is(:focus-visible, :has(input:focus-visible), [data-popup-open])"

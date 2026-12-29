@@ -5,7 +5,7 @@ export default defineItem({
   title: "Agent Run",
   kind: "component",
   group: "Agent",
-  version: "0.2.0",
+  version: "0.3.0",
   tier: "free",
   summary:
     "What an agent does, step by step. People see where it is, pause it, answer it, and change what comes next while it works.",
@@ -35,7 +35,7 @@ export default defineItem({
     {
       name: "AgentRun",
       description:
-        "Takes the steps and the state from the app and draws them. The plate lies on the step at work, and the light reaches as far as progress says. It keeps no time and moves no step by itself: onPause, onResume, onOrderChange and onRemove tell the app what the person wants.",
+        "Takes the steps and the state from the app and draws them. The plate lies on the step at work, and the light reaches as far as progress says. It keeps no time and moves no step by itself: onPause, onResume, onStop, onOrderChange and onRemove tell the app what the person wants. For work that cannot be held in the middle, give it only onStop.",
     },
   ],
   variants: [
@@ -125,7 +125,7 @@ export function Reminders({ steps, labels, resume }: { steps: AgentStep[]; label
       {
         name: "AgentRun",
         children: "none",
-        events: ["pause", "resume", "reorder", "remove"],
+        events: ["pause", "resume", "stop", "reorder", "remove"],
         props: {
           source: {
             type: "source",
@@ -138,6 +138,11 @@ export function Reminders({ steps, labels, resume }: { steps: AgentStep[]; label
     ],
   },
   changelog: [
+    {
+      version: "0.3.0",
+      notes:
+        "onStop ends work that cannot be held in the middle. onPause and onResume may be left out then. No change in your code is needed.",
+    },
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     {
       version: "0.1.1",

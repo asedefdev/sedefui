@@ -5,7 +5,7 @@ export default defineItem({
   title: "Agent Memory",
   kind: "component",
   group: "Agent",
-  version: "0.3.1",
+  version: "0.4.0",
   tier: "pro",
   summary:
     "What an agent keeps in mind, as sentences that read like a text or as a list of notes. Each says where it comes from, and people add to it, correct it or make the agent forget it where it stands.",
@@ -40,6 +40,11 @@ export default defineItem({
     },
   ],
   variants: [
+    {
+      prop: "titleSize",
+      value: "lg",
+      meaning: "On a page that is made of FormSections, so that all headings are equally large.",
+    },
     {
       prop: "layout",
       value: "text",
@@ -153,6 +158,7 @@ export function PriceMemory({ facts, labels, change }: { facts: MemoryFact[]; la
       "It belongs to the person, who judges what the agent has learned. An agent proposes a new fact through the app, which shows it there until the person agrees.",
   },
   changelog: [
+    { version: "0.4.0", notes: "titleSize makes the heading as large as that of a FormSection on the same page." },
     { version: "0.3.1", notes: "Without options, {} stays in the sentence as a person wrote it." },
     {
       version: "0.3.0",

@@ -5,13 +5,20 @@ import { render } from "vitest-browser-react"
 import { settle } from "@/registry/test/animations"
 import { expectNoAxeViolations } from "@/registry/test/axe"
 import { setTheme } from "@/registry/test/theme"
+import { Button } from "./button"
 import {
   PromptArea,
+  PromptAttach,
   PromptBar,
   PromptContext,
   PromptContextItem,
   PromptGoal,
+  PromptIdeas,
   PromptInput,
+  PromptNote,
+  PromptPanel,
+  PromptPanelItem,
+  PromptPanelList,
   PromptSend,
   PromptWays,
 } from "./prompt-area"
@@ -305,3 +312,315 @@ test.each(["light", "dark"] as const)(
     await expectNoAxeViolations(document.body)
   },
 )
+test("two with the same name are told apart when the words are sent, and a name is a chip meanwhile", async () => {
+  const sent: [string, string[]][] = []
+  let called: string[] = []
+  const twins = [
+    { id: "a", name: "Defter", note: "Muhasebe", face: <i data-testid="face" /> },
+    { id: "b", name: "Defter", note: "Depo" },
+  ]
+  await render(
+    <div className="mt-80 w-96">
+      <PromptArea onSend={(text) => void sent.push([text, called])}>
+        <PromptInput
+          label="Ajana yazın"
+          mentions={twins}
+          mentionsLabel="Kişiler"
+          onCalledChange={(ids) => (called = ids)}
+        />
+      </PromptArea>
+    </div>,
+  )
+  await input().click()
+  await userEvent.keyboard("@def{ArrowDown}{Enter}")
+  await expect.element(input()).toHaveValue("@Defter ")
+  await userEvent.keyboard("ve @def{Enter}")
+  expect(page.getByTestId("face").elements().length).toBeGreaterThan(0)
+  await userEvent.keyboard("saysın{Enter}")
+  expect(sent).toEqual([["@Defter ve @Defter saysın", ["b", "a"]]])
+  expect(called).toEqual([])
+})
+
+const line = (row: boolean) => (
+  <PromptArea row={row} onSend={() => {}}>
+    <PromptContext>
+      <PromptContextItem>Faturalar</PromptContextItem>
+    </PromptContext>
+    <PromptInput label="Ajana yazın" />
+    <PromptBar>
+      <Button variant="ghost" size="icon" aria-label="Ekle" />
+      <PromptSend label="Gönder" />
+    </PromptBar>
+  </PromptArea>
+)
+test.each(["ltr", "rtl"])(
+  "in one line the buttons stand around the field, and stay below when it grows: %s",
+  async (dir) => {
+    await render(<div dir={dir}>{line(true)}</div>)
+    const box = (element: Element) => element.getBoundingClientRect()
+    const [add, field, go] = [
+      page.getByRole("button", { name: "Ekle" }).element(),
+      slot("prompt-field"),
+      send().element(),
+    ]
+    const order = [add, field, go].map((one) => box(one).left)
+    expect(order).toEqual([...order].sort((a, b) => (dir === "rtl" ? b - a : a - b)))
+    expect(box(field).height).toBeCloseTo(box(go).height, 0)
+    expect(box(field).top).toBeCloseTo(box(go).top, 0)
+    expect(box(slot("prompt-context")).bottom).toBeLessThanOrEqual(box(field).top)
+    await input().fill("bir\niki\nüç\ndört")
+    expect(box(field).height).toBeGreaterThan(box(go).height * 2)
+    expect(box(go).bottom).toBeCloseTo(box(field).bottom, 0)
+    expect(box(add).bottom).toBeCloseTo(box(field).bottom, 0)
+  },
+)
+test("what is written, and the caret, stay when one line becomes two", async () => {
+  const screen = await render(line(true))
+  await input().fill("yarım kalan")
+  const field = input().element()
+  await screen.rerender(line(false))
+  expect(input().element()).toBe(field)
+  await expect.element(input()).toHaveValue("yarım kalan")
+  await expect.element(input()).toHaveFocus()
+  expect(send().element().getBoundingClientRect().top).toBeGreaterThanOrEqual(field.getBoundingClientRect().bottom)
+})
+
+const go = vi.fn()
+function Site({
+  row = false,
+  open = false,
+  note,
+  reason,
+}: {
+  row?: boolean
+  open?: boolean
+  note?: string
+  reason?: string
+}) {
+  const [photo, setPhoto] = React.useState<string>()
+  const [isNoted, setNoted] = React.useState(true)
+  return (
+    <div className="w-80">
+      <PromptArea row={row} onSend={() => {}}>
+        <PromptNote open={!!note && isNoted} closeLabel="Kapat" onClose={() => setNoted(false)}>
+          {note}
+        </PromptNote>
+        <PromptPanel
+          open={open}
+          title="Yayınlanacaklar"
+          count={30}
+          reason={reason}
+          actions={<Button disabled={!!reason}>Yayınla</Button>}
+        >
+          <PromptPanelList>
+            {Array.from({ length: 30 }, (_, index) => (
+              <PromptPanelItem key={index} onClick={() => go(index)}>
+                Değişiklik {index}
+              </PromptPanelItem>
+            ))}
+          </PromptPanelList>
+        </PromptPanel>
+        <PromptContext>
+          {photo && (
+            <PromptContextItem picture={photo} onRemove={() => setPhoto(undefined)} removeLabel="Fotoğrafı çıkar">
+              Fotoğraf
+            </PromptContextItem>
+          )}
+        </PromptContext>
+        <PromptInput label="Ajana yazın" />
+        <PromptBar>
+          <PromptAttach
+            label="Fotoğraf ekle"
+            accept="image/png"
+            maxSize={10}
+            wrongType="Yalnızca PNG."
+            tooLarge="Çok büyük."
+            onChoose={(file) => setPhoto(`data:,${file.name}`)}
+          />
+          <PromptSend label="Gönder" />
+        </PromptBar>
+      </PromptArea>
+    </div>
+  )
+}
+const drop = (name: string, type: string, size = 1) => {
+  const data = new DataTransfer()
+  data.items.add(new File(["x".repeat(size)], name, { type }))
+  slot("prompt-area").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }))
+}
+const tall = (name: string) => slot(name).getBoundingClientRect().height
+
+test.each([false, true])(
+  "what is closed takes no room, and the draft and the caret stay when it opens: row %s",
+  async (row) => {
+    const screen = await render(<Site row={row} />)
+    await settle()
+    const plain = tall("prompt-area")
+    const inner = slot("prompt-field").getBoundingClientRect().top - slot("prompt-area").getBoundingClientRect().top
+    // Only the inset of the area is above the field.
+    expect(inner).toBeLessThan(16)
+    await input().fill("yarım kalan")
+    ;(input().element() as HTMLTextAreaElement).setSelectionRange(2, 2)
+    await screen.rerender(<Site row={row} open />)
+    await settle()
+    expect(tall("prompt-area")).toBeGreaterThan(plain + 100)
+    expect(tall("prompt-panel")).toBeLessThan(innerHeight * 0.33 + 160)
+    await expect.element(input()).toHaveFocus()
+    expect((input().element() as HTMLTextAreaElement).selectionStart).toBe(2)
+    await page.getByRole("button", { name: "Değişiklik 2", exact: true }).click()
+    expect(go).toHaveBeenLastCalledWith(2)
+    expect(slot("prompt-area").scrollWidth).toBeLessThanOrEqual(slot("prompt-area").clientWidth)
+    await screen.rerender(<Site row={row} />)
+    // It still holds its rows while it closes, but nothing can be pressed.
+    expect(slot("prompt-panel").querySelectorAll("li")).toHaveLength(30)
+    expect(slot("prompt-panel").firstElementChild).toHaveAttribute("inert")
+    await settle()
+    expect(tall("prompt-area")).toBeCloseTo(plain, 0)
+    await expect.element(input()).toHaveValue("yarım kalan")
+  },
+)
+test("the panel says why its button cannot be used", async () => {
+  await render(<Site open reason="Önce süren iş bitsin." />)
+  await expect.element(page.getByText("Önce süren iş bitsin.")).toBeVisible()
+  expect(page.getByRole("region", { name: "Yayınlanacaklar 30" }).element()).toBeTruthy()
+})
+test("a note stays until it is closed, the next one takes its place, and the keyboard goes back to the field", async () => {
+  const screen = await render(<Site note="Bitti." />)
+  const words = page.getByText("Bitti.").element()
+  expect(words.closest("[role=status]")).toBe(slot("prompt-note"))
+  await screen.rerender(<Site note={"Uzun bir cevap. ".repeat(60)} />)
+  expect(document.contains(words)).toBe(true)
+  await settle()
+  expect(tall("prompt-note")).toBeLessThan(180)
+  // More than can be seen, so the keyboard can scroll it.
+  await expect.poll(() => words.parentElement!.tabIndex).toBe(0)
+  await input().click()
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}{Enter}")
+  await expect.element(input()).toHaveFocus()
+  await settle()
+  expect(tall("prompt-note")).toBeLessThan(1)
+})
+test("one picture is chosen or dropped, and what does not fit is said under the field", async () => {
+  await render(<Site />)
+  const before = tall("prompt-area")
+  drop("belge.pdf", "application/pdf")
+  await expect.element(page.getByRole("alert")).toHaveTextContent("Yalnızca PNG.")
+  await settle()
+  expect(tall("prompt-area")).toBeGreaterThan(before)
+  drop("dev.png", "image/png", 11)
+  await expect.element(page.getByRole("alert")).toHaveTextContent("Çok büyük.")
+  const file = document.querySelector<HTMLInputElement>("input[type=file]")!
+  const data = new DataTransfer()
+  data.items.add(new File(["x"], "vitrin.png", { type: "image/png" }))
+  file.files = data.files
+  file.dispatchEvent(new Event("change", { bubbles: true }))
+  await expect.element(page.getByText("Fotoğraf", { exact: true })).toBeVisible()
+  expect(document.querySelector("li img")).toHaveAttribute("src", "data:,vitrin.png")
+  expect(slot("prompt-problem").firstElementChild).toHaveAttribute("inert")
+  await page.getByRole("button", { name: "Fotoğrafı çıkar" }).click()
+  await expect.element(input()).toHaveFocus()
+})
+test("several files are taken at once, and each one that does not fit is named with its reason", async () => {
+  const onChooseMany = vi.fn()
+  const file = (name: string, type: string, size = 1) => new File(["x".repeat(size)], name, { type })
+  await render(
+    <PromptArea onSend={() => {}}>
+      <PromptInput label="Mesaj" />
+      <PromptBar>
+        <PromptAttach
+          label="Dosya ekle"
+          accept="image/png,.pdf"
+          maxSize={10}
+          wrongType="Yalnızca PNG ve PDF."
+          tooLarge="En çok 10 bayt."
+          onChooseMany={onChooseMany}
+        />
+      </PromptBar>
+    </PromptArea>,
+  )
+  const chooser = document.querySelector<HTMLInputElement>("input[type=file]")!
+  expect(chooser.multiple).toBe(true)
+  const give = (...files: File[]) => {
+    const data = new DataTransfer()
+    for (const one of files) data.items.add(one)
+    slot("prompt-area").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }))
+  }
+  give(
+    file("a.png", "image/png"),
+    file("plan.dwg", ""),
+    file("b.pdf", "application/pdf"),
+    file("dev.png", "image/png", 11),
+  )
+  expect(onChooseMany).toHaveBeenCalledOnce()
+  expect(onChooseMany.mock.lastCall![0].map(({ name }: File) => name)).toEqual(["a.png", "b.pdf"])
+  await expect
+    .poll(() => [...slot("prompt-problem").querySelectorAll("li")].map((one) => one.textContent))
+    .toEqual(["plan.dwg Yalnızca PNG ve PDF.", "dev.png En çok 10 bayt."])
+  await expect.element(page.getByRole("alert")).toBeVisible()
+  // None of them fits, so nothing is given on.
+  give(file("plan.dwg", ""))
+  expect(onChooseMany).toHaveBeenCalledOnce()
+  // What fits takes the words about the others away.
+  give(file("c.png", "image/png"))
+  expect(onChooseMany).toHaveBeenCalledTimes(2)
+  await expect.poll(() => slot("prompt-problem").firstElementChild!.hasAttribute("inert")).toBe(true)
+})
+test("an idea is written and not sent, another takes its place, and words of the person stay", async () => {
+  const onSend = vi.fn()
+  await render(
+    <PromptArea onSend={onSend}>
+      <PromptIdeas label="Öneriler" ideas={["Saatleri değiştir", "Hizmet ekle"]} />
+      <PromptInput label="Ajana yazın" />
+      <PromptSend label="Gönder" />
+    </PromptArea>,
+  )
+  await page.getByRole("button", { name: "Saatleri değiştir" }).click()
+  await expect.element(input()).toHaveValue("Saatleri değiştir")
+  await expect.element(input()).toHaveFocus()
+  expect((input().element() as HTMLTextAreaElement).selectionStart).toBe(17)
+  await page.getByRole("button", { name: "Hizmet ekle" }).click()
+  await expect.element(input()).toHaveValue("Hizmet ekle")
+  await input().fill("Bir de")
+  await page.getByRole("button", { name: "Hizmet ekle" }).click()
+  await expect.element(input()).toHaveValue("Bir de Hizmet ekle")
+  expect(onSend).not.toHaveBeenCalled()
+})
+test.each(["light", "dark"])("what opens around the field has no accessibility violations in %s", async (theme) => {
+  setTheme(theme)
+  await render(<Site open note={"Uzun bir cevap. ".repeat(60)} reason="Önce süren iş bitsin." />)
+  drop("belge.pdf", "application/pdf")
+  await expect.element(page.getByRole("alert")).toHaveTextContent("Yalnızca PNG.")
+  await settle()
+  await expectNoAxeViolations(document.body)
+})
+
+test("beside a field in a row of the app, the button that sends stands at the end", async () => {
+  const screen = await render(
+    <div className="w-120">
+      <PromptArea variant="bed" onSend={() => {}}>
+        <div className="flex items-end">
+          <PromptInput label="Ajana yazın" />
+          <PromptBar>
+            <PromptSend label="Gönder" />
+          </PromptBar>
+        </div>
+      </PromptArea>
+    </div>,
+  )
+  const end = () => {
+    const area = screen.container.querySelector("form")!.getBoundingClientRect()
+    return area.right - screen.getByRole("button", { name: "Gönder" }).element().getBoundingClientRect().right
+  }
+  expect(end()).toBeLessThan(12)
+
+  // The area itself as the row.
+  await screen.rerender(
+    <div className="w-120">
+      <PromptArea variant="bed" className="flex-row items-end" onSend={() => {}}>
+        <PromptInput label="Ajana yazın" />
+        <PromptSend label="Gönder" />
+      </PromptArea>
+    </div>,
+  )
+  expect(end()).toBeLessThan(12)
+})

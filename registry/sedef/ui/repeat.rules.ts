@@ -5,7 +5,7 @@ export default defineItem({
   title: "Repeat",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.2.0",
   tier: "pro",
   summary: "When something happens again, as a sentence whose parts can be changed, with its next runs below.",
   keywords: [
@@ -40,7 +40,8 @@ export default defineItem({
     {
       prop: "value.unit",
       value: "month",
-      meaning: "On days of the month. A month without such a day is left out, and the next runs show it.",
+      meaning:
+        "On days of the month. The 29th, 30th and 31st fall on the last day of a month that is too short for them, and the next runs show it.",
     },
   ],
   accessibility: [
@@ -99,5 +100,13 @@ export function ReportDays({ rule, labels, onChange }: { rule: RepeatRule; label
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.2.0",
+      notes:
+        "The 29th, 30th and 31st fall on the last day of a short month. Before, such a month was left out. If your server works out the runs with runsOf, update it at the same time, or both sides say something else.",
+    },
+    { version: "0.1.1", notes: "The next runs fit on a phone: months are written short." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

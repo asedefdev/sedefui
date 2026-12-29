@@ -71,8 +71,8 @@ export const checks: Record<CheckId, CheckDefinition> = {
   "run-pause": {
     id: "run-pause",
     severity: "error",
-    message: "People cannot pause this agent.",
-    fix: "Pass onPause and onResume to AgentRun, and stop the agent on the server when onPause is called.",
+    message: "People can neither pause nor stop this agent.",
+    fix: "Pass onPause and onResume to AgentRun, or onStop when the work cannot be held in the middle, and stop the agent on the server when they are called.",
   },
   "prompt-goal": {
     id: "prompt-goal",
@@ -97,5 +97,11 @@ export const checks: Record<CheckId, CheckDefinition> = {
     severity: "error",
     message: "The handoff does not say what follows from it.",
     fix: "Put a HandoffNote inside it that says what the agent will do, and that the person can take it back. Change it with the terms.",
+  },
+  "notice-parts": {
+    id: "notice-parts",
+    severity: "warning",
+    message: "The notice leaves a question open.",
+    fix: "Say all three: what happened, whom it touches, and what to do, even if that is nothing.",
   },
 }

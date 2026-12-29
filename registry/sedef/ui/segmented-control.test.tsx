@@ -81,6 +81,58 @@ test("a long label is cut on a small screen, and keeps its full name", async () 
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320)
   await expect.element(item("Onaylanmış sözleşmeler")).toBeVisible()
 })
+const days = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+const week = (count: number, wrap?: boolean) => (
+  <SegmentedControl aria-label="Gün" defaultValue="Salı" wrap={wrap}>
+    {days.slice(0, count).map((day) => (
+      <SegmentedControlItem key={day} value={day}>
+        {day}
+      </SegmentedControlItem>
+    ))}
+  </SegmentedControl>
+)
+const rowsOf = (count: number) => {
+  const tops = days.slice(0, count).map((day) => Math.round(box(item(day).element()).top))
+  return [...new Set(tops)].map((top) => tops.filter((one) => one === top).length)
+}
+const isWhole = (day: string) => {
+  const text = item(day).element().firstElementChild!
+  return text.scrollWidth <= text.clientWidth
+}
+test("more than five go on in a second row instead of being cut, and the plate follows", async () => {
+  await page.viewport(1000, 700)
+  await render(week(7))
+  await expect.poll(() => rowsOf(7)).toEqual([7])
+  await page.viewport(390, 700)
+  await expect.poll(() => rowsOf(7)).toEqual([4, 3])
+  expect(days.every(isWhole)).toBe(true)
+  expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390)
+  for (const day of ["Pazar", "Çarşamba"]) {
+    await item(day).click()
+    await settle()
+    const [under, choice] = [box(document.querySelector("[data-under]")!), box(item(day).element())]
+    for (const side of ["left", "top", "width", "height"] as const)
+      expect(Math.abs(under[side] - choice[side]), `${day} ${side}`).toBeLessThan(1.5)
+  }
+  ;(item("Çarşamba").element() as HTMLElement).focus()
+  await userEvent.keyboard("{ArrowRight}")
+  await expect.element(item("Perşembe")).toBeChecked()
+  // As few rows as there is room for, and all of them about equally long.
+  await page.viewport(320, 700)
+  await expect.poll(() => rowsOf(7)).toEqual([3, 3, 1])
+  expect(days.every(isWhole)).toBe(true)
+  await page.viewport(1000, 700)
+  await expect.poll(() => rowsOf(7)).toEqual([7])
+})
+test("five or less stay in one line, unless the app lets them wrap", async () => {
+  await page.viewport(320, 700)
+  const screen = await render(week(5))
+  await settle()
+  expect(rowsOf(5)).toEqual([5])
+  await screen.rerender(week(5, true))
+  await expect.poll(() => rowsOf(5)).toEqual([3, 2])
+  expect(days.slice(0, 5).every(isWhole)).toBe(true)
+})
 test("a disabled segment cannot be chosen", async () => {
   await render(
     <SegmentedControl aria-label="Aralık" defaultValue="a">

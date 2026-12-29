@@ -96,7 +96,7 @@ export function AppSearchExample() {
         <SearchIcon />
         Search
       </Button>
-      <Button variant="ghost" className="bg-bed" onClick={() => start("price agent today")}>
+      <Button variant="outline" onClick={() => start("price agent today")}>
         “price agent today”
       </Button>
       <AppSearch

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Theme",
   kind: "theme",
   group: "Foundation",
-  version: "0.4.0",
+  version: "0.5.0",
   tier: "free",
   summary:
     "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
@@ -71,9 +71,9 @@ export default defineItem({
         "The light of the shell, and how much of it falls on a plate and on ink. It is never seen at rest. It passes once when something changes, and goes on passing while work goes on.",
     },
     {
-      name: "nacre, nacre-toggle, nacre-wait, glide",
+      name: "nacre, nacre-toggle, nacre-wait, nacre-ring, glide",
       description:
-        "Classes for that light and for the way a plate moves. Use nacre-wait with data-busy or aria-busy on a surface that waits. Do not use the light as decoration.",
+        "Classes for that light and for the way a plate moves. Use nacre-wait with data-busy or aria-busy on a surface that waits. nacre-ring is a small ring for one step of long work: with data-busy the light goes round it, and with data-still as well it stands still. Do not use the light as decoration.",
     },
     {
       name: "tone-1 to tone-3, on-tone, facets",
@@ -292,6 +292,10 @@ export function Brand({ children }: { children: React.ReactNode }) {
   dependencies: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono", "tw-animate-css"],
   registryDependencies: [],
   changelog: [
+    {
+      version: "0.5.0",
+      notes: "nacre-ring, a small ring that the light goes round while a step of long work goes on.",
+    },
     {
       version: "0.4.0",
       notes:

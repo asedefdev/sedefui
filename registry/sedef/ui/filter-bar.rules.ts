@@ -4,7 +4,7 @@ export default defineItem({
   name: "filter-bar",
   title: "Filter Bar",
   kind: "component",
-  group: "Input",
+  group: "Data",
   version: "0.2.0",
   tier: "free",
   summary:

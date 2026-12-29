@@ -6,6 +6,7 @@ const warning = ["confirm-destructive:warning"]
 test.each([
   `<Button variant="destructive" onClick={props.remove}>Delete</Button>`,
   `<DropdownMenuItem variant="destructive" onClick={props.remove}>Delete</DropdownMenuItem>`,
+  `<ContextMenuItem variant="destructive" onClick={props.remove}>Delete</ContextMenuItem>`,
   `<form><Button variant="destructive" type="submit">Delete</Button></form>`,
 ])("warns when nothing asks for confirmation: %s", (jsx) => expect(checkJsx(jsx)).toEqual(warning))
 
