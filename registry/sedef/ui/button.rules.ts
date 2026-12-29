@@ -5,7 +5,7 @@ export default defineItem({
   title: "Button",
   kind: "component",
   group: "Input",
-  version: "0.2.1",
+  version: "0.2.3",
   tier: "free",
   summary: "Starts an action: save, send, delete, open.",
   keywords: ["cta", "submit", "action", "icon button"],
@@ -163,6 +163,15 @@ export function DeleteButton({ remove }: { remove: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.2.3",
+      notes:
+        "As the look of a trigger in a server component, it shows the words of the trigger again. 0.2.2 left them out.",
+    },
+    {
+      version: "0.2.2",
+      notes: "A button that has pending keeps the room for a finger above and below it while nothing is running.",
+    },
     {
       version: "0.2.1",
       notes: "A finger may land a little above or below it, so it can be reached in every density.",

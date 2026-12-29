@@ -37,3 +37,27 @@ test("other content takes the place of the old one at once", async () => {
   expect(root().textContent).toBe("Two")
   expect(root()).not.toHaveAttribute("inert")
 })
+test("in a column, it gives back the room beside it while it is closed", async () => {
+  const gap = 24
+  const list = (text?: string) => (
+    <div data-testid="place" style={{ display: "flex", flexDirection: "column", rowGap: gap }}>
+      <p>Above</p>
+      <Unfold>{text && <button type="button">{text}</button>}</Unfold>
+      <p>Below</p>
+    </div>
+  )
+  const between = () => {
+    const [above, below] = [...document.querySelectorAll("p")].map((one) => one.getBoundingClientRect())
+    return below!.top - above!.bottom
+  }
+  const screen = await render(list())
+  expect(between()).toBe(gap)
+  await screen.rerender(list("Why"))
+  expect(between()).toBeLessThan(gap * 2)
+  await settle()
+  expect(between()).toBeCloseTo(gap * 2 + height(), 0)
+  await screen.rerender(list())
+  await expect.poll(between).toBe(gap)
+  document.querySelector<HTMLElement>("[data-testid=place]")!.style.rowGap = "10px"
+  await expect.poll(between).toBe(10)
+})

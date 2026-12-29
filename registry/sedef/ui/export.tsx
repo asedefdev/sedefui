@@ -151,7 +151,7 @@ function Export({
           <legend className="mb-1 text-muted-foreground">
             <RollingNumber>{labels.columns(number(taken.length), taken.length)}</RollingNumber>
           </legend>
-          <div className="-my-1.5 -ms-1.5 grid max-h-[calc(var(--control-height)*7+0.75rem)] grid-cols-2 gap-x-4 overflow-y-auto p-1.5 @md/export:grid-cols-3">
+          <div className="relative -my-1.5 -ms-1.5 grid max-h-[calc(var(--control-height)*7+0.75rem)] grid-cols-2 gap-x-4 overflow-y-auto p-1.5 @md/export:grid-cols-3">
             {columns.map((one) => (
               <label
                 key={one.id}

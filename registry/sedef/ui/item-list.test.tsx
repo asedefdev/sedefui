@@ -209,3 +209,39 @@ test("in a page that is read from right to left, a long Latin name loses its end
   // Both still begin at the right side.
   expect(latin!.getBoundingClientRect().right).toBe(arabic!.getBoundingClientRect().right)
 })
+test("where a choice starts something, the arrow keys only move the focus", async () => {
+  const choose = vi.fn()
+  await render(
+    <ItemList label="Files" activateOnFocus={false} onValueChange={choose}>
+      <Item value="a" title="File a" />
+      <Item value="b" title="File b" />
+    </ItemList>,
+  )
+  await userEvent.tab()
+  await userEvent.keyboard("{ArrowDown}")
+  expect(document.activeElement).toBe(file("b").element())
+  expect(choose).not.toHaveBeenCalled()
+  await userEvent.keyboard("{Enter}")
+  expect(choose.mock.calls).toEqual([["b"]])
+})
+test("a long name and its note can take more than one line, and end there", async () => {
+  const words =
+    "The picture on the first page is much too dark on my phone, and the text over it cannot be read ".repeat(3)
+  const list = (lines?: 1 | 2 | 3) => (
+    <div style={{ width: 320 }}>
+      <ItemList label="Wishes" lines={lines}>
+        <Item title={words} note={words} />
+      </ItemList>
+    </div>
+  )
+  const heights = () =>
+    [...document.querySelectorAll<HTMLElement>("[data-slot=item] > span:nth-last-child(2) > span")].map((one) =>
+      Math.round(one.getBoundingClientRect().height / parseFloat(getComputedStyle(one).lineHeight)),
+    )
+  const screen = await render(list())
+  expect(heights()).toEqual([1, 1])
+  await screen.rerender(list(2))
+  expect(heights()).toEqual([2, 2])
+  await screen.rerender(list(3))
+  expect(heights()).toEqual([3, 3])
+})

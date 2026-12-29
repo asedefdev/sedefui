@@ -5,7 +5,7 @@ export default defineItem({
   title: "Hover Details",
   kind: "component",
   group: "Overlay",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: "Shows what is behind a name without leaving the page.",
   keywords: ["hover card", "preview card", "link preview", "profile card", "peek", "popover on hover"],
@@ -84,5 +84,11 @@ export function Person({ name, write }: { name: string; write: () => void }) {
   dependencies: ["@base-ui/react", "cn"],
   registryDependencies: ["theme"],
   screen: { unavailable: "What an agent has to say belongs on the screen, where everybody sees it." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

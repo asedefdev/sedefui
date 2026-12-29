@@ -25,8 +25,9 @@ test("only what is paid for may be without its source", () => {
 test("every item has meta.version, meta.tier, meta.changelog and meta.rules", () => {
   const items = registry.items.filter(({ type }) => type !== "registry:theme" && type !== "registry:block")
   expect(items).toHaveLength(here.length)
+  const catalog = loadCatalog()
   for (const entry of items) {
-    const rule = loadCatalog().find((candidate) => candidate.name === entry.name)!
+    const rule = catalog.find((candidate) => candidate.name === entry.name)!
     expect(entry.meta).toEqual({ version: rule.version, tier: rule.tier, changelog: rule.changelog, rules: rule })
   }
 })
@@ -255,12 +256,12 @@ test("whatever is free works without anything that is paid for", () => {
       ).toEqual([])
   // A screen is a finished page, so it is pro even when all its pieces are free. These are the exceptions.
   expect(blocks.filter(({ meta }) => meta?.tier === "free").map(({ name }) => name)).toEqual([
-    "screen-report",
     "screen-sales",
+    "screen-report",
+    "screen-maintenance",
     "screen-sign-in",
     "screen-invite",
     "screen-setup",
-    "screen-maintenance",
     "screen-no-access",
   ])
 })

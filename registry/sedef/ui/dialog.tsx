@@ -112,7 +112,7 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="dialog-body"
       tabIndex={needsFocus ? 0 : undefined}
       className={cn(
-        "min-h-0 flex-1 overflow-y-auto px-(--space-section) py-(--space-section) transition outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset motion-reduce:transition-none",
+        "relative min-h-0 flex-1 overflow-y-auto px-(--space-section) py-(--space-section) transition outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset motion-reduce:transition-none",
         className,
       )}
       {...props}

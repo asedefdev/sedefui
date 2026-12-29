@@ -1,6 +1,8 @@
 import { spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, dirname, join } from "node:path"
+import { findKey } from "@sedef/rules/key"
+import { bringPro } from "./paid"
 import { findProject, type PackageManager, type Place, type Project, relativeImport } from "./project"
 
 /** One thing to install, as scripts/build-package.ts writes it into items.json. */
@@ -18,7 +20,7 @@ export interface Item {
 /** Everything in the package. */
 export interface Items {
   items: Item[]
-  /** Names that exist, but whose source is not in this package. */
+  /** Names that exist, but whose source is not in this package. It comes from sedefui.dev, for a key. */
   paid: string[]
 }
 
@@ -29,25 +31,47 @@ function likeness(a: string, b: string): number {
   return (2 * [...one].filter((pair) => two.has(pair)).length) / (one.size + two.size || 1)
 }
 
-/** The items with everything they need, the theme first. */
-export function resolve(names: string[], { items, paid }: Items): Item[] {
-  const found = new Map<string, Item>()
-  const visit = (name: string) => {
-    if (found.has(name)) return
-    const item = items.find((one) => one.name === name)
-    if (!item) {
-      if (paid.includes(name))
-        throw new Error(
-          `${name} belongs to Sedef UI Pro, so its source is not in this package. See https://sedefui.dev`,
-        )
-      const [closest] = [...items.map((one) => one.name), ...paid].sort((a, b) => likeness(b, name) - likeness(a, name))
-      throw new Error(`There is no ${name}. Did you mean ${closest}? "sedefui list" shows everything.`)
-    }
-    for (const need of item.needs) visit(need)
-    found.set(name, item)
+const newest = (name: string) => `Take the newest: npx sedefui@latest add ${name}`
+
+/** The items with everything they need, the theme first. What is paid is brought from elsewhere, once every name is known. */
+export async function resolve(
+  names: string[],
+  { items, paid }: Items,
+  bring: (name: string) => Promise<Item>,
+): Promise<Item[]> {
+  const free = new Map(items.map((item) => [item.name, item]))
+  const isKnown = (name: string) => free.has(name) || paid.includes(name)
+  const asked = ["theme", ...names.map((name) => name.replace(/^@sedef\//, ""))]
+  for (const name of asked) {
+    if (isKnown(name)) continue
+    const [closest] = [...free.keys(), ...paid].sort((a, b) => likeness(b, name) - likeness(a, name))
+    throw new Error(`There is no ${name}. Did you mean ${closest}? "sedefui list" shows everything.`)
   }
-  for (const name of ["theme", ...names]) visit(name.replace(/^@sedef\//, ""))
-  return [...found.values()]
+
+  const here = new Map<string, Item>()
+  for (let next = new Set(asked); next.size > 0;) {
+    const found = await Promise.all([...next].map((name) => free.get(name) ?? bring(name)))
+    for (const item of found) here.set(item.name, item)
+    next = new Set()
+    for (const { name, needs } of found)
+      for (const need of needs) {
+        if (!isKnown(need))
+          throw new Error(`${name} needs ${need}, which this version of sedefui does not have. ${newest(name)}`)
+        if (!here.has(need)) next.add(need)
+      }
+  }
+
+  const seen = new Set<string>()
+  const ordered: Item[] = []
+  const visit = (name: string) => {
+    if (seen.has(name)) return
+    seen.add(name)
+    const item = here.get(name)!
+    item.needs.forEach(visit)
+    ordered.push(item)
+  }
+  asked.forEach(visit)
+  return ordered
 }
 
 /** Imports as this project writes them. */
@@ -92,6 +116,7 @@ export interface Options {
   dryRun?: boolean
   log?: (line: string) => void
   install?: (manager: PackageManager, packages: string[], root: string) => void
+  bring?: (name: string) => Promise<Item>
 }
 
 const installWords = (manager: PackageManager) => (manager === "npm" ? "install" : "add")
@@ -107,13 +132,20 @@ function installPackages(manager: PackageManager, packages: string[], root: stri
 }
 
 /** Copies items into a project. What somebody has changed there stays as it is, unless overwrite is set. */
-export function add(
+export async function add(
   names: string[],
   items: Items,
-  { cwd, overwrite, dryRun, log = console.log, install = installPackages }: Options,
+  {
+    cwd,
+    overwrite,
+    dryRun,
+    log = console.log,
+    install = installPackages,
+    bring = (name) => bringPro(name, findKey(cwd), Object.assign({}, ...items.items.map((item) => item.packages))),
+  }: Options,
 ) {
-  const chosen = resolve(names, items)
   const project = findProject(cwd)
+  const chosen = await resolve(names, items, bring)
   const written = new Map<string, string>()
   for (const item of chosen)
     for (const { place, name, content } of item.files) {

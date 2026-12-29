@@ -311,7 +311,11 @@ type AppPageProps = Omit<React.ComponentProps<"div">, "title"> & {
 function AppPage({ className, title, note, actions, heading: Heading = "h1", children, ...props }: AppPageProps) {
   const { show, menuLabel } = useFrame()
   return (
-    <div data-slot="app-page" className={cn("h-full overflow-y-auto [scrollbar-gutter:stable]", className)} {...props}>
+    <div
+      data-slot="app-page"
+      className={cn("relative h-full overflow-y-auto [scrollbar-gutter:stable]", className)}
+      {...props}
+    >
       <div className="sticky top-0 z-10 bg-card px-(--space-inset)">
         <div className="mx-auto flex h-[calc(var(--control-height)+1.75rem)] max-w-(--column) items-center gap-(--space-item)">
           <Button

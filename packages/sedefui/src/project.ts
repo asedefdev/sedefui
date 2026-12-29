@@ -6,6 +6,12 @@ import { globSync } from "tinyglobby"
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
 /** The folders that items are written into. */
 export type Place = "ui" | "lib" | "screens"
+/** Where a file goes, by what the registry calls it. */
+export const places: Record<string, Place> = {
+  "registry:ui": "ui",
+  "registry:lib": "lib",
+  "registry:component": "screens",
+}
 
 /** What has to be known about a project before anything is copied into it. */
 export interface Project {

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Print View",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "A sheet of paper on the screen, in its real proportions. What must not be cut goes to the next page, heads are repeated, and the printer gives exactly this.",
@@ -111,5 +111,11 @@ export function Invoice(props: PrintViewProps) {
   registryDependencies: ["button", "rolling-number", "segmented-control", "theme"],
   lib: ["print", "use-size"],
   screen: { unavailable: "The paper is made by the app from its own data. An agent may link to it." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

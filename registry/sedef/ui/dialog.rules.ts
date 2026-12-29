@@ -8,7 +8,7 @@ export default defineItem({
   title: "Dialog",
   kind: "component",
   group: "Overlay",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary: "A modal window for one short, focused task that keeps the current screen in place.",
   keywords: ["modal", "popup", "overlay", "lightbox", "window"],
@@ -139,6 +139,10 @@ export function PublishDialog() {
   registryDependencies: ["theme", "button"],
   screen: { unavailable: "Sedef opens it when an action needs it." },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     { version: "0.2.0", notes: "It comes from what opened it, has more room, and its actions lie on one bed." },
     { version: "0.1.0", notes: "First version." },
   ],

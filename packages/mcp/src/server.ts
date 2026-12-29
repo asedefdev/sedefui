@@ -12,9 +12,10 @@ import {
   type Screen,
   screens,
 } from "@sedef/rules"
+import { findKey } from "@sedef/rules/key"
 import { z } from "zod"
 
-const instructions = `Sedef UI components are installed as source code. Before you build a screen, use search and get_item to pick components and read their rules, and get_guidelines for layout, density, copy, states and motion. Search also names ready screens with several components at work together: when one is close to what you build, install it, or read it, and put the real data in. The rules of every item are open, but the code of one whose tier is pro needs a paid license: say so before you choose it, and name the free item that comes closest. After you write or change JSX, run check and fix every error.`
+const instructions = `Sedef UI components are installed as source code. Before you build a screen, use search and get_item to pick components and read their rules, and get_guidelines for layout, density, copy, states and motion. Search also names ready screens with several components at work together: when one is close to what you build, install it, or read it, and put the real data in. The rules of every item are open, but the code of one whose tier is pro needs a key, and get_item says whether this project has one. If it has none, tell the person before you choose that item, and name the free one that comes closest. After you write or change JSX, run check and fix every error.`
 
 const readOnly = { readOnlyHint: true, openWorldHint: false }
 const topics = Object.keys(guidelines) as [GuidelineTopic, ...GuidelineTopic[]]
@@ -112,6 +113,14 @@ async function checkInside(root: string, path: string): Promise<CheckReport> {
   return checkPaths([realTarget], realRoot)
 }
 
+/** What an agent has to know before it chooses a Pro item. The key itself is not for its eyes, and the command finds it alone. */
+const proNote = (hasKey: boolean) => ({
+  hasKey,
+  note: hasKey
+    ? "This is a Pro item, and this project has a key. The install command uses it by itself: do not read, print or pass it."
+    : "This is a Pro item, and this project has no key, so it cannot be installed yet. Tell the person before you choose it. Whoever has a key puts it into .env.local as SEDEF_KEY: do not ask for it here. About Pro: https://sedefui.dev/pricing",
+})
+
 /** The MCP server. It reads the catalog, and checks only files inside root. */
 export function createServer({ root }: { root: string }): McpServer {
   const catalog = loadCatalog()
@@ -158,16 +167,24 @@ export function createServer({ root }: { root: string }): McpServer {
     {
       title: "Get a Sedef item",
       description:
-        "Get one item's rules: when to use it, parts, variants, accessibility, good and bad examples, and its install command. For a screen, what it is made of and where it is installed.",
+        "Get one item's rules: when to use it, parts, variants, accessibility, good and bad examples, and its install command. For a screen, what it is made of and where it is installed. For a Pro item, whether this project has the key it needs.",
       inputSchema: { name: z.string() },
-      outputSchema: { item: z.looseObject({ name: z.string() }), install: z.string() },
+      outputSchema: {
+        item: z.looseObject({ name: z.string() }),
+        install: z.string(),
+        pro: z.object({ hasKey: z.boolean(), note: z.string() }).optional(),
+      },
       annotations: readOnly,
     },
     ({ name }) => {
       const screen = screens.find((entry) => `screen-${entry.name}` === name)
       const item = screen ? asItem(screen) : catalog.find((entry) => entry.name === name)
       if (!item) return fail(`Sedef has no item named "${name}". Valid names: ${names}.`)
-      return succeed({ item, install: installCommand(name) })
+      return succeed({
+        item,
+        install: installCommand(name),
+        ...(item.tier === "pro" && { pro: proNote(findKey(root) !== undefined) }),
+      })
     },
   )
 

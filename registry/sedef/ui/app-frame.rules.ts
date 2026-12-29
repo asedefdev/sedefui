@@ -5,7 +5,7 @@ export default defineItem({
   title: "App Frame",
   kind: "component",
   group: "Navigation",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Menu, page and agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
@@ -113,5 +113,11 @@ export function App({ menu, children }: { menu: React.ReactNode; children: React
   registryDependencies: ["theme", "button"],
   lib: ["pull"],
   screen: { unavailable: "It is the app itself. An agent fills a page or the panel, not the frame around them." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

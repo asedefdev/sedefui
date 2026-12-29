@@ -5,7 +5,7 @@ export default defineItem({
   title: "Popover",
   kind: "component",
   group: "Overlay",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: "A small panel next to the control that opens it, for a few settings or details.",
   keywords: ["popup", "panel", "filter panel", "details", "flyout"],
@@ -78,5 +78,11 @@ export function MemberFilter() {
   dependencies: ["@base-ui/react", "cn"],
   registryDependencies: ["theme"],
   screen: { unavailable: "Sedef opens it when an action needs it." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

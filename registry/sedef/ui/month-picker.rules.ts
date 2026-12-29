@@ -5,7 +5,7 @@ export default defineItem({
   title: "Month Picker",
   kind: "component",
   group: "Input",
-  version: "0.2.1",
+  version: "0.2.2",
   tier: "free",
   summary: "Picks a month, or any months in a row, with one stroke.",
   keywords: ["month range", "period", "quarter", "fiscal quarter", "year month", "date range", "reporting period"],
@@ -94,6 +94,10 @@ export function Period() {
     ],
   },
   changelog: [
+    {
+      version: "0.2.2",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     { version: "0.2.1", notes: "A month can be pressed by saying its name to the computer." },
     { version: "0.2.0", notes: "In use, the bed turns to a plate and rises. An error no longer colors the field." },
     { version: "0.1.0", notes: "First version." },

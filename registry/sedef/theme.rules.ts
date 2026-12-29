@@ -5,7 +5,7 @@ export default defineItem({
   title: "Theme",
   kind: "theme",
   group: "Foundation",
-  version: "0.5.0",
+  version: "0.5.1",
   tier: "free",
   summary:
     "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
@@ -292,6 +292,11 @@ export function Brand({ children }: { children: React.ReactNode }) {
   dependencies: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono", "tw-animate-css"],
   registryDependencies: [],
   changelog: [
+    {
+      version: "0.5.1",
+      notes:
+        "passLight also finds the light that lies right in an element, so that the element can keep room for a finger.",
+    },
     {
       version: "0.5.0",
       notes: "nacre-ring, a small ring that the light goes round while a step of long work goes on.",

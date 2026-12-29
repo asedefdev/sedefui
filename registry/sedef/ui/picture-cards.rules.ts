@@ -5,7 +5,7 @@ export default defineItem({
   title: "Picture Cards",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.2.0",
   tier: "free",
   summary: "Things that are known by how they look. One alone takes the whole width, more stand two by two.",
   keywords: ["card grid", "gallery", "thumbnail", "projects", "sites", "templates", "image card", "cover"],
@@ -26,7 +26,14 @@ export default defineItem({
         "One of them. The whole card is the link. fallback is drawn while there is no picture, and where it could not be loaded.",
     },
   ],
-  variants: [],
+  variants: [
+    {
+      prop: "viewTransitionName",
+      value: '"site-12"',
+      meaning:
+        "Of PictureCard: the picture goes along to the page that opens. The same name stands on the picture there, and only once on each page.",
+    },
+  ],
   accessibility: [
     "Each card is one link with its name. The line below and the end are read out after it. The picture is not, because the name says what it is.",
     "Put no other buttons into a card.",
@@ -65,5 +72,12 @@ export function Site({ id, name, picture }: { id: string; name: string; picture:
   registryDependencies: ["theme"],
   lib: [],
   screen: { unavailable: "Where its links lead and which pictures are shown is up to the app." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.2.0",
+      notes:
+        "No drawing changes the shape of the place it stands in. It can be used from a server component. viewTransitionName lets the picture go along to the next page.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

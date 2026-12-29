@@ -552,7 +552,7 @@ function DecisionContent({
         role="region"
         aria-label={label}
         tabIndex={isLong ? 0 : undefined}
-        className="max-h-[calc(10.5lh+var(--space-inset))] overflow-y-auto overscroll-contain rounded-[inherit] text-sm/relaxed transition outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none"
+        className="relative max-h-[calc(10.5lh+var(--space-inset))] overflow-y-auto overscroll-contain rounded-[inherit] text-sm/relaxed transition outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none"
       >
         <div
           dir={code ? "ltr" : undefined}

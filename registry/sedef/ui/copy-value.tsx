@@ -137,6 +137,10 @@ interface LinkValueProps {
   bare?: boolean
   /** The whole address. Only http and https become a link. Anything else stays text, because it may have come from outside. Without it, making stands there. */
   value: string | undefined
+  /** How many lines are kept free for it, so that nothing moves when it comes. */
+  lines?: number
+  /** false where the page has a CopyButton of its own for it, such as the main button of a dialog. */
+  copyable?: boolean
   /** false for an address that works only once, such as an invitation. It stays text, and one press marks all of it. */
   canOpen?: boolean
   labels: CopyValueLabels & {
@@ -150,7 +154,16 @@ interface LinkValueProps {
 }
 
 /** An address that people open, or carry elsewhere. It is never cut, so that its end cannot hide where it leads. */
-function LinkValue({ className, name, bare = false, value, canOpen = true, labels }: LinkValueProps) {
+function LinkValue({
+  className,
+  name,
+  bare = false,
+  value,
+  lines,
+  copyable = true,
+  canOpen = true,
+  labels,
+}: LinkValueProps) {
   const isLink = canOpen && value !== undefined && /^https?:\/\/\S+$/i.test(value)
   const canShare = React.useSyncExternalStore(
     never,
@@ -168,23 +181,25 @@ function LinkValue({ className, name, bare = false, value, canOpen = true, label
     >
       <span className="flex min-w-0 flex-1 gap-x-2 @max-xs:flex-col">
         {!bare && <span className="shrink-0 text-muted-foreground @max-xs:text-xs @xs:w-24">{name}</span>}
-        <bdi dir="ltr" className="min-w-0 wrap-anywhere empty:hidden rtl:text-end">
-          {isLink ? (
-            <a
-              href={value}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-sm font-medium break-all underline decoration-foreground/30 underline-offset-3 transition outline-hidden hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
-            >
-              {value}
-              <span className="sr-only">{labels.newTab}</span>
-            </a>
-          ) : (
-            value !== undefined && <span className={cn("break-all", !canOpen && "select-all")}>{value}</span>
-          )}
-        </bdi>
-        <span role="status" className={cn("text-muted-foreground", value !== undefined && "sr-only")}>
-          {value === undefined && labels.making}
+        <span className="min-w-0 flex-1" style={{ minHeight: lines && `${lines}lh` }}>
+          <bdi dir="ltr" className="block min-w-0 wrap-anywhere empty:hidden rtl:text-end">
+            {isLink ? (
+              <a
+                href={value}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-sm font-medium break-all underline decoration-foreground/30 underline-offset-3 transition outline-hidden hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
+              >
+                {value}
+                <span className="sr-only">{labels.newTab}</span>
+              </a>
+            ) : (
+              value !== undefined && <span className={cn("break-all", !canOpen && "select-all")}>{value}</span>
+            )}
+          </bdi>
+          <span role="status" className={cn("text-muted-foreground", value !== undefined && "sr-only")}>
+            {value === undefined && labels.making}
+          </span>
         </span>
       </span>
       {canShare && labels.share && (
@@ -199,14 +214,16 @@ function LinkValue({ className, name, bare = false, value, canOpen = true, label
           <ShareIcon />
         </Button>
       )}
-      <CopyButton
-        text={value ?? ""}
-        labels={labels}
-        variant="ghost"
-        size="icon-sm"
-        aria-label={labels.copy(name)}
-        disabled={value === undefined}
-      />
+      {copyable && (
+        <CopyButton
+          text={value ?? ""}
+          labels={labels}
+          variant="ghost"
+          size="icon-sm"
+          aria-label={labels.copy(name)}
+          disabled={value === undefined}
+        />
+      )}
     </div>
   )
 }

@@ -273,7 +273,7 @@ function DatePicker({
                     initialFocus={() =>
                       popup.current?.querySelector<HTMLElement>("[role=grid] button[tabindex='0']") ?? true
                     }
-                    className="flex max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) flex-col gap-(--space-item) overflow-y-auto rounded-2xl border border-transparent floating pour text-sm text-popover-foreground p-[calc(var(--space-item)*1.5)] outline-hidden duration-150 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:data-open:slide-in-from-top-2 data-[side=top]:data-open:slide-in-from-bottom-2 motion-reduce:animate-none"
+                    className="relative flex max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) flex-col gap-(--space-item) overflow-y-auto rounded-2xl border border-transparent floating pour text-sm text-popover-foreground p-[calc(var(--space-item)*1.5)] outline-hidden duration-150 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:data-open:slide-in-from-top-2 data-[side=top]:data-open:slide-in-from-bottom-2 motion-reduce:animate-none"
                   >
                     {near.length > 0 && (
                       <div data-slot="date-picker-shortcuts" className="flex w-0 min-w-full flex-wrap">

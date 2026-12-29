@@ -124,10 +124,21 @@ export function ItemListStates({ long, arabic }: { long: boolean; arabic?: boole
         <Item title={t("Son ödeme", "Last payment")} aside="€48,210" />
         <Item title={t("Ödeme süresi", "Paid within")} aside={t("30 gün", "30 days")} />
       </ItemList>
-      <ItemList label={t("Bağlanıyor", "Connecting")} pending="b" onValueChange={() => {}}>
+      <ItemList label={t("Bağlanıyor", "Connecting")} pending="b" activateOnFocus={false} onValueChange={() => {}}>
         <Item value="a" title="nordwerk/website" note={t("3 gün önce değişti", "Changed 3 days ago")} />
         <Item value="b" title="nordwerk/shop" note={t("Dün değişti", "Changed yesterday")} />
         <Item value="c" title="nordwerk/press" note={t("Mayısta değişti", "Changed in May")} />
+      </ItemList>
+      <ItemList label={t("İstekler", "Wishes")} lines={2}>
+        <Item
+          title={t(
+            "Ana sayfadaki fotoğraf telefonda çok karanlık görünüyor, üstündeki yazı da okunmuyor, bunu biraz açabilir misiniz",
+            "The picture on the first page is much too dark on my phone, can you make it lighter?",
+          )}
+          note={t("Dün, Selin Aras", "Yesterday, Selin Aras")}
+          aside={t("Yapıldı", "Done")}
+        />
+        <Item title={t("Adres değişti", "New address")} note={t("Bugün", "Today")} aside={t("Sırada", "Next")} />
       </ItemList>
     </div>
   )

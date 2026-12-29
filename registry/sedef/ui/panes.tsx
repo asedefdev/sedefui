@@ -175,7 +175,7 @@ function Panes({ panes, divider, remember, className, ...props }: PanesProps) {
                 inert={!isOpen}
                 // While it closes, its text keeps the lines it had, instead of being pressed together.
                 style={isStacked || !isKnown ? undefined : { minWidth: isOpen ? Math.min(pane.min, size) : pane.min }}
-                className="h-full overflow-y-auto opacity-0 transition-[opacity,box-shadow] duration-200 outline-hidden group-data-open/pane:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none"
+                className="relative h-full overflow-y-auto opacity-0 transition-[opacity,box-shadow] duration-200 outline-hidden group-data-open/pane:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none"
               >
                 {pane.content}
               </div>

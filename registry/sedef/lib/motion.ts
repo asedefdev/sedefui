@@ -117,10 +117,11 @@ export function smoothText(element: HTMLElement | null) {
 
 const glide = "cubic-bezier(0.2, 0.8, 0.2, 1)"
 
-/** Lets the light of the shell pass once over an element with the class nacre. */
+/** Lets the light of the shell pass once over an element with the class nacre, or over the one that lies right in it. What has that class cuts off everything beyond its edge, also the room for a finger. */
 export function passLight(element: HTMLElement) {
+  const light = element.matches(".nacre") ? element : (element.querySelector<HTMLElement>(":scope > .nacre") ?? element)
   if (!still())
-    element.animate({ translate: ["-101%", "101%"] }, { duration: 750, easing: glide, pseudoElement: "::after" })
+    light.animate({ translate: ["-101%", "101%"] }, { duration: 750, easing: glide, pseudoElement: "::after" })
 }
 
 /** A ref for a plate with the classes nacre and glide. Light passes over it when it starts to move. */

@@ -2,6 +2,15 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.3.1
+
+- `npx sedefui add` also copies what belongs to Sedef UI Pro, for a key: `SEDEF_KEY` in `.env.local` or in the environment. What is free comes out of the package as before, without a key and without a call to a server.
+- For agents: `get_item` says whether a project has the key that a Pro item needs, and never which.
+- A long list no longer makes the area around it scroll as well. It happened where something in it is only for screen readers, in `popover` and `export` for example. Our tests now look for it in every component.
+- `copy-value`, `item-list` and `picture-cards` can do more, and what is new stands on their pages.
+- Buttons and short times keep the room for a finger around them. `unfold` closes the gap beside it, too.
+- A button that a server component gives to a trigger keeps its words.
+
 ## 0.3.0
 
 - There are now 225 components, the theme, five ready themes and 48 whole screens. 123 of the components and seven of the screens are free.

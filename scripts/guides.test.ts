@@ -62,13 +62,16 @@ test("every command and every link in the guides exists", () => {
 })
 
 test("what customers are told to add is there, whichever package manager they use", async () => {
-  const names = (await packageItems()).items.map(({ name }) => name)
+  const { items, paid } = await packageItems()
+  const free = items.map(({ name }) => name)
   for (const guide of customers) {
     const text = read(guide)
     for (const runner of Object.values(runners)) expect(text, guide).toContain(`${runner} sedefui@latest add `)
     expect(text, guide).not.toContain("localhost")
-    for (const [, added] of text.matchAll(/sedefui@latest add ([a-z][a-z -]*[a-z])/g))
-      for (const name of added!.split(" ").filter((word) => !word.startsWith("--") && word !== ""))
-        expect(names, guide).toContain(name)
+    // What is paid is named only where the guide says that it needs a key.
+    for (const part of text.split(/^(?=## )/m))
+      for (const [, added] of part.matchAll(/sedefui@latest add ([a-z][a-z -]*[a-z])/g))
+        for (const name of added!.split(" ").filter((word) => !word.startsWith("--") && word !== ""))
+          expect(part.startsWith("## Sedef UI Pro") ? paid : free, guide).toContain(name)
   }
 })

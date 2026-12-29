@@ -48,6 +48,14 @@ export function CopyValueStates({ long, arabic }: { long: boolean; arabic?: bool
           value={undefined}
           labels={{ ...labels, making: t("Bağlantı hazırlanıyor", "Making a link") }}
         />
+        <LinkValue
+          bare
+          lines={2}
+          copyable={false}
+          name={t("Davet", "Invitation")}
+          value={undefined}
+          labels={{ ...labels, making: t("Bağlantı hazırlanıyor", "Making a link") }}
+        />
         <LinkValue bare name={t("Sayfa", "Page")} value="https://example.com/fiyatlar" labels={labels} />
       </div>
       <div className="flex flex-wrap items-center gap-(--space-item)">

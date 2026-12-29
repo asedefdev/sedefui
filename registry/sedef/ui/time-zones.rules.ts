@@ -8,7 +8,7 @@ export default defineItem({
   title: "Time Zones",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: about,
   keywords: [
@@ -109,5 +109,8 @@ export function Offices(props: TimeZonesProps) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "A short time can also be taken a little beside its plate, as it was meant to be." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

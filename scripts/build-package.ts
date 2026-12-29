@@ -3,7 +3,8 @@ import { basename } from "node:path"
 import { fileURLToPath } from "node:url"
 import { screens } from "@sedef/rules"
 import type { Item, Items } from "../packages/sedefui/src/add"
-import type { Place } from "../packages/sedefui/src/project"
+import { ours } from "../packages/sedefui/src/paid"
+import { places } from "../packages/sedefui/src/project"
 import { type CssRules, tokens } from "../registry/sedef/theme.tokens"
 import { createRegistry, readRules } from "./build-registry"
 import { customerCss, nested } from "./theme-css"
@@ -21,8 +22,6 @@ const versionOf = (name: string) => {
   return versions[name]
 }
 
-const places: Record<string, Place> = { "registry:ui": "ui", "registry:lib": "lib", "registry:component": "screens" }
-
 /** What the npm package brings: every free item with its source. A paid one is only named, also where its source is at hand. */
 export async function packageItems(): Promise<Items> {
   const rules = await readRules()
@@ -32,7 +31,7 @@ export async function packageItems(): Promise<Items> {
     const files = (item.files ?? []).map(({ path, type }) => ({
       place: places[type]!,
       name: basename(path),
-      content: readFileSync(root + path, "utf8").replaceAll("@/registry/sedef/", "@sedef/"),
+      content: ours(readFileSync(root + path, "utf8")),
     }))
     const isTheme = item.type === "registry:base"
     return {

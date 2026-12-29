@@ -910,9 +910,13 @@
         }
       },
       "meta": {
-        "version": "0.5.0",
+        "version": "0.5.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.5.1",
+            "notes": "passLight also finds the light that lies right in an element, so that the element can keep room for a finger."
+          },
           {
             "version": "0.5.0",
             "notes": "nacre-ring, a small ring that the light goes round while a step of long work goes on."
@@ -943,7 +947,7 @@
           "title": "Theme",
           "kind": "theme",
           "group": "Foundation",
-          "version": "0.5.0",
+          "version": "0.5.1",
           "tier": "free",
           "summary": "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
           "keywords": [
@@ -1223,6 +1227,10 @@
           ],
           "registryDependencies": [],
           "changelog": [
+            {
+              "version": "0.5.1",
+              "notes": "passLight also finds the light that lies right in an element, so that the element can keep room for a finger."
+            },
             {
               "version": "0.5.0",
               "notes": "nacre-ring, a small ring that the light goes round while a step of long work goes on."
@@ -1866,9 +1874,13 @@
         }
       ],
       "meta": {
-        "version": "0.5.1",
+        "version": "0.5.2",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.5.2",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.5.1",
             "notes": "The pictures of a folded card are loaded when it is opened."
@@ -1907,7 +1919,7 @@
           "title": "Decision Card",
           "kind": "component",
           "group": "Agent",
-          "version": "0.5.1",
+          "version": "0.5.2",
           "tier": "free",
           "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
           "keywords": [
@@ -2209,6 +2221,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.5.2",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.5.1",
               "notes": "The pictures of a folded card are loaded when it is opened."
@@ -4419,9 +4435,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -4432,7 +4452,7 @@
           "title": "Export",
           "kind": "component",
           "group": "Data",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "Says what leaves the house before it does: how many rows, which columns, and what in them is private.",
           "keywords": [
@@ -4534,6 +4554,10 @@
             "unavailable": "Only a person decides what leaves the house. An agent can open the screen where that is done."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -7523,9 +7547,17 @@
         }
       ],
       "meta": {
-        "version": "0.2.1",
+        "version": "0.2.3",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.3",
+            "notes": "As the look of a trigger in a server component, it shows the words of the trigger again. 0.2.2 left them out."
+          },
+          {
+            "version": "0.2.2",
+            "notes": "A button that has pending keeps the room for a finger above and below it while nothing is running."
+          },
           {
             "version": "0.2.1",
             "notes": "A finger may land a little above or below it, so it can be reached in every density."
@@ -7544,7 +7576,7 @@
           "title": "Button",
           "kind": "component",
           "group": "Input",
-          "version": "0.2.1",
+          "version": "0.2.3",
           "tier": "free",
           "summary": "Starts an action: save, send, delete, open.",
           "keywords": [
@@ -7724,6 +7756,14 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.3",
+              "notes": "As the look of a trigger in a server component, it shows the words of the trigger again. 0.2.2 left them out."
+            },
+            {
+              "version": "0.2.2",
+              "notes": "A button that has pending keeps the room for a finger above and below it while nothing is running."
+            },
             {
               "version": "0.2.1",
               "notes": "A finger may land a little above or below it, so it can be reached in every density."
@@ -8220,9 +8260,13 @@
         }
       ],
       "meta": {
-        "version": "0.3.0",
+        "version": "0.3.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.3.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.3.0",
             "notes": "The days lie on a bed, and the chosen one is a plate. New: shortcuts."
@@ -8241,7 +8285,7 @@
           "title": "Date Picker",
           "kind": "component",
           "group": "Input",
-          "version": "0.3.0",
+          "version": "0.3.1",
           "tier": "free",
           "summary": "Picks one calendar day.",
           "keywords": [
@@ -8352,6 +8396,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.3.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.3.0",
               "notes": "The days lie on a bed, and the chosen one is a plate. New: shortcuts."
@@ -9982,9 +10030,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.1",
+        "version": "0.2.2",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.2",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.2.1",
             "notes": "A month can be pressed by saying its name to the computer."
@@ -10003,7 +10055,7 @@
           "title": "Month Picker",
           "kind": "component",
           "group": "Input",
-          "version": "0.2.1",
+          "version": "0.2.2",
           "tier": "free",
           "summary": "Picks a month, or any months in a row, with one stroke.",
           "keywords": [
@@ -10123,6 +10175,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.2",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.2.1",
               "notes": "A month can be pressed by saying its name to the computer."
@@ -13819,9 +13875,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -13832,7 +13892,7 @@
           "title": "App Search",
           "kind": "component",
           "group": "Overlay",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "One line that finds places, records and what agents did. Words such as an agent or a day narrow it, wherever they stand in the question.",
           "keywords": [
@@ -13932,6 +13992,10 @@
             "unavailable": "It belongs to the whole app, not to one screen. An agent only gets the question that people hand on."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -14400,9 +14464,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.2.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.2.0",
             "notes": "It comes from what opened it, has more room, and its actions lie on one bed."
@@ -14417,7 +14485,7 @@
           "title": "Dialog",
           "kind": "component",
           "group": "Overlay",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "tier": "free",
           "summary": "A modal window for one short, focused task that keeps the current screen in place.",
           "keywords": [
@@ -14532,6 +14600,10 @@
             "unavailable": "Sedef opens it when an action needs it."
           },
           "changelog": [
+            {
+              "version": "0.2.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.2.0",
               "notes": "It comes from what opened it, has more room, and its actions lie on one bed."
@@ -14741,9 +14813,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -14754,7 +14830,7 @@
           "title": "Hover Details",
           "kind": "component",
           "group": "Overlay",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "Shows what is behind a name without leaving the page.",
           "keywords": [
@@ -14831,6 +14907,10 @@
           },
           "changelog": [
             {
+              "version": "0.1.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
+            {
               "version": "0.1.0",
               "notes": "First version."
             }
@@ -14857,9 +14937,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -14870,7 +14954,7 @@
           "title": "Popover",
           "kind": "component",
           "group": "Overlay",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "A small panel next to the control that opens it, for a few settings or details.",
           "keywords": [
@@ -14957,6 +15041,10 @@
             "unavailable": "Sedef opens it when an action needs it."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -15717,9 +15805,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -15730,7 +15822,7 @@
           "title": "App Frame",
           "kind": "component",
           "group": "Navigation",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "Menu, page and agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
           "keywords": [
@@ -15824,6 +15916,10 @@
             "unavailable": "It is the app itself. An agent fills a page or the panel, not the frame around them."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -16489,9 +16585,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.2.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.2.0",
             "notes": "Without labels.back there is no line for it, for a page that has a way back of its own. On a phone the first picture is right as well, also the one from the server."
@@ -16506,7 +16606,7 @@
           "title": "Split View",
           "kind": "component",
           "group": "Navigation",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "tier": "free",
           "summary": "A list and what is chosen in it, side by side. On a phone one at a time, and on a folding device along the fold.",
           "keywords": [
@@ -16611,6 +16711,10 @@
             "unavailable": "It is the frame of a page, and the app decides what stands in it."
           },
           "changelog": [
+            {
+              "version": "0.2.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.2.0",
               "notes": "Without labels.back there is no line for it, for a page that has a way back of its own. On a phone the first picture is right as well, also the one from the server."
@@ -17045,9 +17149,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.2",
+        "version": "0.1.3",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.3",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.2",
             "notes": "No name is cut any more: a long one takes two lines, and where five long names do not fit, only the open place shows its own."
@@ -17066,7 +17174,7 @@
           "title": "Tab Bar",
           "kind": "component",
           "group": "Navigation",
-          "version": "0.1.2",
+          "version": "0.1.3",
           "tier": "free",
           "summary": "The three to five places of an app, under the thumb on a phone. On a tablet or an open foldable they stand at the side.",
           "keywords": [
@@ -17158,6 +17266,10 @@
             "unavailable": "It is the menu of the app itself, and its places are pages of the app."
           },
           "changelog": [
+            {
+              "version": "0.1.3",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
             {
               "version": "0.1.2",
               "notes": "No name is cut any more: a long one takes two lines, and where five long names do not fit, only the open place shows its own."
@@ -17906,9 +18018,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.1",
+        "version": "0.1.2",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.2",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.1",
             "notes": "With words for it in labels.search, people can search in the text. Every place is marked and counted, the buttons and Enter go from one to the next, and a line far away is brought into sight. The word that opens the list of files follows the corner of the theme, and is easier to reach with a finger."
@@ -17923,7 +18039,7 @@
           "title": "Code View",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.1",
+          "version": "0.1.2",
           "tier": "free",
           "summary": "Text whose lines have an address. A press on a number marks its line, and Shift or a pull marks more of them.",
           "keywords": [
@@ -18077,6 +18193,10 @@
           },
           "changelog": [
             {
+              "version": "0.1.2",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
+            {
               "version": "0.1.1",
               "notes": "With words for it in labels.search, people can search in the text. Every place is marked and counted, the buttons and Enter go from one to the next, and a line far away is brought into sight. The word that opens the list of files follows the corner of the theme, and is easier to reach with a finger."
             },
@@ -18115,9 +18235,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.2.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.0",
+            "notes": "LinkValue: lines keeps room for an address that is still made, and copyable={false} leaves its button out."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -18128,7 +18252,7 @@
           "title": "Copy Value",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "tier": "free",
           "summary": "A value that people carry to another program. One press copies it, in the form that the other side needs.",
           "keywords": [
@@ -18182,6 +18306,16 @@
               "prop": "canOpen",
               "value": "false",
               "meaning": "Of LinkValue: an address that works only once, such as an invitation. It stays text, and one press marks all of it."
+            },
+            {
+              "prop": "lines",
+              "value": "2",
+              "meaning": "Of LinkValue: keeps this many lines free for an address that is still made, so that nothing moves when it comes."
+            },
+            {
+              "prop": "copyable",
+              "value": "false",
+              "meaning": "Of LinkValue: leaves its button out where the page has a CopyButton of its own for it."
             },
             {
               "prop": "bare",
@@ -18252,6 +18386,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.0",
+              "notes": "LinkValue: lines keeps room for an address that is still made, and copyable={false} leaves its button out."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -18808,9 +18946,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.2.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.0",
+            "notes": "lines gives long names more than one line. activateOnFocus={false} lets the arrow keys only move the focus."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -18821,7 +18963,7 @@
           "title": "Item List",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "tier": "free",
           "summary": "Things one under the other: a mark, a name, a line about it, and what matters at the end.",
           "keywords": [
@@ -18877,6 +19019,16 @@
           ],
           "variants": [
             {
+              "prop": "activateOnFocus",
+              "value": "false",
+              "meaning": "For a choice that starts something, such as connecting a website. The arrow keys only move the focus, and Enter or the space bar chooses."
+            },
+            {
+              "prop": "lines",
+              "value": "2",
+              "meaning": "A name may take two lines, and the note as well. For names that people wrote themselves, such as wishes. 1 to 3."
+            },
+            {
               "prop": "pending",
               "value": "id",
               "meaning": "The app is working on the one that was chosen. Light passes over it, the others step back, and nothing else can be chosen."
@@ -18904,7 +19056,7 @@
           ],
           "accessibility": [
             "label names the list, and the title names each row.",
-            "The arrow keys, Home and End go from row to row. A choice goes along, so it must be cheap to change. A link waits for Enter. Tab goes on to the actions of the row.",
+            "The arrow keys, Home and End go from row to row. A choice goes along, so it must be cheap to change. Where it is not, pass activateOnFocus={false}. A link waits for Enter. Tab goes on to the actions of the row.",
             "Name an action after its row, such as \"Copy the link of Contract 2026\"."
           ],
           "examples": [
@@ -18991,6 +19143,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.0",
+              "notes": "lines gives long names more than one line. activateOnFocus={false} lets the arrow keys only move the focus."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -19366,9 +19522,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -19379,7 +19539,7 @@
           "title": "Panes",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "Two or more areas side by side, with lines that are pulled. One without enough room closes, stands there with its name, and keeps what is in it.",
           "keywords": [
@@ -19473,6 +19633,10 @@
           },
           "changelog": [
             {
+              "version": "0.1.1",
+              "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
+            },
+            {
               "version": "0.1.0",
               "notes": "First version."
             }
@@ -19499,9 +19663,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.2.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.0",
+            "notes": "No drawing changes the shape of the place it stands in. It can be used from a server component. viewTransitionName lets the picture go along to the next page."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -19512,7 +19680,7 @@
           "title": "Picture Cards",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "tier": "free",
           "summary": "Things that are known by how they look. One alone takes the whole width, more stand two by two.",
           "keywords": [
@@ -19553,7 +19721,13 @@
               "description": "One of them. The whole card is the link. fallback is drawn while there is no picture, and where it could not be loaded."
             }
           ],
-          "variants": [],
+          "variants": [
+            {
+              "prop": "viewTransitionName",
+              "value": "\"site-12\"",
+              "meaning": "Of PictureCard: the picture goes along to the page that opens. The same name stands on the picture there, and only once on each page."
+            }
+          ],
           "accessibility": [
             "Each card is one link with its name. The line below and the end are read out after it. The picture is not, because the name says what it is.",
             "Put no other buttons into a card."
@@ -19586,6 +19760,10 @@
             "unavailable": "Where its links lead and which pictures are shown is up to the app."
           },
           "changelog": [
+            {
+              "version": "0.2.0",
+              "notes": "No drawing changes the shape of the place it stands in. It can be used from a server component. viewTransitionName lets the picture go along to the next page."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -21124,9 +21302,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "A short time can also be taken a little beside its plate, as it was meant to be."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -21137,7 +21319,7 @@
           "title": "Time Zones",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "One day in several places at once. A plate over one hour lies over all of them, and it says who is at work, awake or asleep. Where the sun is up the day is high, and working hours are filled.",
           "keywords": [
@@ -21254,6 +21436,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "A short time can also be taken a little beside its plate, as it was meant to be."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -21629,9 +21815,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "In a flex column, the gap beside it closes too."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -21642,7 +21832,7 @@
           "title": "Unfold",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "A place that opens for what comes, and closes behind what goes. Nothing else on the page jumps.",
           "keywords": [
@@ -21675,7 +21865,7 @@
           "parts": [
             {
               "name": "Unfold",
-              "description": "A place that opens for what comes, and closes behind what goes. What goes can be seen until it is closed. Leave Unfold itself on the page and give it children or nothing."
+              "description": "A place that opens for what comes, and closes behind what goes. What goes can be seen until it is closed. Leave Unfold itself on the page and give it children or nothing. In a flex column, the gap beside it closes too. A grid keeps its gap, so put it into a column there."
             }
           ],
           "variants": [],
@@ -21711,6 +21901,10 @@
             "unavailable": "It only moves what the app or another part puts into it."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "In a flex column, the gap beside it closes too."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -21864,6 +22058,42 @@
       }
     },
     {
+      "name": "screen-sales",
+      "type": "registry:block",
+      "title": "One question, four answers",
+      "description": "Choose something in one piece, and the others follow.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@sedef/theme",
+        "@sedef/button",
+        "@sedef/chart",
+        "@sedef/filter-bar",
+        "@sedef/indicators",
+        "@sedef/popover",
+        "@sedef/tree-list"
+      ],
+      "meta": {
+        "tier": "free"
+      },
+      "files": [
+        {
+          "path": "examples/sales-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/sales-screen.tsx"
+        },
+        {
+          "path": "examples/language.ts",
+          "type": "registry:component",
+          "target": "@components/screens/language.ts"
+        },
+        {
+          "path": "examples/sales.ts",
+          "type": "registry:component",
+          "target": "@components/screens/sales.ts"
+        }
+      ]
+    },
+    {
       "name": "screen-report",
       "type": "registry:block",
       "title": "Say it once",
@@ -21905,38 +22135,37 @@
       ]
     },
     {
-      "name": "screen-sales",
+      "name": "screen-maintenance",
       "type": "registry:block",
-      "title": "One question, four answers",
-      "description": "Choose something in one piece, and the others follow.",
-      "dependencies": [],
+      "title": "Closed, and open again at",
+      "description": "The largest thing on it is when it opens again. It says at once when that changes, and what still works meanwhile.",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@sedef/theme",
         "@sedef/button",
-        "@sedef/chart",
-        "@sedef/filter-bar",
-        "@sedef/indicators",
-        "@sedef/popover",
-        "@sedef/tree-list"
+        "@sedef/rolling-number",
+        "@sedef/slider",
+        "@sedef/toast"
       ],
       "meta": {
         "tier": "free"
       },
       "files": [
         {
-          "path": "examples/sales-screen.tsx",
+          "path": "registry/sedef/lib/time.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "examples/maintenance-screen.tsx",
           "type": "registry:component",
-          "target": "@components/screens/sales-screen.tsx"
+          "target": "@components/screens/maintenance-screen.tsx"
         },
         {
           "path": "examples/language.ts",
           "type": "registry:component",
           "target": "@components/screens/language.ts"
-        },
-        {
-          "path": "examples/sales.ts",
-          "type": "registry:component",
-          "target": "@components/screens/sales.ts"
         }
       ]
     },
@@ -22065,41 +22294,6 @@
           "path": "examples/setup-screen.tsx",
           "type": "registry:component",
           "target": "@components/screens/setup-screen.tsx"
-        },
-        {
-          "path": "examples/language.ts",
-          "type": "registry:component",
-          "target": "@components/screens/language.ts"
-        }
-      ]
-    },
-    {
-      "name": "screen-maintenance",
-      "type": "registry:block",
-      "title": "Closed, and open again at",
-      "description": "The largest thing on it is when it opens again. It says at once when that changes, and what still works meanwhile.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@sedef/theme",
-        "@sedef/button",
-        "@sedef/rolling-number",
-        "@sedef/slider",
-        "@sedef/toast"
-      ],
-      "meta": {
-        "tier": "free"
-      },
-      "files": [
-        {
-          "path": "registry/sedef/lib/time.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "examples/maintenance-screen.tsx",
-          "type": "registry:component",
-          "target": "@components/screens/maintenance-screen.tsx"
         },
         {
           "path": "examples/language.ts",

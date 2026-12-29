@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
-import { add, type Items, type Options, resolve } from "./add"
+import { add, type Item, type Items, type Options, resolve } from "./add"
 
 const button = `import { cn } from "cn"\nimport { glass } from "@sedef/lib/glass"\nexport const Button = 1\n`
 const items: Items = {
@@ -51,8 +51,25 @@ const items: Items = {
       css: '[data-theme="north"] {\n  --primary: blue;\n}\n',
     },
   ],
-  paid: ["board"],
+  paid: ["board", "queue"],
 }
+const pro: Record<string, Item> = {
+  board: {
+    name: "board",
+    title: "Board",
+    needs: ["theme", "button", "queue"],
+    packages: { cn: "0.5.2" },
+    files: [{ place: "ui", name: "board.tsx", content: `import { Queue } from "@sedef/ui/queue"\n` }],
+  },
+  queue: {
+    name: "queue",
+    title: "Queue",
+    needs: ["theme"],
+    packages: {},
+    files: [{ place: "ui", name: "queue.tsx", content: "export const Queue = 1\n" }],
+  },
+}
+const bring = vi.fn(async (name: string) => pro[name]!)
 
 let root: string
 let lines: string[]
@@ -61,6 +78,7 @@ beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "sedefui-add-"))
   lines = []
   installed = []
+  bring.mockClear()
   vi.stubEnv("npm_config_user_agent", "npm/11.0.0")
   write("package.json", JSON.stringify({ dependencies: { react: "19.0.0" } }))
   write("src/index.css", '@import "tailwindcss";\n\n.mine {\n  color: red;\n}\n')
@@ -79,79 +97,80 @@ const run = (names: string[], options: Partial<Options> = {}) =>
     cwd: root,
     log: (line) => lines.push(line),
     install: (manager, packages) => installed.push([manager, packages]),
+    bring,
     ...options,
   })
 const alias = (paths: string) =>
   write("tsconfig.json", `{\n  // The app\n  "compilerOptions": { "paths": { ${paths} }, },\n}\n`)
 
-test("copies an item with all it needs, and installs only the packages that are missing", () => {
+test("copies an item with all it needs, and installs only the packages that are missing", async () => {
   write("package.json", JSON.stringify({ devDependencies: { "tw-animate-css": "1.0.0" } }))
   alias('"@/*": ["./src/*"]')
-  run(["dialog"])
+  await run(["dialog"])
   expect(read("src/components/ui/dialog.tsx")).toBe('import { Button } from "@/components/ui/button"\n')
   expect(read("src/components/ui/button.tsx")).toContain('from "@/lib/glass"')
   expect(existsSync(join(root, "src/lib/glass.ts"))).toBe(true)
   expect(installed).toEqual([["npm", ["cn@0.5.2"]]])
 })
-test("imports are relative where the project has no alias", () => {
-  run(["screen-sales"])
+test("imports are relative where the project has no alias", async () => {
+  await run(["screen-sales"])
   expect(read("src/components/screens/sales-screen.tsx")).toBe(
     'import { Button } from "../ui/button"\nimport { sales } from "./sales"\n',
   )
   expect(read("src/components/ui/button.tsx")).toContain('from "../../lib/glass"')
 })
-test("the theme is a stylesheet of its own, imported after Tailwind, once", () => {
-  run(["theme-north"])
-  run(["button"])
+test("the theme is a stylesheet of its own, imported after Tailwind, once", async () => {
+  await run(["theme-north"])
+  await run(["button"])
   expect(read("src/index.css")).toBe(
     '@import "tailwindcss";\n@import "./sedef.css";\n@import "./sedef-theme-north.css";\n\n.mine {\n  color: red;\n}\n',
   )
   expect(read("src/sedef-theme-north.css")).toContain("blue")
 })
-test("a file that somebody changed stays, until they say otherwise", () => {
-  run(["button"])
+test("a file that somebody changed stays, until they say otherwise", async () => {
+  await run(["button"])
   write("src/components/ui/button.tsx", "mine")
-  run(["button"])
+  await run(["button"])
   expect(read("src/components/ui/button.tsx")).toBe("mine")
   expect(lines.join("\n")).toContain(
     "so it stays as it is. To take ours, add --overwrite:\n  src/components/ui/button.tsx",
   )
-  run(["button"], { overwrite: true })
+  await run(["button"], { overwrite: true })
   expect(read("src/components/ui/button.tsx")).toContain("Button = 1")
 })
-test("a second time changes nothing", () => {
-  run(["button"])
+test("a second time changes nothing", async () => {
+  await run(["button"])
   lines = []
   write("package.json", JSON.stringify({ dependencies: { cn: "0.5.2", "tw-animate-css": "1.5.0" } }))
   installed = []
-  run(["button"])
+  await run(["button"])
   expect(lines).toEqual(["Everything is there already."])
   expect(installed).toEqual([])
 })
-test("says which values of the page win over the theme, and takes out only those when asked", () => {
+test("says which values of the page win over the theme, and takes out only those when asked", async () => {
   const css =
     '@import "tailwindcss";\n\n:root {\n    --primary: black;\n    --mine: 1;\n}\n\n.card {\n  --primary: green;\n}\n'
   write("src/index.css", css)
-  run(["theme"])
+  await run(["theme"])
   expect(lines.join("\n")).toContain("index.css sets 1 colors and sizes of its own, such as --primary")
   expect(read("src/index.css")).toContain("--primary: black")
-  run(["theme"], { overwrite: true })
+  await run(["theme"], { overwrite: true })
   expect(read("src/index.css")).toBe(
     '@import "tailwindcss";\n@import "./sedef.css";\n\n:root {\n    --mine: 1;\n}\n\n.card {\n  --primary: green;\n}\n',
   )
 })
-test("--dry-run changes nothing", () => {
-  run(["button"], { dryRun: true })
+test("--dry-run changes nothing", async () => {
+  await run(["button"], { dryRun: true })
   expect(installed).toEqual([])
   expect(existsSync(join(root, "src/components"))).toBe(false)
   expect(read("src/index.css")).not.toContain("sedef")
   expect(lines).toContain("+ src/components/ui/button.tsx")
 })
-test("writes nothing when the packages cannot be installed", () => {
+test("writes nothing when the packages cannot be installed", async () => {
   const install = () => {
     throw new Error("offline")
   }
-  expect(() => run(["button"], { install })).toThrow("offline")
+  await expect(run(["button"], { install })).rejects.toThrow("offline")
   expect(existsSync(join(root, "src/components"))).toBe(false)
 })
 
@@ -160,20 +179,20 @@ test.each([
   ["yarn.lock", "yarn"],
   ["bun.lock", "bun"],
   ["package-lock.json", "npm"],
-])("%s means %s", (file, manager) => {
+])("%s means %s", async (file, manager) => {
   write(file, "")
   // Whoever starts the command does not matter to a project that has chosen.
   vi.stubEnv("npm_config_user_agent", "other/1.0.0")
-  run(["button"])
+  await run(["button"])
   expect(installed[0]![0]).toBe(manager)
 })
-test("a new project gets the package manager that started the command", () => {
+test("a new project gets the package manager that started the command", async () => {
   vi.stubEnv("npm_config_user_agent", "pnpm/11.0.0 npm/? node/v24.0.0")
-  run(["button"])
+  await run(["button"])
   expect(installed[0]![0]).toBe("pnpm")
 })
 
-test("follows the folders of a shadcn project", () => {
+test("follows the folders of a shadcn project", async () => {
   alias('"~/*": ["./app/*"]')
   write("app/app.css", '@import "tailwindcss";\n')
   write(
@@ -183,23 +202,53 @@ test("follows the folders of a shadcn project", () => {
       aliases: { ui: "~/shared/ui", lib: "~/shared", components: "~/parts" },
     }),
   )
-  run(["screen-sales"])
+  await run(["screen-sales"])
   expect(read("app/parts/screens/sales-screen.tsx")).toContain('"~/shared/ui/button"')
   expect(read("app/shared/ui/button.tsx")).toContain('"~/shared/glass"')
   expect(existsSync(join(root, "app/sedef.css"))).toBe(true)
 })
-test("says what is missing before it changes anything", () => {
+test("says what is missing before it changes anything", async () => {
   write("components.json", JSON.stringify({ aliases: { ui: "@workspace/ui/components" } }))
-  expect(() => run(["button"])).toThrow("is not in this package. Run this in the package that holds it.")
+  await expect(run(["button"])).rejects.toThrow("is not in this package. Run this in the package that holds it.")
   rmSync(join(root, "components.json"))
   write("src/index.css", "")
-  expect(() => run(["button"])).toThrow("Sedef UI needs Tailwind CSS 4")
+  await expect(run(["button"])).rejects.toThrow("Sedef UI needs Tailwind CSS 4")
   rmSync(join(root, "package.json"))
-  expect(() => run(["button"])).toThrow("There is no package.json")
+  await expect(run(["button"])).rejects.toThrow("There is no package.json")
 })
 
-test("a paid item is named as one, and a wrong name gets the closest right one", () => {
-  expect(() => resolve(["board"], items)).toThrow("board belongs to Sedef UI Pro")
-  expect(() => resolve(["buton"], items)).toThrow("Did you mean button?")
-  expect(resolve(["@sedef/button"], items).map(({ name }) => name)).toEqual(["theme", "button"])
+test("a wrong name gets the closest right one, and nothing is asked of the site", async () => {
+  await expect(resolve(["board", "buton"], items, bring)).rejects.toThrow("Did you mean button?")
+  await expect(resolve(["bord"], items, bring)).rejects.toThrow("Did you mean board?")
+  expect(bring).not.toHaveBeenCalled()
+  expect((await resolve(["@sedef/button"], items, bring)).map(({ name }) => name)).toEqual(["theme", "button"])
+  expect(bring).not.toHaveBeenCalled()
+})
+test("a Pro part comes with everything it needs, free and paid, each asked for once", async () => {
+  alias('"@/*": ["./src/*"]')
+  await run(["@sedef/board", "queue"])
+  expect(bring.mock.calls.map(([name]) => name).sort()).toEqual(["board", "queue"])
+  expect(read("src/components/ui/board.tsx")).toBe('import { Queue } from "@/components/ui/queue"\n')
+  expect(read("src/components/ui/queue.tsx")).toContain("Queue = 1")
+  expect(read("src/components/ui/button.tsx")).toContain('"@/lib/glass"')
+})
+test("a Pro part that cannot be had leaves the project as it was", async () => {
+  const before = read("src/index.css")
+  await expect(
+    run(["button", "board"], { bring: () => Promise.reject(new Error("This key is closed.")) }),
+  ).rejects.toThrow("This key is closed.")
+  expect(installed).toEqual([])
+  expect(existsSync(join(root, "src/components"))).toBe(false)
+  expect(read("src/index.css")).toBe(before)
+})
+test("a project that nothing can be added to is told so before the site is asked", async () => {
+  rmSync(join(root, "package.json"))
+  await expect(run(["board"])).rejects.toThrow("There is no package.json")
+  expect(bring).not.toHaveBeenCalled()
+})
+test("a Pro part from later may need what this version does not know", async () => {
+  const later = async () => ({ ...pro.queue!, needs: ["theme", "hologram"] })
+  await expect(resolve(["queue"], items, later)).rejects.toThrow(
+    "queue needs hologram, which this version of sedefui does not have. Take the newest: npx sedefui@latest add queue",
+  )
 })

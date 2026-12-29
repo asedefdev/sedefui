@@ -5,7 +5,7 @@ export default defineItem({
   title: "Tab Bar",
   kind: "component",
   group: "Navigation",
-  version: "0.1.2",
+  version: "0.1.3",
   tier: "free",
   summary:
     "The three to five places of an app, under the thumb on a phone. On a tablet or an open foldable they stand at the side.",
@@ -111,6 +111,10 @@ export function App({ go }: { go: (place: string) => void }) {
   registryDependencies: ["theme"],
   screen: { unavailable: "It is the menu of the app itself, and its places are pages of the app." },
   changelog: [
+    {
+      version: "0.1.3",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     {
       version: "0.1.2",
       notes:

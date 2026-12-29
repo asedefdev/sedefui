@@ -5,7 +5,7 @@ export default defineItem({
   title: "Unfold",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: "A place that opens for what comes, and closes behind what goes. Nothing else on the page jumps.",
   keywords: ["collapse", "reveal", "show and hide", "expand", "conditional content", "height animation", "smooth"],
@@ -22,7 +22,7 @@ export default defineItem({
     {
       name: "Unfold",
       description:
-        "A place that opens for what comes, and closes behind what goes. What goes can be seen until it is closed. Leave Unfold itself on the page and give it children or nothing.",
+        "A place that opens for what comes, and closes behind what goes. What goes can be seen until it is closed. Leave Unfold itself on the page and give it children or nothing. In a flex column, the gap beside it closes too. A grid keeps its gap, so put it into a column there.",
     },
   ],
   variants: [],
@@ -68,5 +68,8 @@ export function Warning({ text }: { text?: string }) {
   registryDependencies: ["theme"],
   lib: [],
   screen: { unavailable: "It only moves what the app or another part puts into it." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "In a flex column, the gap beside it closes too." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

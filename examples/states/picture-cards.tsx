@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { ImageIcon } from "@/registry/sedef/lib/more-icons"
 import { Badge } from "@/registry/sedef/ui/badge"
 import { PictureCard, PictureCards } from "@/registry/sedef/ui/picture-cards"
@@ -11,13 +12,13 @@ const page = (ground: string, ink: string, block: string) =>
 
 export function PictureCardsStates({ long }: { long: boolean }) {
   const name = long ? "Karaosmanoğlu Mimarlık ve Restorasyon Uygulama Atölyesi" : "Nordwerk"
-  const card = (key: string, src?: string) => (
+  const card = (key: string, src?: string, drawing: React.ReactNode = <ImageIcon className="size-8" />) => (
     <PictureCard
       key={key}
       name={name}
       note={long ? "karaosmanoglu-mimarlik.example.com" : "nordwerk.example"}
       src={src}
-      fallback={<ImageIcon className="size-8" />}
+      fallback={drawing}
       aside={<Badge>{long ? "Yayında" : "Live"}</Badge>}
       render={<a href="#states" />}
     />
@@ -30,7 +31,13 @@ export function PictureCardsStates({ long }: { long: boolean }) {
         {card("light", light)}
         {card("dark", page("#10202e", "#e8f1f6", "#2f5b77"))}
         {card("none")}
-        {card("broken", "data:image/png;base64,no")}
+        {card(
+          "broken",
+          "data:image/png;base64,no",
+          <svg viewBox="0 0 100 100" className="w-full fill-current opacity-20">
+            <circle cx="50" cy="50" r="50" />
+          </svg>,
+        )}
       </PictureCards>
     </div>
   )

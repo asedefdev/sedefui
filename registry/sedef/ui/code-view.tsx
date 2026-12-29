@@ -524,7 +524,7 @@ function CodeView({
             )}
           />
           {/* Only the text moves sideways. The plate stays whole. */}
-          <div ref={side} className="mx-(--plate-inset) overflow-x-auto py-3 [scrollbar-width:none]">
+          <div ref={side} className="relative mx-(--plate-inset) overflow-x-auto py-3 [scrollbar-width:none]">
             <div
               style={
                 isWrapped ? undefined : { minWidth: `max(100%, calc(${longest + String(count).length}ch + 4rem))` }

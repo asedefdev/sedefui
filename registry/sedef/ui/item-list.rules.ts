@@ -5,7 +5,7 @@ export default defineItem({
   title: "Item List",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.2.0",
   tier: "free",
   summary: "Things one under the other: a mark, a name, a line about it, and what matters at the end.",
   keywords: [
@@ -52,6 +52,18 @@ export default defineItem({
   ],
   variants: [
     {
+      prop: "activateOnFocus",
+      value: "false",
+      meaning:
+        "For a choice that starts something, such as connecting a website. The arrow keys only move the focus, and Enter or the space bar chooses.",
+    },
+    {
+      prop: "lines",
+      value: "2",
+      meaning:
+        "A name may take two lines, and the note as well. For names that people wrote themselves, such as wishes. 1 to 3.",
+    },
+    {
       prop: "pending",
       value: "id",
       meaning:
@@ -77,7 +89,7 @@ export default defineItem({
   ],
   accessibility: [
     "label names the list, and the title names each row.",
-    "The arrow keys, Home and End go from row to row. A choice goes along, so it must be cheap to change. A link waits for Enter. Tab goes on to the actions of the row.",
+    "The arrow keys, Home and End go from row to row. A choice goes along, so it must be cheap to change. Where it is not, pass activateOnFocus={false}. A link waits for Enter. Tab goes on to the actions of the row.",
     'Name an action after its row, such as "Copy the link of Contract 2026".',
   ],
   examples: [
@@ -184,5 +196,12 @@ export function Files({ names, remove }: { names: string[]; remove: (name: strin
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.2.0",
+      notes:
+        "lines gives long names more than one line. activateOnFocus={false} lets the arrow keys only move the focus.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

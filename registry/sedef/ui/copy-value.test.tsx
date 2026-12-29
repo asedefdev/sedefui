@@ -164,3 +164,30 @@ test("hands it to another app where the device can do that", async () => {
     Reflect.deleteProperty(navigator, "share")
   }
 })
+test("nothing moves when the address comes, where its lines are kept free", async () => {
+  const link = (value?: string) => (
+    <main style={{ width: 280 }}>
+      <LinkValue
+        bare
+        name="Page"
+        value={value}
+        lines={3}
+        labels={{ ...labels, newTab: "opens in a new tab", making: "Making a link" }}
+      />
+    </main>
+  )
+  const height = () => document.querySelector("[data-slot=link-value]")!.getBoundingClientRect().height
+  const screen = await render(link())
+  const before = height()
+  await screen.rerender(link(long))
+  expect(height()).toBe(before)
+  await screen.rerender(link("https://example.com"))
+  expect(height()).toBe(before)
+})
+test("it has no button of its own where the page has one", async () => {
+  await render(
+    <LinkValue name="Page" copyable={false} value={long} labels={{ ...labels, newTab: "opens in a new tab" }} />,
+  )
+  await expect.element(page.getByRole("link")).toBeVisible()
+  await expect.element(page.getByRole("button")).not.toBeInTheDocument()
+})

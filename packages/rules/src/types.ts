@@ -98,12 +98,16 @@ export interface ItemRules {
   changelog: { version: string; notes: string }[]
 }
 
+/** The work that a screen is for. */
+export type ScreenGroup = "Agents" | "Money" | "Trade" | "Records" | "Teams" | "Systems" | "Access"
+
 /** A whole screen that can be installed: several components at work together, with sample data. */
 export interface Screen {
   name: string
   /** One or two words for a menu. */
   short: string
   title: string
+  group: ScreenGroup
   tier: Tier
   summary: string
   /** What it is made of, by the names of the items. All of them are there when it opens, and the one that is seen first comes first. */

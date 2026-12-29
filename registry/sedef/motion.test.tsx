@@ -312,7 +312,7 @@ test("the plate of the steps reaches further smoothly, and light passes over it"
 
 test("light goes on passing over a pending button, and fades once the action is done", async () => {
   const screen = await render(<Button pending={false}>Save</Button>)
-  const light = () => getComputedStyle(slot("button"), "::after")
+  const light = () => getComputedStyle(slot("button").querySelector(".nacre-wait")!, "::after")
   expect(light().display).toBe("none")
   await screen.rerender(<Button pending>Save</Button>)
   const places = new Set<string>()

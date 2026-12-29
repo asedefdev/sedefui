@@ -2,7 +2,7 @@
 
 React components for screens on which people and agents work together, **built on shadcn and Base UI. You own the components as source code.**
 
-This package copies them into your project. Your app never depends on it: no Sedef package among your dependencies, no key, no account and no call to a server.
+This package copies them into your project. Your app never depends on it: no Sedef package among your dependencies, and no call to a server. What is free needs no key and no account.
 
 You need React 19 and Tailwind CSS 4.
 
@@ -22,7 +22,17 @@ Yarn 1 has no `dlx`. Use the line for npm there: whatever the lockfile in your p
 | `sedefui check <path>` | Checks your screens against the rules, for people and for CI           |
 | `sedefui mcp`          | Starts the MCP server, so that your coding agent knows the rules       |
 
-`add` never replaces a file that you have changed, unless you add `--overwrite`. With `--dry-run` it only says what it would do. The source is inside this package, so it also works with an internal npm mirror.
+`add` never replaces a file that you have changed, unless you add `--overwrite`. With `--dry-run` it only says what it would do. The source of what is free is inside this package, so it also works with an internal npm mirror.
+
+## Sedef UI Pro
+
+The larger components and most of the whole screens belong to [Sedef UI Pro](https://sedefui.dev/pricing), and that page says from when it can be bought. They are added with the same command, for a key. Put it into `.env.local` in the folder of your app:
+
+```sh
+SEDEF_KEY=your key
+```
+
+Then `npx sedefui@latest add board` works like every other line above. In CI, set `SEDEF_KEY` in the environment instead. `add` sends the key to sedefui.dev and nowhere else, together with the name of the component. Keep it out of your repository. The code that you have added is in your project and needs no key.
 
 More at [sedefui.dev](https://sedefui.dev) and on [GitHub](https://github.com/asedefdev/sedefui).
 

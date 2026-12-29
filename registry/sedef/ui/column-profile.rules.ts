@@ -5,7 +5,7 @@ export default defineItem({
   title: "Column Profile",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What a file holds, under each heading: how its values are spread, and what is wrong with them. A press leaves only those rows.",
@@ -102,5 +102,11 @@ export function FileCheck({ next, ...props }: ColumnProfileProps & { next: () =>
   screen: {
     unavailable: "The app reads the file. An agent says what it found, and opens the screen where it can be seen.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

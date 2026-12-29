@@ -7,7 +7,20 @@ import { cn } from "cn"
 import { smoothList, smoothText } from "@/registry/sedef/lib/motion"
 import { Plate, plateCorner } from "@/registry/sedef/lib/plate"
 
-const Chosen = React.createContext<{ value?: string; pending?: string; onValueChange?: (value: string) => void }>({})
+type Lines = 1 | 2 | 3
+
+const Chosen = React.createContext<{
+  value?: string
+  pending?: string
+  lines?: Lines
+  onValueChange?: (value: string) => void
+}>({})
+
+const cut: Record<Lines, string> = {
+  1: "truncate",
+  2: "line-clamp-2 wrap-anywhere",
+  3: "line-clamp-3 wrap-anywhere",
+}
 
 type ItemListProps = {
   /** Names the list, such as "Files of this case". */
@@ -16,6 +29,10 @@ type ItemListProps = {
   value?: string
   /** Without it, the rows are only read. */
   onValueChange?: (value: string) => void
+  /** Whether the arrow keys carry the choice along. Turn it off where a choice starts something. They only move the focus then, and Enter or the space bar chooses. */
+  activateOnFocus?: boolean
+  /** How many lines a name may take, and the note below it as many. Such as 2 where people wrote the names themselves. */
+  lines?: Lines
   /** The one that the app is working on after it was chosen. Light passes over it, and nothing else can be chosen meanwhile. */
   pending?: string
   /** Stands there while the list has nothing in it, such as "No conversations yet". */
@@ -24,8 +41,8 @@ type ItemListProps = {
   children?: React.ReactNode
 }
 
-/** The arrow keys, Home and End go from row to row. A choice goes along, and a link waits for Enter. */
-function move(event: React.KeyboardEvent<HTMLElement>) {
+/** The arrow keys, Home and End go from row to row. A choice goes along if it may, and a link waits for Enter. */
+function move(event: React.KeyboardEvent<HTMLElement>, isCarried: boolean) {
   const all = [...event.currentTarget.querySelectorAll<HTMLElement>("[data-one]")]
   const at = all.indexOf(event.target as HTMLElement)
   const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[event.key]
@@ -33,14 +50,26 @@ function move(event: React.KeyboardEvent<HTMLElement>) {
   event.preventDefault()
   const next = all[to]
   next?.focus()
-  if (next instanceof HTMLButtonElement) next.click()
+  if (isCarried && next instanceof HTMLButtonElement) next.click()
 }
 
 /** Things one under the other. With value and onValueChange, one is chosen by a press or the arrow keys, and the plate slides to it. */
-function ItemList({ label, value, onValueChange, pending, empty, className, children }: ItemListProps) {
+function ItemList({
+  label,
+  value,
+  onValueChange,
+  activateOnFocus = true,
+  lines = 1,
+  pending,
+  empty,
+  className,
+  children,
+}: ItemListProps) {
   const isEmpty = empty !== undefined && React.Children.toArray(children).length === 0
   return (
-    <Chosen.Provider value={React.useMemo(() => ({ value, pending, onValueChange }), [value, pending, onValueChange])}>
+    <Chosen.Provider
+      value={React.useMemo(() => ({ value, pending, lines, onValueChange }), [value, pending, lines, onValueChange])}
+    >
       <div
         data-slot="item-list"
         className={cn("relative isolate w-full min-w-0 rounded-2xl bg-bed p-(--plate-inset) text-sm", className)}
@@ -51,7 +80,7 @@ function ItemList({ label, value, onValueChange, pending, empty, className, chil
             {empty}
           </div>
         ) : (
-          <ul ref={smoothList} aria-label={label} onKeyDown={move}>
+          <ul ref={smoothList} aria-label={label} onKeyDown={(event) => move(event, activateOnFocus)}>
             {children}
           </ul>
         )}
@@ -166,14 +195,17 @@ function Item({ value, media, title, note, aside, unread, actions, render, disab
       )}
       <span className="pointer-events-none relative min-w-0 flex-1">
         {/* A name in other letters than the page is cut at its own end. */}
-        <span dir="auto" className="block w-fit max-w-full truncate font-medium">
+        <span dir="auto" className={cn("block w-fit max-w-full font-medium", cut[list.lines ?? 1])}>
           {title}
         </span>
         {note !== undefined && (
           <span
             id={`${about}-note`}
             data-new={isNew ? "" : undefined}
-            className="block truncate text-xs text-muted-foreground transition-colors duration-200 data-new:text-foreground motion-reduce:transition-none"
+            className={cn(
+              "block text-xs text-muted-foreground transition-colors duration-200 data-new:text-foreground motion-reduce:transition-none",
+              cut[list.lines ?? 1],
+            )}
           >
             {note}
           </span>

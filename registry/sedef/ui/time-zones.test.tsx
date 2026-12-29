@@ -46,6 +46,15 @@ function Example({ dir, value: first = "2027-02-10T09:00:00.000Z", ...props }: P
 const text = () => page.getByRole("group", { name: "Ofisler" }).element().textContent
 const slider = () => page.getByRole("slider", { name: "Toplantı" })
 
+test("a short time can be taken beside its plate, and the light stays on the plate", async () => {
+  await render(<Example />)
+  const plate = slider().element()
+  await settle()
+  const { left, right, top, height } = plate.getBoundingClientRect()
+  for (const x of [left - 10, (left + right) / 2, right + 10])
+    expect(document.elementFromPoint(x, top + height / 2)?.closest("[role=slider]"), `${x - left}`).toBe(plate)
+  expect(plate.querySelector(":scope > .nacre")!.getBoundingClientRect().width).toBeCloseTo(right - left)
+})
 test("one hour is said in every place, half hours too", async () => {
   await render(<Example />)
   for (const time of ["12.00", "10.00", "14.30"]) await expect.poll(text).toContain(time)

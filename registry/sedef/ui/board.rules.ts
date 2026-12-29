@@ -5,7 +5,7 @@ export default defineItem({
   title: "Board",
   kind: "component",
   group: "Display",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "pro",
   summary:
     "Work as cards in columns, done by people and agents side by side. A card is dragged to its next column, or put on whoever should take it.",
@@ -122,6 +122,10 @@ export function Tasks({ items, labels, move }: { items: BoardItem[]; labels: Boa
     ],
   },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },
   ],

@@ -1,6 +1,8 @@
 import { expect, test } from "vitest"
 import { page } from "vitest/browser"
 import { render } from "vitest-browser-react"
+import { hydrateRoot } from "react-dom/client"
+import { renderToString } from "react-dom/server"
 import { settle } from "@/registry/test/animations"
 import { expectNoAxeViolations } from "@/registry/test/axe"
 import { setTheme } from "@/registry/test/theme"
@@ -56,4 +58,43 @@ test.each(["light", "dark"] as const)("has no accessibility violations: %s", asy
   await render(cards(2, good))
   await settle()
   await expectNoAxeViolations(document.body)
+})
+test("no drawing changes the shape of the place it stands in", async () => {
+  const square = (
+    <svg viewBox="0 0 100 100" style={{ width: "100%" }}>
+      <rect width="100" height="100" />
+    </svg>
+  )
+  await render(
+    <PictureCards aria-label="Siteler" style={{ width: 700 }}>
+      {[square, <div key="tall" style={{ height: 900 }} />].map((drawing, at) => (
+        <PictureCard key={at} name={`Site ${at}`} fallback={drawing} render={<a href="#site" />} />
+      ))}
+    </PictureCards>,
+  )
+  for (const place of document.querySelectorAll("[data-slot=picture-card] > span:first-child")) {
+    const { width, height } = place.getBoundingClientRect()
+    expect(width / height).toBeCloseTo(1.6, 2)
+  }
+})
+test("the picture can go along to the next page", async () => {
+  await render(
+    <PictureCards aria-label="Siteler">
+      <PictureCard name="Site" fallback="Resim yok" viewTransitionName="site-1" render={<a href="#site" />} />
+    </PictureCards>,
+  )
+  const place = document.querySelector("[data-slot=picture-card] > span")!
+  expect(getComputedStyle(place).viewTransitionName).toBe("site-1")
+})
+test("a picture that was lost before the page woke up is left out too", async () => {
+  const place = document.body.appendChild(document.createElement("div"))
+  const card = cards(1, "data:image/png;base64,no")
+  place.innerHTML = renderToString(card)
+  const picture = place.querySelector("img")!
+  picture.scrollIntoView()
+  await expect.poll(() => picture.complete).toBe(true)
+  const root = hydrateRoot(place, card)
+  await expect.poll(() => picture.hidden).toBe(true)
+  root.unmount()
+  place.remove()
 })

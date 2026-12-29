@@ -8,6 +8,7 @@ packages/sedefui/items.json
 packages/sedefui/LICENSE
 packages/sedefui/THIRD_PARTY_NOTICES.md
 test-results/
+.env*.local
 playwright-report/
 __screenshots__/
 .vitest-attachments/

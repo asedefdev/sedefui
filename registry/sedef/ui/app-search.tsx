@@ -214,7 +214,7 @@ function AppSearch({
               <div className="hidden min-h-0 flex-col overflow-hidden rounded-lg bg-bed p-[calc(var(--space-inset)-0.25rem)] @2xl/search:flex">
                 <div
                   key={hit?.id}
-                  className="flex min-h-0 flex-1 flex-col gap-(--space-stack) overflow-y-auto transition duration-200 motion-reduce:transition-none starting:opacity-0"
+                  className="relative flex min-h-0 flex-1 flex-col gap-(--space-stack) overflow-y-auto transition duration-200 motion-reduce:transition-none starting:opacity-0"
                 >
                   {hit &&
                     (hit.id === askId ? (

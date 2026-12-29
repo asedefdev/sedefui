@@ -5,7 +5,7 @@ export default defineItem({
   title: "Code View",
   kind: "component",
   group: "Display",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary:
     "Text whose lines have an address. A press on a number marks its line, and Shift or a pull marks more of them.",
@@ -148,6 +148,10 @@ export function Behind(props: CodeViewProps) {
     ],
   },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     {
       version: "0.1.1",
       notes:

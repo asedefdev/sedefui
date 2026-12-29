@@ -6,7 +6,8 @@ import type { Items } from "./add"
 
 const usage = `Usage: sedefui <command>
 
-  add <name...>     Copies components, screens and themes into your project
+  add <name...>     Copies components, screens and themes into your project.
+                    What is in Pro needs your key: SEDEF_KEY in .env.local
     --overwrite     Also replaces files that you have changed
     --dry-run       Says what would happen, and changes nothing
     --cwd <folder>  Another project than the one you are in
@@ -33,7 +34,7 @@ async function main([command, ...args]: string[]): Promise<number> {
       if (positionals.length === 0)
         throw new Error('Which one? Such as: sedefui add button. "sedefui list" shows everything.')
       const { add } = await import("./add")
-      add(positionals, readItems(), {
+      await add(positionals, readItems(), {
         cwd: resolve(values.cwd),
         overwrite: values.overwrite,
         dryRun: values["dry-run"],
@@ -44,7 +45,7 @@ async function main([command, ...args]: string[]): Promise<number> {
       const { items, paid } = readItems()
       const width = Math.max(...items.map(({ name }) => name.length))
       console.log(items.map(({ name, title }) => `${name.padEnd(width)}  ${title}`).join("\n"))
-      console.log(`\nIn Sedef UI Pro: ${paid.join(", ")}`)
+      console.log(`\nIn Sedef UI Pro, for which you need a key: ${paid.join(", ")}`)
       return 0
     }
     case "check":

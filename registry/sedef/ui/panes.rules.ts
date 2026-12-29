@@ -5,7 +5,7 @@ export default defineItem({
   title: "Panes",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Two or more areas side by side, with lines that are pulled. One without enough room closes, stands there with its name, and keeps what is in it.",
@@ -107,5 +107,11 @@ export function Letter({ text }: { text: string }) {
   registryDependencies: ["theme"],
   lib: ["pane-sizes", "pull", "use-size"],
   screen: { unavailable: "It arranges a whole workspace, and its areas are parts of the app." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

@@ -15,11 +15,14 @@ test("the real package has everything that is free, and no line that is paid", a
   expect(own.sort()).toEqual(names("free").sort())
   expect([...real.paid].sort()).toEqual(names("pro").sort())
   for (const item of real.items) {
-    expect(() => resolve([item.name], real), item.name).not.toThrow()
+    // What is free never needs what is paid.
+    const all = await resolve([item.name], real, async (name) => {
+      throw new Error(`${item.name} needs ${name}, which is paid.`)
+    })
     for (const file of item.files) {
       expect(file.content, file.name).not.toContain("@/registry/")
       // What a file imports comes with the item, or with one that it needs.
-      const brought = resolve([item.name], real).flatMap(({ files }) =>
+      const brought = all.flatMap(({ files }) =>
         files.map(({ place, name }) => `${place}/${name.replace(/\.tsx?$/, "")}`),
       )
       for (const [, from] of file.content.matchAll(/from "@sedef\/([^"]+)"/g))

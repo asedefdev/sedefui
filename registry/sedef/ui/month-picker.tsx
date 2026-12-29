@@ -375,7 +375,7 @@ function MonthPicker({
                     data-slot="month-picker-content"
                     aria-labelledby={names ?? textId}
                     initialFocus={() => popup.current?.querySelector<HTMLElement>("[data-month][tabindex='0']") ?? true}
-                    className="floating pour flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-xl border border-transparent p-[calc(var(--space-item)*1.5)] text-sm text-popover-foreground outline-hidden duration-150 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:data-open:slide-in-from-top-2 data-[side=top]:data-open:slide-in-from-bottom-2 motion-reduce:animate-none"
+                    className="floating pour relative flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-xl border border-transparent p-[calc(var(--space-item)*1.5)] text-sm text-popover-foreground outline-hidden duration-150 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:data-open:slide-in-from-top-2 data-[side=top]:data-open:slide-in-from-bottom-2 motion-reduce:animate-none"
                   >
                     <MonthGrid {...grid} value={value} onValueChange={pick} />
                     {clearLabel && (

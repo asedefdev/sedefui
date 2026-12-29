@@ -20,6 +20,11 @@ export function UnfoldStates({ long }: { long: boolean }) {
           <p className="pt-(--space-stack) text-muted-foreground">{long ? "Altındaki satır" : "The line below"}</p>
         </div>
       ))}
+      <div className="flex flex-col gap-(--space-section)">
+        <p>{long ? "Yukarıdaki satır" : "The line above"}</p>
+        <Unfold>{!isOpen && <p className="text-pretty">{words}</p>}</Unfold>
+        <p className="text-muted-foreground">{long ? "Altındaki satır" : "The line below"}</p>
+      </div>
     </div>
   )
 }

@@ -16,8 +16,8 @@ import { hasSource } from "./build-registry"
 /**
  * Installs every item into a new project, as a customer would, then builds and opens it.
  *
- * `package` installs from the npm package, packed as it would be published. `registry` lets shadcn install from the registry, which
- * is also the way of what is paid.
+ * `package` installs from the npm package, packed as it would be published. `registry` lets shadcn install from the registry. What is
+ * paid comes from the registry both ways, for a key that stands where a customer puts it.
  */
 const way = process.argv[2] ?? "package"
 if (way !== "package" && way !== "registry") throw new Error(`There is no way ${way}. Use package or registry.`)
@@ -26,8 +26,13 @@ const shadcn = join(root, "node_modules/.bin/shadcn")
 const folder = mkdtempSync(join(tmpdir(), "sedef-install-"))
 const app = join(folder, "app")
 
+/** Opens what is paid, here and nowhere else. */
+const key = "sedef_test_install"
+
 // Without pnpm's variables, shadcn sets the project up with npm like it does in a plain terminal.
-const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.toLowerCase().startsWith("npm_")))
+const env = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => !/^(npm_|sedef_)/i.test(name)),
+) as NodeJS.ProcessEnv
 const run = async (command: string, args: string[], cwd = app) => {
   const child = promisify(execFile)(command, args, { cwd, env, timeout: 180_000 })
   child.child.stdin?.end()
@@ -53,14 +58,19 @@ const server = createServer({ keepAliveTimeout: 120_000 }, (request, response) =
     ? join(root, "examples/viewer/public", path)
     : join(app, "dist", path === "/" ? "index.html" : path)
   if (!existsSync(file)) return void response.writeHead(404).end()
+  if (path.startsWith("/r/") && isPaid(path) && request.headers.authorization !== `Bearer ${key}`)
+    return void response.writeHead(401).end(JSON.stringify({ error: "Key missing", message: "This needs a key." }))
   response
     .writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" })
     .end(readFileSync(file))
 })
 
-const isHere = (one: Parameters<typeof hasSource>[0]) => hasSource(one) && (way === "registry" || one.tier === "free")
-const items = loadCatalog().filter(isHere)
-const whole = screens.filter(isHere)
+const items = loadCatalog().filter(hasSource)
+const whole = screens.filter(hasSource)
+const isPaid = (path: string) =>
+  [...items, ...whole.map((one) => ({ ...one, name: `screen-${one.name}` }))].some(
+    ({ name, tier }) => tier === "pro" && path === `/r/${name}.json`,
+  )
 /** What a paid component adds to the test, where its source is. */
 export interface Paid {
   imports: string
@@ -70,10 +80,7 @@ export interface Paid {
 }
 const none: Paid = { imports: "", code: "", element: "", check: async () => {} }
 const paidFile = join(root, "scripts/test-install.pro.ts")
-const paid =
-  way === "registry" && existsSync(paidFile)
-    ? ((await import(pathToFileURL(paidFile).href)) as { paid: Paid }).paid
-    : none
+const paid = existsSync(paidFile) ? ((await import(pathToFileURL(paidFile).href)) as { paid: Paid }).paid : none
 
 const appSource = `import { useState } from "react"
 import { readTableView, type TableSelection, type TableView } from "@/lib/table-view"
@@ -201,7 +208,9 @@ export default App
 async function fromRegistry(address: string, names: string[]) {
   const config = join(app, "components.json")
   const settings = JSON.parse(readFileSync(config, "utf8"))
-  const registries = { "@sedef": `${address}/r/{name}.json` }
+  const registries = {
+    "@sedef": { url: `${address}/r/{name}.json`, headers: { Authorization: "Bearer ${SEDEF_KEY}" } },
+  }
   writeFileSync(config, JSON.stringify({ ...settings, registries }, null, 2))
   await run(shadcn, ["add", ...names.map((name) => `@sedef/${name}`), "--yes", "--overwrite"])
 }
@@ -286,6 +295,8 @@ async function main() {
     ...whole.map(({ name }) => `screen-${name}`),
     ...sampleThemes.map(({ name }) => `theme-${name}`),
   ]
+  writeFileSync(join(app, ".env.local"), `SEDEF_KEY=${key}\n`)
+  env.SEDEF_REGISTRY = `${address}/r`
   if (way === "registry") await fromRegistry(address, names)
   else {
     const packed = await pack()

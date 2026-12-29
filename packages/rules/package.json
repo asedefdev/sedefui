@@ -6,7 +6,8 @@
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",
-    "./install": "./src/install.ts"
+    "./install": "./src/install.ts",
+    "./key": "./src/key.ts"
   },
   "scripts": {
     "typecheck": "tsc -p ."

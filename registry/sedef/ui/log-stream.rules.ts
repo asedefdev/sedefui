@@ -5,7 +5,7 @@ export default defineItem({
   title: "Log Stream",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What systems write, line by line, as it comes. Whoever reads further up stays where they are, equal lines are one with a count, and a search marks and hides nothing.",
@@ -111,5 +111,11 @@ export function Now(props: LogStreamProps) {
   registryDependencies: ["button", "copy-value", "input", "rolling-number", "theme", "unfold"],
   lib: ["data-tree", "draw", "find-field", "log-lines", "long-list", "names", "time"],
   screen: { unavailable: "It shows live lines. An agent quotes in its answer the line that matters, and links there." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

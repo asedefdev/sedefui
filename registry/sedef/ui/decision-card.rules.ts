@@ -5,7 +5,7 @@ export default defineItem({
   title: "Decision Card",
   kind: "component",
   group: "Agent",
-  version: "0.5.1",
+  version: "0.5.2",
   tier: "free",
   summary:
     "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
@@ -322,6 +322,10 @@ export function Reminders({ send }: { send: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.5.2",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     { version: "0.5.1", notes: "The pictures of a folded card are loaded when it is opened." },
     {
       version: "0.5.0",

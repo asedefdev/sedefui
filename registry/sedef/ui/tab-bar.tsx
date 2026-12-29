@@ -26,7 +26,7 @@ function TabBarFrame({ className, bar, children, ...props }: TabBarFrameProps) {
         <div
           data-slot="tab-bar-page"
           className={cn(
-            "h-full min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain transition-[padding] duration-300 ease-out motion-reduce:transition-none",
+            "relative h-full min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain transition-[padding] duration-300 ease-out motion-reduce:transition-none",
             // The end of the page comes to rest above the bar.
             "group-has-data-[slot=tab-bar]/tabs:pb-[calc(var(--tab-bar)+max(var(--space-item),env(safe-area-inset-bottom)))] group-has-[[data-slot=tab-bar][data-hidden]]/tabs:pb-0",
             "[--tab-bar:4.5rem] group-has-[[data-slot=tab-bar][data-names=two]]/tabs:[--tab-bar:5.5rem] @min-[40rem]/tabs:pb-0!",

@@ -1,9 +1,10 @@
 import { expect, test, vi } from "vitest"
-import { userEvent } from "vitest/browser"
+import { page, userEvent } from "vitest/browser"
 import { render } from "vitest-browser-react"
 import { expectNoAxeViolations } from "@/registry/test/axe"
 import { SearchIcon } from "../lib/icons"
-import { Button } from "./button"
+import { Button, type ButtonProps } from "./button"
+import { Dialog, DialogTrigger } from "./dialog"
 
 const variants = ["default", "outline", "secondary", "ghost", "destructive", "link"] as const
 const sizes = ["default", "sm", "lg"] as const
@@ -87,6 +88,43 @@ test("while pending it is busy, keeps its size, its name and the focus, and star
   await userEvent.keyboard("{Enter}")
   expect(onSubmit).toHaveBeenCalledOnce()
 })
+test("a finger may land above and below it, also on a button that can wait", async () => {
+  // The room is there for a coarse pointer only, and the one of the test is fine. So its size stands here once more.
+  const style = document.createElement("style")
+  style.textContent =
+    "[data-slot=button]::before { content: ''; position: absolute; inset: min(0px, calc((100% - 2.5rem) / 2)) 0 }"
+  document.head.append(style)
+  try {
+    const example = (pending?: boolean) => (
+      <div style={{ padding: 40 }}>
+        <Button pending={pending}>Save</Button>
+      </div>
+    )
+    const screen = await render(example())
+    const button = screen.getByRole("button", { name: "Save" }).element()
+    const reach = () => {
+      const { left, width, top, height } = button.getBoundingClientRect()
+      const [x, y] = [left + width / 2, top + height / 2]
+      return Array.from({ length: 81 }, (_, step) => step - 40).filter((by) =>
+        button.contains(document.elementFromPoint(x, y + by)),
+      ).length
+    }
+    for (const pending of [undefined, false]) {
+      await screen.rerender(example(pending))
+      for (const density of ["dense", "standard"]) {
+        document.documentElement.dataset.density = density
+        await expect.poll(reach, { message: `${pending} ${density}` }).toBeGreaterThanOrEqual(39)
+      }
+    }
+    // While it runs, its light stays inside.
+    await screen.rerender(example(true))
+    const light = button.querySelector(".nacre-wait")!
+    expect(light.getBoundingClientRect().height).toBeLessThanOrEqual(button.getBoundingClientRect().height)
+    expect(getComputedStyle(light).overflow).toBe("hidden")
+  } finally {
+    style.remove()
+  }
+})
 test("its height follows the three densities", async () => {
   const screen = await render(<Button>Save</Button>)
   const height = () => screen.getByRole("button").element().getBoundingClientRect().height
@@ -146,3 +184,16 @@ test.each(["light", "dark"])("has no axe violations in %s", async (theme) => {
   )
   await expectNoAxeViolations(screen.container)
 })
+/** A server component calls the button itself, and hands over what comes out of it. */
+const fromServer = (props: ButtonProps) => Button(props)
+test.each([{}, { pending: false }])(
+  "as the look of a trigger in a server component, it takes the words of the trigger: %o",
+  async (props) => {
+    await render(
+      <Dialog>
+        <DialogTrigger render={fromServer(props)}>Invite</DialogTrigger>
+      </Dialog>,
+    )
+    await expect.element(page.getByRole("button", { name: "Invite" })).toBeVisible()
+  },
+)

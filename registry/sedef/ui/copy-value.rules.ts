@@ -5,7 +5,7 @@ export default defineItem({
   title: "Copy Value",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.2.0",
   tier: "free",
   summary: "A value that people carry to another program. One press copies it, in the form that the other side needs.",
   keywords: [
@@ -53,6 +53,17 @@ export default defineItem({
       value: "false",
       meaning:
         "Of LinkValue: an address that works only once, such as an invitation. It stays text, and one press marks all of it.",
+    },
+    {
+      prop: "lines",
+      value: "2",
+      meaning:
+        "Of LinkValue: keeps this many lines free for an address that is still made, so that nothing moves when it comes.",
+    },
+    {
+      prop: "copyable",
+      value: "false",
+      meaning: "Of LinkValue: leaves its button out where the page has a CopyButton of its own for it.",
     },
     { prop: "bare", value: "true", meaning: "Of LinkValue: leaves the name out where a heading says it already." },
     { prop: "secret", value: "true", meaning: "Shows dots in place of the value. It can still be copied." },
@@ -114,5 +125,12 @@ export function Account({ iban }: { iban: string }) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.2.0",
+      notes:
+        "LinkValue: lines keeps room for an address that is still made, and copyable={false} leaves its button out.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

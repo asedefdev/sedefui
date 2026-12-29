@@ -1,6 +1,16 @@
+"use client"
+
 import * as React from "react"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
+
+/** A ref. In a page that a server has drawn, a picture can be lost before anybody listens. */
+function hideLost(picture: HTMLImageElement | null) {
+  if (picture?.complete)
+    picture.decode().catch(() => {
+      picture.hidden = true
+    })
+}
 
 type PictureCardsProps = React.ComponentProps<"ul"> & {
   /** Names them, such as "Your sites". */
@@ -28,6 +38,8 @@ interface PictureCardProps {
   src?: string
   /** Drawn while there is no picture, and where it could not be loaded. It fills the place of the picture. */
   fallback: React.ReactNode
+  /** Lets the picture go along to the page that opens. The same name stands on the picture there, and only once on each page. */
+  viewTransitionName?: string
   /** What matters at the end, such as a Badge. */
   aside?: React.ReactNode
   /** The link that opens it, such as <a href="/sites/12" />. */
@@ -35,7 +47,7 @@ interface PictureCardProps {
 }
 
 /** One of them. The whole card is the link. */
-function PictureCard({ className, name, note, src, fallback, aside, render }: PictureCardProps) {
+function PictureCard({ className, name, note, src, fallback, viewTransitionName, aside, render }: PictureCardProps) {
   const about = React.useId()
   const cover = useRender({
     render,
@@ -58,12 +70,17 @@ function PictureCard({ className, name, note, src, fallback, aside, render }: Pi
     >
       <span
         aria-hidden="true"
-        className="relative m-(--plate-inset) grid aspect-[16/10] @xl/pictures:group-only/picture:aspect-[2/1] overflow-clip rounded-[max(0px,calc(var(--radius)*1.8-var(--plate-inset)))] bg-bed *:col-start-1 *:row-start-1 *:size-full *:min-h-0 *:min-w-0"
+        style={{ viewTransitionName }}
+        // What is drawn in it fits itself to the place, and never the other way round.
+        className="relative m-(--plate-inset) grid min-h-0 shrink-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] aspect-[16/10] @xl/pictures:group-only/picture:aspect-[2/1] overflow-clip rounded-[max(0px,calc(var(--radius)*1.8-var(--plate-inset)))] bg-bed *:col-start-1 *:row-start-1 *:size-full *:min-h-0 *:min-w-0"
       >
-        <span className="grid place-items-center text-muted-foreground">{fallback}</span>
+        <span className="grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center text-muted-foreground">
+          {fallback}
+        </span>
         {src && (
           // It lies over the drawing, and is left out where it could not be loaded.
           <img
+            ref={hideLost}
             src={src}
             alt=""
             loading="lazy"

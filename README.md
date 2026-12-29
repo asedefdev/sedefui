@@ -25,7 +25,7 @@ npx sedefui@latest add button
 ## The code is yours
 
 - **It lives in your repository.** `add` copies the source of a component into your project. You read it, review it and change it like any other file of yours.
-- **Your app does not depend on us.** There is no Sedef package among your dependencies, no key, no account and no call to a server. What the components stand on is public and well known: React, Tailwind CSS and Base UI.
+- **Your app does not depend on us.** There is no Sedef package among your dependencies and no call to a server, and what is free needs no key and no account. What the components stand on is public and well known: React, Tailwind CSS and Base UI.
 - **It works behind closed doors.** The source is inside the npm package, so an internal npm mirror is enough. Besides npm, the command asks no server for anything.
 - **You decide about updates.** A file that you have changed is never replaced unless you say so.
 - **It stays, whatever happens to us.** The license is [MIT](LICENSE): use the code in as many products as you like, sold or free, for as long as you like.

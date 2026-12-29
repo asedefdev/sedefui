@@ -5,7 +5,7 @@ export default defineItem({
   title: "Date Picker",
   kind: "component",
   group: "Input",
-  version: "0.3.0",
+  version: "0.3.1",
   tier: "free",
   summary: "Picks one calendar day.",
   keywords: ["date input", "date field", "day picker", "datepicker", "birthday", "deadline"],
@@ -89,6 +89,10 @@ export function PublishDate() {
     ],
   },
   changelog: [
+    {
+      version: "0.3.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     { version: "0.3.0", notes: "The days lie on a bed, and the chosen one is a plate. New: shortcuts." },
     {
       version: "0.2.0",

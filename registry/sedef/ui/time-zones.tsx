@@ -309,10 +309,12 @@ function TimeZones({
               onKeyDown={keys}
               style={place(stretch)}
               className={cn(
-                "nacre absolute inset-y-(--plate-inset) cursor-grab rounded-xl bg-plate shadow-raised transition-[inset-inline-start,width] duration-300 ease-out motion-reduce:transition-none outline-hidden select-none before:absolute before:-inset-x-3.5 before:inset-y-0 focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
+                "absolute isolate inset-y-(--plate-inset) cursor-grab rounded-xl bg-plate shadow-raised transition-[inset-inline-start,width] duration-300 ease-out motion-reduce:transition-none outline-hidden select-none before:absolute before:-inset-x-3.5 before:inset-y-0 focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
                 glide,
               )}
-            />
+            >
+              <span aria-hidden="true" className="nacre absolute inset-0 -z-1 rounded-[inherit]" />
+            </div>
           </div>
         </div>
       </div>

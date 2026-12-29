@@ -40,11 +40,11 @@ type ButtonProps = Omit<ButtonPrimitive.Props, "className"> & {
   pending?: boolean
 }
 
-/** The light of the shell goes on passing over the button until the action is done. The words stay where they are. */
-const waits = "nacre-wait relative aria-busy:cursor-progress aria-busy:opacity-100!"
+const waits = "isolate aria-busy:cursor-progress aria-busy:opacity-100!"
 
 /** The control itself. Renders a button with type="button" unless you pass type="submit". */
 function Button({ className, variant, size, pending, disabled, ...props }: ButtonProps) {
+  const { children } = props
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -53,6 +53,21 @@ function Button({ className, variant, size, pending, disabled, ...props }: Butto
       aria-busy={pending || undefined}
       className={cn(buttonVariants({ variant, size }), pending !== undefined && waits, className)}
       {...props}
+      // Without words of its own it must not even say so. In a server component, its silence would take the place of the words of a trigger.
+      {...(children !== undefined &&
+        pending !== undefined && {
+          children: (
+            <>
+              {children}
+              {/* The light of the shell goes on passing over the button until the action is done. It has a place of its own, because what holds it cuts off the room for a finger. */}
+              <span
+                aria-hidden="true"
+                data-busy={pending || undefined}
+                className="nacre-wait pointer-events-none absolute inset-0 -z-1 rounded-[inherit]"
+              />
+            </>
+          ),
+        })}
     />
   )
 }

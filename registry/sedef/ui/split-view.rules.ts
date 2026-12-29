@@ -5,7 +5,7 @@ export default defineItem({
   title: "Split View",
   kind: "component",
   group: "Navigation",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary:
     "A list and what is chosen in it, side by side. On a phone one at a time, and on a folding device along the fold.",
@@ -112,6 +112,10 @@ export function Cases({ children, ...props }: SplitViewProps) {
   lib: ["draw", "pull", "use-fold"],
   screen: { unavailable: "It is the frame of a page, and the app decides what stands in it." },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
     {
       version: "0.2.0",
       notes:

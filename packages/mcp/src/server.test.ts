@@ -9,7 +9,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { loadCatalog } from "@sedef/rules"
-import { afterEach, beforeEach, expect, test } from "vitest"
+import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { createServer } from "./server"
 
 const bad = `export const A = () => <button type="button">Save</button>`
@@ -18,6 +18,7 @@ let root: string
 let client: Client
 
 beforeEach(async () => {
+  vi.stubEnv("SEDEF_KEY", undefined)
   folder = mkdtempSync(join(tmpdir(), "sedef-mcp-"))
   root = join(folder, "project")
   mkdirSync(join(root, "src"), { recursive: true })
@@ -28,6 +29,7 @@ beforeEach(async () => {
 })
 afterEach(async () => {
   await client.close()
+  vi.unstubAllEnvs()
   rmSync(folder, { recursive: true, force: true })
 })
 
@@ -134,6 +136,22 @@ test.each([
     summary: expect.any(String),
     tier: expect.stringMatching(/^(free|pro)$/),
   })
+})
+test("get_item of a Pro item says whether this project has a key, and never which", async () => {
+  const { name } = loadCatalog().find(({ tier }) => tier === "pro")!
+  const pro = async (item: string) => {
+    const result = await call("get_item", { name: item })
+    expect(text(result)).not.toContain("sedef_live")
+    return result.structuredContent as { pro?: { hasKey: boolean; note: string }; install: string }
+  }
+  const without = await pro(name)
+  expect(without.pro).toEqual({ hasKey: false, note: expect.stringContaining("https://sedefui.dev/pricing") })
+  expect(without.install).toBe(`npx sedefui@latest add ${name}`)
+  // Somebody sets it while the server runs.
+  writeFileSync(join(root, ".env.local"), "SEDEF_KEY=sedef_live_txn01habc_secret\n")
+  expect((await pro(name)).pro).toEqual({ hasKey: true, note: expect.stringContaining("install command") })
+  expect((await pro("screen-calendar")).pro?.hasKey).toBe(true)
+  expect(await pro("button")).not.toHaveProperty("pro")
 })
 test("get_item says what a screen is made of, and where it is installed", async () => {
   const { structuredContent } = await call("get_item", { name: "screen-calendar" })

@@ -5,7 +5,7 @@ export default defineItem({
   title: "App Search",
   kind: "component",
   group: "Overlay",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "One line that finds places, records and what agents did. Words such as an agent or a day narrow it, wherever they stand in the question.",
@@ -119,5 +119,11 @@ export function Search(props: Omit<AppSearchProps, "open" | "onOpenChange">) {
   screen: {
     unavailable: "It belongs to the whole app, not to one screen. An agent only gets the question that people hand on.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })
