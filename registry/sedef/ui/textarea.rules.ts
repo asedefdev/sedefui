@@ -5,7 +5,7 @@ export default defineItem({
   title: "Textarea",
   kind: "component",
   group: "Input",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary: "Takes text of more than one line and grows with it.",
   keywords: ["multiline", "text area", "comment", "message", "note", "long text"],
@@ -77,6 +77,7 @@ export function CommentField() {
     ],
   },
   changelog: [
+    { version: "0.2.1", notes: "rows makes it start taller, as it says." },
     {
       version: "0.2.0",
       notes:

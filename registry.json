@@ -910,9 +910,13 @@
         }
       },
       "meta": {
-        "version": "0.5.1",
+        "version": "0.6.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.6.0",
+            "notes": "defineTheme takes ink, the color of the text, and beds, data and the plate in the dark take it along. Beds also follow a pinned foreground. The report counts text on the wash. What is open above the page follows a theme, density or material that changes meanwhile."
+          },
           {
             "version": "0.5.1",
             "notes": "passLight also finds the light that lies right in an element, so that the element can keep room for a finger."
@@ -947,7 +951,7 @@
           "title": "Theme",
           "kind": "theme",
           "group": "Foundation",
-          "version": "0.5.1",
+          "version": "0.6.0",
           "tier": "free",
           "summary": "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
           "keywords": [
@@ -972,7 +976,7 @@
           ],
           "useWhen": [
             "You set up a project. Every component needs it.",
-            "A brand or an institution needs its own look: give defineTheme one color, a corner and a material, and put the CSS it returns after the default theme. Change no component.",
+            "A brand or an institution needs its own look: give defineTheme one color, a corner and a material, and put the CSS it returns after the default theme. With ink, a deep tone of the brand, text, beds and data take the color too. Change no component.",
             "Every customer has their own colors: defineTheme also runs in the app, and data-theme can stand on any part of the page."
           ],
           "avoidWhen": [
@@ -1227,6 +1231,10 @@
           ],
           "registryDependencies": [],
           "changelog": [
+            {
+              "version": "0.6.0",
+              "notes": "defineTheme takes ink, the color of the text, and beds, data and the plate in the dark take it along. Beds also follow a pinned foreground. The report counts text on the wash. What is open above the page follows a theme, density or material that changes meanwhile."
+            },
             {
               "version": "0.5.1",
               "notes": "passLight also finds the light that lies right in an element, so that the element can keep room for a finger."
@@ -3209,9 +3217,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.1",
+        "version": "0.2.2",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.2",
+            "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
+          },
           {
             "version": "0.2.1",
             "notes": "A long text without spaces, such as an address or a code, no longer slows it down."
@@ -3230,7 +3242,7 @@
           "title": "Rich Text",
           "kind": "component",
           "group": "Agent",
-          "version": "0.2.1",
+          "version": "0.2.2",
           "tier": "free",
           "summary": "The Markdown an agent writes, shown while it writes. Nothing jumps, and light passes only over the line that is being written.",
           "keywords": [
@@ -3347,6 +3359,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.2",
+              "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
+            },
             {
               "version": "0.2.1",
               "notes": "A long text without spaces, such as an address or a code, no longer slows it down."
@@ -4805,9 +4821,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -4818,7 +4838,7 @@
           "title": "Line Items",
           "kind": "component",
           "group": "Data",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "The lines of an invoice or an offer, written in their place. An empty one always waits at the end, and the sums roll while somebody types.",
           "keywords": [
@@ -4933,6 +4953,10 @@
             "unavailable": "What a person writes here is owed. An agent puts what it has read into found."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -10407,9 +10431,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "The plate keeps the same distance from the bed at both ends, and it is there from the start with autoFocus. The bed is as wide as the fields around it."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -10420,7 +10448,7 @@
           "title": "One-Time Code",
           "kind": "component",
           "group": "Input",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "A code from a phone or a mail. It is checked when it is complete, and it says how many tries are left and when another code can be sent.",
           "keywords": [
@@ -10517,6 +10545,10 @@
             "unavailable": "An agent never asks for a code that was sent to a person."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "The plate keeps the same distance from the bed at both ends, and it is there from the start with autoFocus. The bed is as wide as the fields around it."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -12649,9 +12681,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.2.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.1",
+            "notes": "rows makes it start taller, as it says."
+          },
           {
             "version": "0.2.0",
             "notes": "In use, the bed turns to a plate and rises. An error no longer colors the field. It grows by itself, so its corner no longer pulls."
@@ -12666,7 +12702,7 @@
           "title": "Textarea",
           "kind": "component",
           "group": "Input",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "tier": "free",
           "summary": "Takes text of more than one line and grows with it.",
           "keywords": [
@@ -12757,6 +12793,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.1",
+              "notes": "rows makes it start taller, as it says."
+            },
             {
               "version": "0.2.0",
               "notes": "In use, the bed turns to a plate and rises. An error no longer colors the field. It grows by itself, so its corner no longer pulls."
@@ -15635,7 +15675,7 @@
     {
       "name": "account-menu",
       "title": "Account Menu",
-      "description": "The person at the foot of the menu. A click shows their workspaces, who answers their agents while they are away, the theme and the density.",
+      "description": "The person at the foot of the menu. A click shows their workspaces, who answers their agents while they are away, the color, the theme and the density. Each of them can be left out.",
       "dependencies": [
         "@base-ui/react",
         "cn"
@@ -15655,9 +15695,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.2.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.0",
+            "notes": "A choice of colors, each a theme of your own. Workspaces and agents can be left out."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -15668,9 +15712,9 @@
           "title": "Account Menu",
           "kind": "component",
           "group": "Navigation",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "tier": "free",
-          "summary": "The person at the foot of the menu. A click shows their workspaces, who answers their agents while they are away, the theme and the density.",
+          "summary": "The person at the foot of the menu. A click shows their workspaces, who answers their agents while they are away, the color, the theme and the density. Each of them can be left out.",
           "keywords": [
             "user menu",
             "profile menu",
@@ -15685,7 +15729,7 @@
           ],
           "useWhen": [
             "People sign in, and work in more than one workspace or with agents that ask them.",
-            "People choose the theme or the density themselves."
+            "People choose the color, the theme or the density themselves."
           ],
           "avoidWhen": [
             {
@@ -15723,6 +15767,16 @@
               "meaning": "Nobody can stand in. The question does not appear."
             },
             {
+              "prop": "places",
+              "value": "[]",
+              "meaning": "Everybody has one account. The list does not appear."
+            },
+            {
+              "prop": "colors",
+              "value": "[{ id, name }]",
+              "meaning": "Themes to choose from, by the name they have in data-theme. Each stone wears its theme. The app puts the chosen one into data-theme, and the open menu follows."
+            },
+            {
               "prop": "theme, density",
               "value": "undefined",
               "meaning": "People cannot choose it here. The row does not appear."
@@ -15740,7 +15794,7 @@
           ],
           "accessibility": [
             "The row says the name, and who answers, also while it is narrow.",
-            "Workspaces, people, theme and density are radio groups: Tab goes from one to the next, and the arrow keys choose.",
+            "Workspaces, people, color, theme and density are radio groups: Tab goes from one to the next, and the arrow keys choose.",
             "labels.themes and labels.densities name what is drawn only as an icon."
           ],
           "examples": [
@@ -15748,6 +15802,11 @@
               "title": "At the foot of a Sidebar",
               "kind": "good",
               "code": "import { AccountMenu, type AccountMenuLabels, type AccountTheme, type StandIn } from \"@/components/ui/account-menu\"\nimport { Button } from \"@/components/ui/button\"\n\nconst labels: AccountMenuLabels = {\n  places: \"Workspace\", waiting: (count) => `${count} waiting for you`, ask: \"Who do agents ask?\", mine: \"Questions come to you\", answers: (name) => `${name} answers for you`, theirs: (name) => `questions go to ${name}`, change: \"Change how long\",\n  theme: \"Theme\", themes: { light: \"Light\", dark: \"Dark\", device: \"Like the device\" }, density: \"Density\", densities: { dense: \"Dense\", compact: \"Compact\", cozy: \"Cozy\", standard: \"Standard\", comfortable: \"Comfortable\" },\n}\ninterface Props { narrow: boolean; place: string; setPlace: (id: string) => void; standIn?: StandIn; setStandIn: (standIn?: StandIn) => void; theme: AccountTheme; setTheme: (theme: AccountTheme) => void; signOut: () => void }\n\nexport function Account({ narrow, place, setPlace, standIn, setStandIn, theme, setTheme, signOut }: Props) {\n  return (\n    <AccountMenu\n      person={{ id: \"selin\", name: \"Selin Acar\", letters: \"S\" }} narrow={narrow} labels={labels} locale=\"en-GB\"\n      places={[{ id: \"shop\", name: \"Shop\", letters: \"Sh\", note: \"12 people, 3 agents\", waiting: 3 }, { id: \"test\", name: \"Playground\", letters: \"Pl\", waiting: 0 }]} place={place} onPlaceChange={setPlace}\n      others={[{ id: \"elif\", name: \"Elif Kaya\", letters: \"E\" }]} untils={[{ id: \"today\", label: \"Today\" }, { id: \"back\", label: \"Until you are back\" }]} standIn={standIn} onStandInChange={setStandIn}\n      theme={theme} onThemeChange={setTheme}\n    >\n      <Button variant=\"ghost\" onClick={signOut}>Sign out</Button>\n    </AccountMenu>\n  )\n}"
+            },
+            {
+              "title": "One account, no agents, and a choice of colors",
+              "kind": "good",
+              "code": "import { AccountMenu, type AccountMenuLabels, type AccountTheme } from \"@/components/ui/account-menu\"\nimport { Button } from \"@/components/ui/button\"\n\nconst labels: AccountMenuLabels = {\n  color: \"Color\", theme: \"Light\", themes: { light: \"Light\", dark: \"Dark\", device: \"Like the device\" },\n  density: \"Density\", densities: { dense: \"Dense\", compact: \"Compact\", cozy: \"Cozy\", standard: \"Standard\", comfortable: \"Comfortable\" },\n}\ninterface Props { color: string; setColor: (color: string) => void; theme: AccountTheme; setTheme: (theme: AccountTheme) => void; signOut: () => void }\n\nexport function Account({ color, setColor, theme, setTheme, signOut }: Props) {\n  return (\n    <AccountMenu\n      person={{ id: \"selin\", name: \"Selin Acar\", letters: \"S\" }} labels={labels} locale=\"en-GB\"\n      colors={[{ id: \"north\", name: \"North\" }, { id: \"harbor\", name: \"Harbor\" }]} color={color} onColorChange={setColor}\n      theme={theme} onThemeChange={setTheme}\n    >\n      <Button variant=\"ghost\" onClick={signOut}>Sign out</Button>\n    </AccountMenu>\n  )\n}"
             },
             {
               "title": "A color that stands for the workspace",
@@ -15775,6 +15834,10 @@
           },
           "changelog": [
             {
+              "version": "0.2.0",
+              "notes": "A choice of colors, each a theme of your own. Workspaces and agents can be left out."
+            },
+            {
               "version": "0.1.0",
               "notes": "First version."
             }
@@ -15785,7 +15848,7 @@
     {
       "name": "app-frame",
       "title": "App Frame",
-      "description": "Menu, page and agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
+      "description": "Menu, page and, if there is one, agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
       "dependencies": [
         "cn"
       ],
@@ -15805,9 +15868,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.1",
+        "version": "0.2.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.0",
+            "notes": "The panel can be left out. ground puts the app on the light of its theme."
+          },
           {
             "version": "0.1.1",
             "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
@@ -15822,9 +15889,9 @@
           "title": "App Frame",
           "kind": "component",
           "group": "Navigation",
-          "version": "0.1.1",
+          "version": "0.2.0",
           "tier": "free",
-          "summary": "Menu, page and agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
+          "summary": "Menu, page and, if there is one, agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
           "keywords": [
             "app shell",
             "layout",
@@ -15838,7 +15905,8 @@
           ],
           "useWhen": [
             "An app has a menu, and an agent that people talk to beside their work.",
-            "The same app must work with a finger on a phone."
+            "The same app must work with a finger on a phone.",
+            "An app has a menu and no agent. Leave out panel, panelOpen and onPanelOpenChange."
           ],
           "avoidWhen": [
             {
@@ -15846,7 +15914,7 @@
               "use": "Sheet."
             },
             {
-              "when": "The page has no agent and no second part.",
+              "when": "The app keeps its own layout, and only a menu is missing.",
               "use": "Sidebar next to the page."
             },
             {
@@ -15873,6 +15941,11 @@
               "prop": "column",
               "value": "44",
               "meaning": "How wide the text of a page is, in rem. A table with many columns wants more, a page to read wants less."
+            },
+            {
+              "prop": "ground",
+              "value": "wash",
+              "meaning": "Menu and page lie on the light of the theme instead of its bed. It shows only in glass; in solid nothing changes. For an app that wears a brand."
             },
             {
               "prop": "heading",
@@ -15916,6 +15989,10 @@
             "unavailable": "It is the app itself. An agent fills a page or the panel, not the frame around them."
           },
           "changelog": [
+            {
+              "version": "0.2.0",
+              "notes": "The panel can be left out. ground puts the app on the light of its theme."
+            },
             {
               "version": "0.1.1",
               "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
@@ -18018,9 +18095,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.2",
+        "version": "0.1.3",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.3",
+            "notes": "Where no line can be marked, the text is a stop for Tab, so that the arrows move it in every browser."
+          },
           {
             "version": "0.1.2",
             "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
@@ -18039,7 +18120,7 @@
           "title": "Code View",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.2",
+          "version": "0.1.3",
           "tier": "free",
           "summary": "Text whose lines have an address. A press on a number marks its line, and Shift or a pull marks more of them.",
           "keywords": [
@@ -18193,6 +18274,10 @@
           },
           "changelog": [
             {
+              "version": "0.1.3",
+              "notes": "Where no line can be marked, the text is a stop for Tab, so that the arrows move it in every browser."
+            },
+            {
               "version": "0.1.2",
               "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
             },
@@ -18235,9 +18320,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.3.0",
+            "notes": "CopyValue: marked always shows the mark for copying, where the value is there for nothing else, such as a command."
+          },
           {
             "version": "0.2.0",
             "notes": "LinkValue: lines keeps room for an address that is still made, and copyable={false} leaves its button out."
@@ -18252,7 +18341,7 @@
           "title": "Copy Value",
           "kind": "component",
           "group": "Display",
-          "version": "0.2.0",
+          "version": "0.3.0",
           "tier": "free",
           "summary": "A value that people carry to another program. One press copies it, in the form that the other side needs.",
           "keywords": [
@@ -18301,6 +18390,11 @@
               "prop": "copies",
               "value": "\"DE89370400440532013000\"",
               "meaning": "What is copied, when that is not what is read."
+            },
+            {
+              "prop": "marked",
+              "value": "true",
+              "meaning": "Of CopyValue: always shows the mark for copying, where the value is there for nothing else, such as a command."
             },
             {
               "prop": "canOpen",
@@ -18386,6 +18480,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.3.0",
+              "notes": "CopyValue: marked always shows the mark for copying, where the value is there for nothing else, such as a command."
+            },
             {
               "version": "0.2.0",
               "notes": "LinkValue: lines keeps room for an address that is still made, and copyable={false} leaves its button out."

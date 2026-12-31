@@ -129,6 +129,71 @@ test("the panel lies beside the page, or over it when there is too little room",
   await open({ first: true })
   expect(box(slot("app-frame-page")).right).toBeLessThan(box(slot("app-frame-panel")).left)
 })
+function Bare({ width = 1240, ground }: { width?: number; ground?: "wash" }) {
+  const [place, setPlace] = React.useState("Siparişler")
+  return (
+    <main className="bg-background" style={{ width }}>
+      <AppFrame
+        className="h-140"
+        place={place}
+        ground={ground}
+        labels={{ menu: "Menü" }}
+        menu={() => (
+          <Sidebar label="Ana menü">
+            <SidebarGroup>
+              <SidebarItem icon={<FileIcon />} render={<button type="button" />} onClick={() => setPlace("Ürünler")}>
+                Ürünler
+              </SidebarItem>
+            </SidebarGroup>
+          </Sidebar>
+        )}
+      >
+        <AppPage key={place} title={place}>
+          <p>{text}</p>
+        </AppPage>
+      </AppFrame>
+    </main>
+  )
+}
+test("an app without an agent has no panel, and nothing that could be pulled", async () => {
+  await page.viewport(1260, 800)
+  await render(<Bare />)
+  await rest()
+  expect([slot("app-frame-panel"), document.querySelector("[role=separator]")]).toEqual([null, null])
+  await expectNoAxeViolations(document.body)
+})
+test("without a panel, a phone goes from the page to the menu and back", async () => {
+  await page.viewport(420, 800)
+  await render(<Bare width={400} />)
+  await rest()
+  await button("Menü").click()
+  await expect.poll(() => slot("app-frame-menu").inert).toBe(false)
+  await button("Ürünler").click()
+  await expect.poll(() => slot("app-frame-page").inert).toBe(false)
+  await expect.element(page.getByRole("heading", { name: "Ürünler" })).toBeInViewport()
+})
+test("the light of the theme lies under everything in glass, and in solid it is the same bed as ever", async () => {
+  await page.viewport(1260, 800)
+  const ground = () => getComputedStyle(slot("app-frame")).backgroundColor
+  const { rerender } = await render(<Bare />)
+  const bed = ground()
+  await rerender(<Bare ground="wash" />)
+  await rest()
+  const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!
+  const drawn = (color: string) => {
+    canvas.clearRect(0, 0, 1, 1)
+    canvas.fillStyle = color
+    canvas.fillRect(0, 0, 1, 1)
+    return [...canvas.getImageData(0, 0, 1, 1).data]
+  }
+  drawn(bed).forEach((one, i) => expect(Math.abs(one - drawn(ground())[i]!)).toBeLessThanOrEqual(8))
+  expect(getComputedStyle(slot("app-frame"), "::before").opacity).toBe("0")
+  document.documentElement.dataset.material = "glass"
+  await rest()
+  expect(drawn(ground())[3]).toBe(255)
+  expect(getComputedStyle(slot("app-frame"), "::before").opacity).toBe("1")
+  delete document.documentElement.dataset.material
+})
 test("over the page, Escape closes the panel", async () => {
   await open({ width: 780, first: true })
   expect(box(slot("app-frame-page")).right).toBeGreaterThan(box(slot("app-frame-panel")).left)

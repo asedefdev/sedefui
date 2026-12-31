@@ -5,7 +5,7 @@ export default defineItem({
   title: "Theme",
   kind: "theme",
   group: "Foundation",
-  version: "0.5.1",
+  version: "0.6.0",
   tier: "free",
   summary:
     "Colors, spacing, type, corners, density and material as CSS variables, for light and dark. A function makes a whole theme from your brand color, and every component follows three rules: bed, plate and light.",
@@ -31,7 +31,7 @@ export default defineItem({
   ],
   useWhen: [
     "You set up a project. Every component needs it.",
-    "A brand or an institution needs its own look: give defineTheme one color, a corner and a material, and put the CSS it returns after the default theme. Change no component.",
+    "A brand or an institution needs its own look: give defineTheme one color, a corner and a material, and put the CSS it returns after the default theme. With ink, a deep tone of the brand, text, beds and data take the color too. Change no component.",
     "Every customer has their own colors: defineTheme also runs in the app, and data-theme can stand on any part of the page.",
   ],
   avoidWhen: [
@@ -292,6 +292,11 @@ export function Brand({ children }: { children: React.ReactNode }) {
   dependencies: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono", "tw-animate-css"],
   registryDependencies: [],
   changelog: [
+    {
+      version: "0.6.0",
+      notes:
+        "defineTheme takes ink, the color of the text, and beds, data and the plate in the dark take it along. Beds also follow a pinned foreground. The report counts text on the wash. What is open above the page follows a theme, density or material that changes meanwhile.",
+    },
     {
       version: "0.5.1",
       notes:

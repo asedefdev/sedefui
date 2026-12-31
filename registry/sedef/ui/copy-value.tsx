@@ -27,6 +27,8 @@ type CopyValueProps = {
   copies?: string
   /** Shows dots in place of the value, which can still be copied. */
   secret?: boolean
+  /** Always shows the mark for copying, where the value is there for nothing else, such as a command. */
+  marked?: boolean
   labels: CopyValueLabels
   className?: string
 }
@@ -34,7 +36,7 @@ type CopyValueProps = {
 const fade = "transition-opacity duration-200 motion-reduce:transition-none"
 
 /** A value that people carry elsewhere. The whole row copies it. If the browser refuses, it is marked, ready for the keyboard. */
-function CopyValue({ name, value, copies = value, secret = false, labels, className }: CopyValueProps) {
+function CopyValue({ name, value, copies = value, secret = false, marked = false, labels, className }: CopyValueProps) {
   const text = React.useRef<HTMLElement>(null)
   const [state, copy] = useCopy(text)
   const isMac = useIsMac()
@@ -73,8 +75,9 @@ function CopyValue({ name, value, copies = value, secret = false, labels, classN
       >
         <CopyIcon
           className={cn(
-            "size-(--icon-size) text-muted-foreground group-hover/copy:opacity-100 group-focus-visible/copy:opacity-100 pointer-fine:opacity-0",
+            "size-(--icon-size) text-muted-foreground group-hover/copy:opacity-100 group-focus-visible/copy:opacity-100",
             fade,
+            !marked && "pointer-fine:opacity-0",
             state !== "idle" && "opacity-0!",
           )}
         />

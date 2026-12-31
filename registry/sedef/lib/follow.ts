@@ -121,20 +121,29 @@ function comeFrom(surface: HTMLElement, opener: Element | null) {
 
 /**
  * A ref for what opens above the page. It stands at the end of the document, outside the part of the screen it belongs to,
- * so it takes the data-density, data-theme and data-material of what it was opened from. One on the content itself comes first.
+ * so it takes the data-density, data-theme and data-material of what it was opened from, also when they change while it is open. One on the content itself comes first.
  */
 export function followOpener(panel: HTMLElement | null) {
   if (!panel) return
-  const follow = () => {
-    const opener = openerOf(panel)
+  const wear = (look: "density" | "theme" | "material", value: string | undefined) => {
+    if (panel.dataset[look] === value) return
+    if (value === undefined) delete panel.dataset[look]
+    else panel.dataset[look] = value
+  }
+  let opener: Element | null
+  const dress = () => {
     for (const look of ["density", "theme"] as const) {
       const around = opener?.closest<HTMLElement>(`[data-${look}]`)
-      if (around && around !== document.documentElement) panel.dataset[look] = around.dataset[look]
-      else delete panel.dataset[look]
+      wear(look, around === document.documentElement ? undefined : around?.dataset[look])
     }
-    if (opener?.closest("[data-material]:not(:root), [data-theme]:not(:root)"))
-      panel.dataset.material = materialAt(opener)
-    else delete panel.dataset.material
+    wear(
+      "material",
+      opener?.closest("[data-material]:not(:root), [data-theme]:not(:root)") ? materialAt(opener) : undefined,
+    )
+  }
+  const follow = () => {
+    opener = openerOf(panel)
+    dress()
     for (const one of panel.querySelectorAll<HTMLElement>("[data-arrives]")) comeFrom(one, opener)
   }
   follow()
@@ -143,6 +152,14 @@ export function followOpener(panel: HTMLElement | null) {
     if (panel.hasAttribute("data-open")) follow()
   })
   opening.observe(panel, { attributeFilter: ["data-open"] })
+  // A choice in the panel itself may change how the part around its opener looks. On its way out it keeps its size.
+  const dressing = new MutationObserver(() => {
+    if (opener?.isConnected && !panel.hasAttribute("data-closed")) dress()
+  })
+  dressing.observe(document.documentElement, {
+    subtree: true,
+    attributeFilter: ["data-density", "data-theme", "data-material"],
+  })
   const surfaces = [...panel.querySelectorAll<HTMLElement>(".floating")]
   const ends = surfaces.map(glass)
   // Whatever asks for it, and is glass. In solid it opens as its classes say.
@@ -153,6 +170,7 @@ export function followOpener(panel: HTMLElement | null) {
     }
   return () => {
     opening.disconnect()
+    dressing.disconnect()
     for (const end of ends) end?.()
   }
 }

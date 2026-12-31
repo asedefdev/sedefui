@@ -241,3 +241,13 @@ test("says which lines of a patch are new and which are old", async () => {
   ])
   await expectNoAxeViolations(document.body)
 })
+test("a text whose lines cannot be marked is one stop for Tab, and the arrows move it", async () => {
+  const text = Array.from({ length: 60 }, (_, at) => `line ${at} ${"wide ".repeat(60)}`).join("\n")
+  await render(<CodeView label="Code" files={[{ id: "a", name: "a.txt", text }]} value="a" labels={labels} rows={6} />)
+  const inside = page.getByRole("group", { name: "a.txt" })
+  inside.element().focus()
+  await userEvent.keyboard("{ArrowDown}{ArrowRight}")
+  await expect.poll(() => inside.element().parentElement!.parentElement!.scrollTop).toBeGreaterThan(0)
+  await expect.poll(() => inside.element().scrollLeft).toBeGreaterThan(0)
+  await expectNoAxeViolations(document.body)
+})

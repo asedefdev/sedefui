@@ -15,6 +15,12 @@ const file = {
     },
     { path: "registry/sedef/lib/places.ts", type: "registry:lib", content: "export const places = 1" },
     { path: "examples/viewer/board-screen.tsx", type: "registry:component", content: "" },
+    {
+      path: "examples/given/board.tsx",
+      type: "registry:component",
+      target: "@components/examples/board.tsx",
+      content: "",
+    },
   ],
 }
 const versions = { cn: "0.5.2" }
@@ -49,6 +55,7 @@ test("a Pro part comes from the site in the shape of the free ones", async () =>
       { place: "ui", name: "board.tsx", content: 'import { glass } from "@sedef/lib/glass"' },
       { place: "lib", name: "places.ts", content: "export const places = 1" },
       { place: "screens", name: "board-screen.tsx", content: "" },
+      { place: "examples", name: "board.tsx", content: "" },
     ],
   } satisfies Item)
 })

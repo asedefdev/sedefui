@@ -5,7 +5,7 @@ export default defineItem({
   title: "Line Items",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "The lines of an invoice or an offer, written in their place. An empty one always waits at the end, and the sums roll while somebody types.",
@@ -112,5 +112,8 @@ export function InvoiceLines({ add, ...props }: LineItemsProps & { add: () => vo
   registryDependencies: ["button", "dropdown-menu", "rolling-number", "theme", "unfold"],
   lib: ["cells", "line-sums", "masks", "money", "next-id", "plate", "reorder", "typed-value"],
   screen: { unavailable: "What a person writes here is owed. An agent puts what it has read into found." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

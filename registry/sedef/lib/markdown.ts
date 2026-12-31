@@ -67,7 +67,7 @@ export function pieces(text: string, look: Omit<Piece, "text"> = {}): Piece[] {
     const [whole, sign, , code, words, href, bold, alsoBold, italic, alsoItalic] = found
     if (sign !== undefined) add(sign)
     // One space on both sides only keeps a sign away from the marks.
-    else if (code) add(/^ .*[^ ].* $/s.test(code) ? code.slice(1, -1) : code, { code: true })
+    else if (code) add(/^ [^]*[^ ][^]* $/.test(code) ? code.slice(1, -1) : code, { code: true })
     else if (words) all.push(...pieces(words, { ...look, ...(safeLink(href!) && { href: safeLink(href!) }) }))
     else if (bold ?? alsoBold) all.push(...pieces((bold ?? alsoBold)!, { ...look, bold: true }))
     else if (italic ?? alsoItalic) all.push(...pieces((italic ?? alsoItalic)!, { ...look, italic: true }))

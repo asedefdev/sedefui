@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { screens } from "@sedef/rules"
 import type { Item, Items } from "../packages/sedefui/src/add"
 import { ours } from "../packages/sedefui/src/paid"
-import { places } from "../packages/sedefui/src/project"
+import { placeOf } from "../packages/sedefui/src/project"
 import { type CssRules, tokens } from "../registry/sedef/theme.tokens"
 import { createRegistry, readRules } from "./build-registry"
 import { customerCss, nested } from "./theme-css"
@@ -22,16 +22,19 @@ const versionOf = (name: string) => {
   return versions[name]
 }
 
-/** What the npm package brings: every free item with its source. A paid one is only named, also where its source is at hand. */
-export async function packageItems(): Promise<Items> {
+/**
+ * What the npm package brings: every free item with its source. A paid one is only named, also where its source is at hand, unless
+ * `isWhole` asks for it.
+ */
+export async function packageItems(isWhole = false): Promise<Items> {
   const rules = await readRules()
   const all = createRegistry(rules).items
-  const isFree = (item: (typeof all)[number]) => (item.meta?.tier ?? "free") === "free"
-  const items = all.filter(isFree).map((item): Item => {
-    const files = (item.files ?? []).map(({ path, type }) => ({
-      place: places[type]!,
-      name: basename(path),
-      content: ours(readFileSync(root + path, "utf8")),
+  const comes = (item: (typeof all)[number]) => isWhole || (item.meta?.tier ?? "free") === "free"
+  const items = all.filter(comes).map((item): Item => {
+    const files = (item.files ?? []).map((file) => ({
+      place: placeOf(file)!,
+      name: basename(file.path),
+      content: ours(readFileSync(root + file.path, "utf8")),
     }))
     const isTheme = item.type === "registry:base"
     return {
@@ -44,11 +47,13 @@ export async function packageItems(): Promise<Items> {
       ...(item.type === "registry:theme" && { css: nested(item.css as CssRules) }),
     }
   })
+  const pro = rules.filter(({ tier }) => tier === "pro").map(({ name }) => name)
   const paid = [
-    ...rules.filter(({ tier }) => tier === "pro").map(({ name }) => name),
+    ...pro,
+    ...pro.map((name) => `example-${name}`),
     ...screens.filter(({ tier }) => tier === "pro").map(({ name }) => `screen-${name}`),
   ]
-  return { items, paid }
+  return { items, paid: isWhole ? [] : paid }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

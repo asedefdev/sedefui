@@ -1,6 +1,6 @@
 import { basename } from "node:path"
 import type { Item } from "./add"
-import { places } from "./project"
+import { placeOf } from "./project"
 
 /** An item as the site gives it to shadcn. */
 interface SiteItem {
@@ -8,14 +8,14 @@ interface SiteItem {
   title?: string
   dependencies?: string[]
   registryDependencies?: string[]
-  files: { path: string; type: string; content: string }[]
+  files: { path: string; type: string; target?: string; content: string }[]
 }
 const isItem = (value: unknown, name: string): value is SiteItem => {
   const { name: found, files } = (value ?? {}) as Partial<SiteItem>
   return (
     found === name &&
     Array.isArray(files) &&
-    files.every(({ path, type, content }) => typeof path === "string" && type in places && typeof content === "string")
+    files.every((file) => typeof file.path === "string" && placeOf(file) && typeof file.content === "string")
   )
 }
 
@@ -58,10 +58,10 @@ export async function bringPro(name: string, key: string | undefined, versions: 
     title: body.title ?? name,
     needs: (body.registryDependencies ?? []).map((need) => need.replace("@sedef/", "")),
     packages: Object.fromEntries((body.dependencies ?? []).map((one) => [one, versions[one] ?? "latest"])),
-    files: body.files.map(({ path, type, content }) => ({
-      place: places[type]!,
-      name: basename(path),
-      content: ours(content),
+    files: body.files.map((file) => ({
+      place: placeOf(file)!,
+      name: basename(file.path),
+      content: ours(file.content),
     })),
   }
 }

@@ -11,6 +11,8 @@ export interface ThemeInput {
   tint?: number
   /** The hue of that tint in degrees. It is that of the brand unless you say otherwise. */
   hue?: number
+  /** The color of the text, such as a deep tone of your brand. Beds and data take it along, and in the dark it becomes a light tone of the same hue. */
+  ink?: string
   /** From 0, sharp, to 1, a capsule. */
   corner?: number
   /** What floats above the page. Everything else is solid in both. Without one, the theme leaves it as it is around it. */
@@ -121,6 +123,8 @@ const [white, ink] = ["#ffffff", "#14161b"]
 /** Status text lies on this much of itself. */
 const status = 0.16
 const readable = 4.5
+/** Ink has to stay clearly stronger than the supporting text beside it, and be readable through glass. */
+const strong = 11
 
 const passes = (color: string, grounds: string[], least = readable) =>
   grounds.every((ground) => contrast(color, ground) >= least)
@@ -175,22 +179,35 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
   const deep = isDark || isStrong ? 0 : clamp((much - 0.4) / 0.6)
   const inText = 1.2 - 0.5 * deep
 
-  const foreground = isDark ? gray(isStrong ? 1 : 0.965, 0.25) : gray(isStrong ? 0 : 0.2, inText)
   const background = isDark ? gray(isStrong ? 0 : 0.135) : gray(0.985 - 0.022 * deep, 0.25 + 0.1 * deep)
   const muted = isDark ? gray(isStrong ? 0.1 : 0.17, 0.9) : gray(0.958 - 0.026 * deep, 0.45 + 0.1 * deep)
   const card = isDark ? gray(isStrong ? 0.12 : 0.205) : white
   const popover = isDark ? gray(isStrong ? 0.16 : 0.25, 1.1) : white
   const secondary = isDark ? gray(0.265, 1.1) : gray(0.95 - 0.026 * deep, 0.5 + 0.1 * deep)
   const accent = isDark ? gray(0.31, 1.1) : gray(0.935 - 0.026 * deep, 0.6 + 0.1 * deep)
-  const plate = isDark ? gray(0.4, 1.2) : white
+  const pins = input.pin?.[isDark ? "dark" : "light"] ?? {}
+  // Who asks for more contrast gets black and white.
+  const tone = input.ink === undefined || isStrong ? undefined : toLch(input.ink)
+  const plate =
+    pins.plate ?? (!isDark ? white : tone ? lch(0.4, Math.min(tone.c * 0.8, 0.055), tone.h) : gray(0.4, 1.2))
   const [bed, bedHover] = isDark ? [0.11, 0.17] : [0.085, 0.13]
   const grounds = [background, muted, card, popover]
+  const plain = isDark ? gray(isStrong ? 1 : 0.965, 0.25) : gray(isStrong ? 0 : 0.2, inText)
+  const inked = tone && (isDark ? lch(0.94, Math.min(tone.c * 0.4, 0.03), tone.h) : input.ink!.toLowerCase())
+  const foreground = pins.foreground ?? (inked ? until(inked, step, (color) => passes(color, grounds, strong)) : plain)
+  const second = own ? own.h + (own.h < 110 ? -45 : 48) : 325
+  const washes = [
+    pins["wash-1"] ??
+      (own
+        ? lch(isDark ? 0.32 : 0.895, Math.min(own.c, isDark ? 0.05 : 0.042), own.h)
+        : lch(isDark ? 0.32 : 0.9, 0.034, 235)),
+    pins["wash-2"] ?? lch(isDark ? 0.29 : 0.91, Math.min(own?.c ?? 1, isDark ? 0.036 : 0.034), second),
+  ] as const
   const beds = grounds.map((ground) => over(foreground, ground, bedHover))
 
   /** Text on a color: white if it can be read, or else ink. */
   const on = (color: string) =>
     contrast(white, color) >= readable || contrast(white, color) > contrast(ink, color) ? white : ink
-  const pins = input.pin?.[isDark ? "dark" : "light"] ?? {}
   const main =
     pins.brand ??
     until(
@@ -200,7 +217,7 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
     )
 
   const soft = until(isDark ? gray(isStrong ? 0.9 : 0.785, 0.7) : gray(isStrong ? 0.33 : 0.46, inText), step, (color) =>
-    passes(color, [...grounds, ...beds, secondary, accent, plate]),
+    passes(color, [...grounds, ...washes, ...beds, secondary, accent, plate]),
   )
 
   // A brand that is red itself must not look like danger.
@@ -212,7 +229,6 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
   const brandText = until(main, step, (color) =>
     grounds.every((ground) => passes(color, [ground, over(color, ground, 0.22)])),
   )
-  const second = own ? own.h + (own.h < 110 ? -45 : 48) : 325
   const colors: Colors = {
     background,
     foreground,
@@ -241,10 +257,8 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
     overlay: isDark ? "#00000099" : `${lch(0.16, much * 0.05, hue)}66`,
     bed: foreground + byte(bed),
     "bed-hover": foreground + byte(bedHover),
-    "wash-1": own
-      ? lch(isDark ? 0.32 : 0.895, Math.min(own.c, isDark ? 0.05 : 0.042), own.h)
-      : lch(isDark ? 0.32 : 0.9, 0.034, 235),
-    "wash-2": lch(isDark ? 0.29 : 0.91, Math.min(own?.c ?? 1, isDark ? 0.036 : 0.034), second),
+    "wash-1": washes[0],
+    "wash-2": washes[1],
     // How much light falls on a surface in the color of the brand. Ink in the dark is white, and needs more to show it.
     "nacre-on-ink": isDark && luminance(main) > 0.4 ? "0.75" : "0.36",
     ...(isStrong && { edge: "var(--input)", "edge-invalid": "var(--destructive)", "edge-focus": "var(--ring)" }),
@@ -262,8 +276,10 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
         ground,
       ]),
     ),
-    ["foreground", "plate"],
-    ["muted-foreground", "plate"],
+    ...["plate", "wash-1", "wash-2"].flatMap((ground) => [
+      ["foreground", ground],
+      ["muted-foreground", ground],
+    ]),
     ["muted-foreground", "secondary"],
     ["muted-foreground", "accent"],
     ...["card", "popover", "secondary", "accent", "primary", "brand"].map((ground) => [`${ground}-foreground`, ground]),
@@ -286,7 +302,12 @@ function colorsFor(input: ThemeInput, isDark: boolean): { colors: Colors; report
 
 /** A whole theme, light and dark, from as little as one color. It has no dependencies and takes about a millisecond, so it can run while the app does. */
 export function defineTheme(input: ThemeInput = {}): Theme {
-  const colors = [input.brand, ...Object.values(input.pin?.light ?? {}), ...Object.values(input.pin?.dark ?? {})]
+  const colors = [
+    input.brand,
+    input.ink,
+    ...Object.values(input.pin?.light ?? {}),
+    ...Object.values(input.pin?.dark ?? {}),
+  ]
   for (const color of colors)
     if (color !== undefined && !/^#[0-9a-f]{6}$/i.test(color))
       throw new Error(`"${color}" is not a color such as "#1d5fae".`)

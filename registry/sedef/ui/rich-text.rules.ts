@@ -5,7 +5,7 @@ export default defineItem({
   title: "Rich Text",
   kind: "component",
   group: "Agent",
-  version: "0.2.1",
+  version: "0.2.2",
   tier: "free",
   summary:
     "The Markdown an agent writes, shown while it writes. Nothing jumps, and light passes only over the line that is being written.",
@@ -110,6 +110,8 @@ export function Answer({ text, again }: { text: string; again: () => void }) {
     ],
   },
   changelog: [
+    { version: "0.2.2", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+
     { version: "0.2.1", notes: "A long text without spaces, such as an address or a code, no longer slows it down." },
     {
       version: "0.2.0",

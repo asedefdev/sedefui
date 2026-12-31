@@ -397,6 +397,28 @@ test("a solid theme inside a page of glass stays solid, and so does what it open
   expect(alpha("popover-content")).toBe(1)
   expect(style("popover-content").getPropertyValue("--brand")).toBe("#1d5fae")
 })
+test("what is open changes with the part it was opened from", async () => {
+  const css = themeCss("calm", defineTheme({ brand: "#1d5fae", material: "glass" }))
+  const screen = (theme?: string) => (
+    <main>
+      <style>{css}</style>
+      <section data-theme={theme} data-density={theme && "dense"}>
+        {popover}
+      </section>
+    </main>
+  )
+  const { rerender } = await render(screen())
+  await page.getByRole("button", { name: "Open" }).click()
+  await settle()
+  const look = () => [style("popover-content").getPropertyValue("--brand"), alpha("popover-content") < 1]
+  const before = look()
+  await rerender(screen("calm"))
+  await settle()
+  expect(look()).toEqual(["#1d5fae", true])
+  await rerender(screen())
+  await settle()
+  expect(look()).toEqual(before)
+})
 test("data-material on the element of a theme comes before that of the theme", async () => {
   const css = themeCss("clear", defineTheme({ material: "glass" }))
   await render(

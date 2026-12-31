@@ -5,7 +5,7 @@ export default defineItem({
   title: "Split Amount",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "One amount over several places. It is a bed that they fill together: a border is pulled or a share is typed, and the sum always holds.",
@@ -108,5 +108,8 @@ export function InvoiceSplit({ book, bookAndNext }: { book: () => void; bookAndN
   registryDependencies: ["button", "combobox", "rolling-number", "theme"],
   lib: ["draw", "masks", "money", "plate", "pull", "rove", "shares", "typed-value"],
   screen: { unavailable: "Who pays is decided by a person. An agent may propose the shares the app begins with." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

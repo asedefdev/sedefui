@@ -27,6 +27,18 @@ test("grows with its content up to a limit and then scrolls", async () => {
   expect(textarea.clientHeight).toBeLessThanOrEqual(320)
   expect(textarea.scrollHeight).toBeGreaterThan(textarea.clientHeight)
 })
+test("starts as tall as its rows, with room for all of them", async () => {
+  const screen = await render(example({ rows: 8 }))
+  const textarea = screen.getByRole("textbox").element() as HTMLTextAreaElement
+  const empty = textarea.clientHeight
+  await screen.getByRole("textbox").fill(Array(8).fill("line").join("\n"))
+  expect(Math.abs(textarea.clientHeight - empty)).toBeLessThanOrEqual(1)
+  expect(textarea.scrollHeight).toBeLessThanOrEqual(textarea.clientHeight)
+})
+test("is as tall as the spacing of the brand says", async () => {
+  const screen = await render(<div style={{ "--spacing": "0.3rem" } as React.CSSProperties}>{example({})}</div>)
+  expect((screen.getByRole("textbox").element() as HTMLElement).offsetHeight).toBeCloseTo(16 * 0.3 * 16, 0)
+})
 test("is marked invalid and described by the error of its Field", async () => {
   const screen = await render(
     <Field invalid>

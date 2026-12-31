@@ -8,29 +8,33 @@ import { Sidebar, SidebarGroup, SidebarItem } from "@/registry/sedef/ui/sidebar"
 
 const none = () => {}
 
-/** With the panel closed, open, and lying over a page that has too little room. */
+/** With the panel closed, open, and lying over a page that has too little room. Then without a panel, on the light of the theme. */
 export function AppFrameStates({ long }: { long: boolean }) {
   const t = (tr: string, en: string) => (long ? tr : en)
-  const frame = (label: string, isOpen: boolean, column?: number) => (
+  const frame = (label: string, isOpen?: boolean, column?: number) => (
     <AppFrame
       className="h-72"
       column={column}
       place="orders"
-      panelOpen={isOpen}
-      onPanelOpenChange={none}
-      labels={{
-        menu: t("Menü", "Menu"),
-        panel: `${label} ${t("Ajan", "Agent")}`,
-        edge: t("Panelin genişliği", "Width of the panel"),
-      }}
-      panel={
-        <p className="p-(--space-inset) text-pretty">
-          {t(
-            "Geciken üç siparişin müşterilerine yazabilirim. Göndermeden önce sana gösteririm.",
-            "I can write to the customers of the three late orders. You see it before it is sent.",
-          )}
-        </p>
-      }
+      {...(isOpen === undefined
+        ? { ground: "wash", labels: { menu: t("Menü", "Menu") } }
+        : {
+            panelOpen: isOpen,
+            onPanelOpenChange: none,
+            labels: {
+              menu: t("Menü", "Menu"),
+              panel: `${label} ${t("Ajan", "Agent")}`,
+              edge: t("Panelin genişliği", "Width of the panel"),
+            },
+            panel: (
+              <p className="p-(--space-inset) text-pretty">
+                {t(
+                  "Geciken üç siparişin müşterilerine yazabilirim. Göndermeden önce sana gösteririm.",
+                  "I can write to the customers of the three late orders. You see it before it is sent.",
+                )}
+              </p>
+            ),
+          })}
       menu={(narrow, onNarrowChange) => (
         <Sidebar
           label={label}
@@ -69,6 +73,7 @@ export function AppFrameStates({ long }: { long: boolean }) {
       {frame(t("Kapalı", "Closed"), false)}
       {frame(t("Açık", "Open"), true, 24)}
       <div className="max-w-200">{frame(t("Üstte", "Over the page"), true)}</div>
+      {frame(t("Ajansız", "Without an agent"))}
     </div>
   )
 }

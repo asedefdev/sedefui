@@ -2,6 +2,17 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.4.0
+
+- Every Pro component now comes with a working example, if you want it. Put `example-` in front of its name: `npx sedefui add example-board` copies the component, everything it needs, and an example with sample data that you replace with your own. Agents learn this command from `get_item`.
+- `rich-text`, `line-items` and nine Pro components did not build in a new Next.js project, because its TypeScript settings ask for ES2017. Now they do, and our tests build everything we ship with those settings.
+- `theme` takes `ink`, the color of your text, and the surfaces and charts follow it. If the theme, density or material changes while a menu is open, the menu changes with it.
+- `account-menu` can offer a choice of colors, and `app-frame` can stand on the light of its theme. Both now work without the parts you don't need, such as workspaces, agents or the panel.
+- `copy-value` can always show its copy mark, which helps with commands and keys.
+- `code-view` can be scrolled with the keyboard in every browser, also where lines can't be marked.
+- `one-time-code` is as wide as the fields around it, and its plate no longer sits off center.
+- `textarea` starts as tall as `rows` says.
+
 ## 0.3.1
 
 - `npx sedefui add` also copies what belongs to Sedef UI Pro, for a key: `SEDEF_KEY` in `.env.local` or in the environment. What is free comes out of the package as before, without a key and without a call to a server.

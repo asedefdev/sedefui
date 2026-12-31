@@ -135,6 +135,28 @@ test("a pinned color is used as it is, its text follows, and the report says wha
   expect(new Set(report.light.failing.map(({ text }) => text))).toEqual(new Set(["muted-foreground"]))
   expect(report.dark.failing).toEqual([])
 })
+test("ink of your own colors the text, beds and the plate, and stays readable whatever it is", () => {
+  const { light, dark, report } = defineTheme({ brand: "#2f5d8a", ink: "#14304F" })
+  expect(light).toMatchObject({ foreground: "#14304f", "card-foreground": "#14304f", plate: "#ffffff" })
+  expect([light.bed, dark.bed]).toEqual([`${light.foreground}16`, `${dark.foreground}1c`])
+  for (const color of [dark.foreground!, dark.plate!])
+    expect(Math.abs(((toHsl(color)!.h! - toHsl("#14304f")!.h! + 540) % 360) - 180), color).toBeLessThan(16)
+  expect([report.light.failing, report.dark.failing]).toEqual([[], []])
+  for (const ink of brands.filter((_, i) => i % 7 === 0))
+    for (const brand of [undefined, "#b4532a", "#f2c200"])
+      for (const material of ["solid", "glass"] as const) {
+        const theme = defineTheme({ brand, ink, tint: 0.5, material })
+        for (const mode of modes) expect(theme.report[mode].failing, `${ink} ${brand} ${material} ${mode}`).toEqual([])
+      }
+}, 30_000)
+test("who asks for more contrast gets black and white, whatever the ink is", () => {
+  const strong = { tint: 0, contrast: "more" } as const
+  expect(defineTheme({ ...strong, ink: "#14304f" })).toEqual(defineTheme(strong))
+})
+test("beds follow a pinned text color", () => {
+  const { light } = defineTheme({ pin: { light: { foreground: "#102030" } } })
+  expect([light.bed, light["accent-foreground"]]).toEqual(["#10203016", "#102030"])
+})
 test("a red brand does not look like danger", () => {
   const { light } = defineTheme({ brand: "#c62828" })
   expect(light.destructive).not.toBe(defineTheme({ brand: "#1d5fae" }).light.destructive)
@@ -149,6 +171,7 @@ test("more contrast means stronger text and an edge, and glass that is not there
 })
 test("a wrong color or name is refused, so that nothing else gets into the CSS", () => {
   expect(() => defineTheme({ brand: "blue" })).toThrow('"blue" is not a color')
+  expect(() => defineTheme({ ink: "navy" })).toThrow('"navy" is not a color')
   expect(() => defineTheme({ pin: { dark: { card: "red;} *{" } } })).toThrow("is not a color")
   expect(() => defineTheme({ pin: { light: { "a:b": "#ffffff" } } })).toThrow("is not a color of the theme")
   expect(() => themeCss('x"]', defineTheme())).toThrow("is not a name")

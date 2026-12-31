@@ -5,7 +5,7 @@ export default defineItem({
   title: "Query Editor",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "A question to the data, in the language of the database. Names are completed, and how much it reads is said before it runs. What would change something has to be confirmed.",
@@ -109,5 +109,8 @@ export function AskLedger(props: QueryEditorProps) {
     unavailable:
       "It runs on the data of the app. An agent gives its query as a draft, with a sentence that says what it asks.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

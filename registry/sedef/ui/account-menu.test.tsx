@@ -2,6 +2,7 @@ import * as React from "react"
 import { beforeEach, expect, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 import { render } from "vitest-browser-react"
+import { defineTheme, themeCss } from "../lib/define-theme"
 import { settle } from "@/registry/test/animations"
 import { expectNoAxeViolations } from "@/registry/test/axe"
 import { setTheme } from "@/registry/test/theme"
@@ -154,6 +155,57 @@ test("the keyboard opens it, chooses, and comes back", async () => {
   await userEvent.keyboard("{Escape}")
   await expect.element(page.getByRole("dialog")).not.toBeInTheDocument()
   expect(document.activeElement).toBe(trigger())
+})
+const brands = { deniz: "#1e6a72", leylak: "#5b4b98" }
+const css = Object.entries(brands).map(([name, brand]) => themeCss(name, defineTheme({ brand, ink: "#14304f" })))
+function Alone() {
+  const [color, setColor] = React.useState("deniz")
+  return (
+    <main data-theme={color} className="flex h-160 w-60 items-end bg-bed p-1">
+      <style>{css.join("")}</style>
+      <AccountMenu
+        person={{ id: "you", name: "Selin Acar", letters: "S" }}
+        colors={[
+          { id: "deniz", name: "Deniz" },
+          { id: "leylak", name: "Leylak" },
+        ]}
+        color={color}
+        onColorChange={setColor}
+        labels={{ color: "Renk", theme: "Tema", themes: labels.themes, density: "Sıklık", densities: labels.densities }}
+        locale="tr-TR"
+      >
+        <Button variant="ghost">Çıkış yap</Button>
+      </AccountMenu>
+    </main>
+  )
+}
+test("with one account and no agents, there is a name, a choice of colors, and nothing else", async () => {
+  await page.viewport(800, 760)
+  await render(<Alone />)
+  expect(trigger().textContent).toBe("SSelin Acar")
+  await userEvent.click(trigger())
+  await settle()
+  expect(
+    page
+      .getByRole("radio")
+      .elements()
+      .map((one) => one.getAttribute("aria-label")),
+  ).toEqual(["Deniz", "Leylak"])
+  await expect.element(page.getByRole("radiogroup", { name: "Renk" })).toBeVisible()
+  await expectNoAxeViolations(document.body)
+})
+test("each stone has the color of its theme, and the open menu takes the chosen one", async () => {
+  await page.viewport(800, 760)
+  await render(<Alone />)
+  await userEvent.click(trigger())
+  await settle()
+  const fills = [...document.querySelectorAll("[role=dialog] path.fill-brand")].map((one) => getComputedStyle(one).fill)
+  expect(fills).toEqual(["rgb(30, 106, 114)", "rgb(91, 75, 152)"])
+  const brand = () => getComputedStyle(page.getByRole("dialog").element()).getPropertyValue("--brand")
+  expect(brand()).toBe(brands.deniz)
+  await radio("Leylak").click()
+  await expect.poll(brand).toBe(brands.leylak)
+  await expect.element(radio("Leylak")).toBeChecked()
 })
 test("a narrow row keeps its name for screen readers", async () => {
   await render(<Example narrow />)

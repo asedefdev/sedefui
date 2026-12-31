@@ -124,9 +124,12 @@ const broughtBy = (items: string[], rules: ItemRules[]) =>
       .map((lib) => `registry/sedef/${libFile(lib)}`),
   ])
 
-/** A screen with its data. It is the same code that the site shows, so what is installed is what was seen. */
-export function screenItem({ name, title, tier, summary, file }: Screen, rules: ItemRules[]): RegistryItem {
-  const folder = "examples"
+/** Something that is made of components, with its data: the files of it, and whatever these need. */
+function madeItem(
+  about: Pick<RegistryItem, "name" | "title" | "description" | "meta">,
+  { folder, file, place }: { folder: string; file: string; place: "screens" | "examples" },
+  rules: ItemRules[],
+): RegistryItem {
   const paths = [`${file}.tsx`]
   const imports = new Set<string>()
   for (const path of paths)
@@ -161,24 +164,47 @@ export function screenItem({ name, title, tier, summary, file }: Screen, rules: 
     .map(pathOf)
     .filter((path) => !brought.has(path))
     .sort()
+  const { name, title, description, meta } = about
   return {
-    name: `screen-${name}`,
+    name,
     type: "registry:block",
     title,
-    description: summary,
+    description,
     dependencies: [...imports].filter((from) => !from.startsWith("@/") && from !== "react").sort(),
     registryDependencies: items.map((item) => `@sedef/${item}`),
-    meta: { tier },
+    meta,
     files: [
       ...own.map((path) => ({ path, type: "registry:lib" as const })),
       ...paths.map((path) => ({
         path: `${folder}/${path}`,
         type: "registry:component" as const,
-        target: `@components/screens/${path}`,
+        target: `@components/${place}/${path}`,
       })),
     ],
-  }
+  } as RegistryItem
 }
+
+/** A screen with its data. It is the same code that the site shows, so what is installed is what was seen. */
+export const screenItem = ({ name, title, tier, summary, file }: Screen, rules: ItemRules[]) =>
+  madeItem(
+    { name: `screen-${name}`, title, description: summary, meta: { tier } },
+    { folder: "examples", file, place: "screens" },
+    rules,
+  )
+
+/** The examples of the paid components, each in one file. Like the components, they are only in Sedef UI Pro. */
+const given = "examples/given"
+const exampleItem = ({ name, title, tier }: ItemRules, rules: ItemRules[]) =>
+  madeItem(
+    {
+      name: `example-${name}`,
+      title: `${title}, an example`,
+      description: `${title} at work, with sample data that you replace with your own.`,
+      meta: { tier },
+    },
+    { folder: given, file: name, place: "examples" },
+    rules,
+  )
 
 export function createRegistry(rules: ItemRules[]) {
   return {
@@ -207,6 +233,9 @@ export function createRegistry(rules: ItemRules[]) {
         meta: { version: rule.version, tier: rule.tier, changelog: rule.changelog, rules: rule },
       })),
       ...screens.filter(hasSource).map((screen) => screenItem(screen, rules)),
+      ...rules
+        .filter(({ name, tier }) => tier === "pro" && existsSync(`${root}${given}/${name}.tsx`))
+        .map((rule) => exampleItem(rule, rules)),
       ...sampleThemes.map(themeItem),
     ],
   }

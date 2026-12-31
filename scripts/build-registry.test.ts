@@ -204,7 +204,7 @@ test("a sample theme needs the default one, and brings nothing but the CSS of it
   }
 })
 
-const blocks = registry.items.filter(({ type }) => type === "registry:block")
+const blocks = registry.items.filter(({ name }) => name.startsWith("screen-"))
 test("every screen can be installed, with its data and with all that it uses", () => {
   expect(blocks.map(({ name }) => name)).toEqual(screens.filter(hasSource).map(({ name }) => `screen-${name}`))
   for (const [index, { name, files, registryDependencies }] of blocks.entries()) {
@@ -247,7 +247,7 @@ test("whatever is free works without anything that is paid for", () => {
       name,
     ).toEqual([])
   }
-  // Its examples show it by itself, too.
+  // The examples in its rules show it by itself, too.
   for (const { name, examples } of rules.filter(({ tier }) => tier === "free"))
     for (const { code } of examples)
       expect(

@@ -8,7 +8,7 @@ export default defineItem({
   title: "Plan Table",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary: about,
   keywords: [
@@ -119,5 +119,8 @@ export function Budget(props: PlanTableProps) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

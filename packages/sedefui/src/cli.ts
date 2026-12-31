@@ -3,11 +3,16 @@ import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { parseArgs } from "node:util"
 import type { Items } from "./add"
+import { self } from "./self"
 
-const usage = `Usage: sedefui <command>
+const usage = `Usage: ${self.name} <command>
 
-  add <name...>     Copies components, screens and themes into your project.
-                    What is in Pro needs your key: SEDEF_KEY in .env.local
+  add <name...>     Copies components, screens, examples and themes into your project.${
+    self.isWhole
+      ? ""
+      : `
+                    What is in Pro needs your key: SEDEF_KEY in .env.local`
+  }
     --overwrite     Also replaces files that you have changed
     --dry-run       Says what would happen, and changes nothing
     --cwd <folder>  Another project than the one you are in
@@ -32,7 +37,7 @@ async function main([command, ...args]: string[]): Promise<number> {
         },
       })
       if (positionals.length === 0)
-        throw new Error('Which one? Such as: sedefui add button. "sedefui list" shows everything.')
+        throw new Error(`Which one? Such as: ${self.name} add button. "${self.name} list" shows everything.`)
       const { add } = await import("./add")
       await add(positionals, readItems(), {
         cwd: resolve(values.cwd),
@@ -43,21 +48,30 @@ async function main([command, ...args]: string[]): Promise<number> {
     }
     case "list": {
       const { items, paid } = readItems()
-      const width = Math.max(...items.map(({ name }) => name.length))
-      console.log(items.map(({ name, title }) => `${name.padEnd(width)}  ${title}`).join("\n"))
-      console.log(`\nIn Sedef UI Pro, for which you need a key: ${paid.join(", ")}`)
+      // An example has the name of its component, so one line says it for all of them.
+      const isExample = (name: string) => name.startsWith("example-")
+      const shown = items.filter(({ name }) => !isExample(name))
+      const width = Math.max(...shown.map(({ name }) => name.length))
+      console.log(shown.map(({ name, title }) => `${name.padEnd(width)}  ${title}`).join("\n"))
+      if (paid.length > 0)
+        console.log(
+          `\nIn Sedef UI Pro, for which you need a key: ${paid.filter((name) => !isExample(name)).join(", ")}`,
+        )
+      const example = [...items.map(({ name }) => name), ...paid].find(isExample)
+      if (example)
+        console.log(
+          `\nPro components also come with a working example. Put example- before the name: ${self.name} add ${example}`,
+        )
       return 0
     }
     case "check":
-      return (await import("@sedef/check")).runCheck(args)
+      return (await import("@sedef/check")).runCheck(args, self.name)
     case "mcp":
-      await (await import("@sedef/mcp")).serve(args[0])
+      await (await import("@sedef/mcp")).serve(args[0], self.isWhole ? self.name : undefined)
       return 0
     case "--version":
     case "-v":
-      console.log(
-        (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }).version,
-      )
+      console.log(self.version)
       return 0
     case undefined:
     case "help":

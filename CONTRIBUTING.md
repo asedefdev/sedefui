@@ -64,7 +64,7 @@ To change a theme value, edit `registry/sedef/theme.tokens.ts`, then run `pnpm r
 ## What a change needs
 
 - The design language in [AGENTS.md](AGENTS.md). Most of it is tested.
-- A new `version` and a line in the `changelog` of the item's rules, whenever somebody who has installed it would notice the change. Before 1.0, a change that breaks code raises the middle number.
+- A new `version` and a line in the `changelog` of the item's rules, whenever somebody who has installed it would notice the change. Before 1.0, a change that breaks code raises the middle number, and `todo` in that line says what people have to change by hand. Raise only the last number for what puts something right.
 - `pnpm format:check`, `pnpm lint`, `pnpm typecheck` and `pnpm test` without a finding.
 - A pull request about one thing, with a picture for everything that can be seen, in light and in dark.
 

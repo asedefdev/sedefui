@@ -5,7 +5,7 @@ export default defineItem({
   title: "Price Steps",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Prices that change with the quantity. Steps lie on one bed without gaps, their beginnings are pulled or typed, and a sample order shows at once what it costs.",
@@ -111,5 +111,8 @@ export function Resale(props: PriceStepsProps) {
   screen: {
     unavailable: "Prices are set by a person. An agent may propose other steps, and hands them over as a change.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

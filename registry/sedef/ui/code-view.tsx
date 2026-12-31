@@ -512,7 +512,7 @@ function CodeView({
         ref={pane}
         onScroll={look}
         style={{ height: `${rows * high + 24}px` }}
-        className="min-w-0 overflow-y-auto rounded-2xl bg-bed"
+        className="min-w-0 overflow-y-auto rounded-2xl bg-bed ring-ring/50 transition-shadow duration-200 ring-inset has-[[role=group]:focus-visible]:ring-3 motion-reduce:transition-none"
       >
         <div ref={box} dir="ltr" className="relative isolate min-h-full font-mono text-[0.8125rem] leading-6">
           <span
@@ -523,8 +523,12 @@ function CodeView({
               !from && "opacity-0",
             )}
           />
-          {/* Only the text moves sideways. The plate stays whole. */}
-          <div ref={side} className="relative mx-(--plate-inset) overflow-x-auto py-3 [scrollbar-width:none]">
+          {/* Only the text moves sideways. The plate stays whole. Without a number to stop at, Tab stops here, and the arrows move it. */}
+          <div
+            ref={side}
+            {...(!onMarkedChange && { role: "group", tabIndex: 0, "aria-label": file.name })}
+            className="relative mx-(--plate-inset) overflow-x-auto py-3 outline-hidden [scrollbar-width:none]"
+          >
             <div
               style={
                 isWrapped ? undefined : { minWidth: `max(100%, calc(${longest + String(count).length}ch + 4rem))` }

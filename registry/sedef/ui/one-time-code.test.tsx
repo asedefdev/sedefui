@@ -40,6 +40,30 @@ test("is checked as soon as it is complete", async () => {
   await expect.poll(() => page.getByRole("status").element().textContent).toContain("You are in")
 })
 
+test("the plate keeps its distance from the bed at both ends, and is there from the start", async () => {
+  await render(show({ autoFocus: true }))
+  const bed = page.getByRole("group", { name: "Code" }).element()
+  const plate = bed.querySelector("[data-under]")!
+  await expect.poll(() => plate.hasAttribute("data-on")).toBe(true)
+  const around = bed.getBoundingClientRect()
+  const first = digit(1).element().getBoundingClientRect()
+  const last = digit(6).element().getBoundingClientRect()
+  expect(first.left - around.left).toBeCloseTo(first.top - around.top, 0)
+  expect(around.right - last.right).toBeCloseTo(first.top - around.top, 0)
+})
+
+test("gives way where there is little room, and never sticks out", async () => {
+  await render(
+    <div style={{ width: 260 }} className="flex">
+      <div data-testid="card" className="w-96">
+        {show()}
+      </div>
+    </div>,
+  )
+  expect(page.getByTestId("card").element().getBoundingClientRect().width).toBe(260)
+  expect(page.getByRole("group", { name: "Code" }).element().getBoundingClientRect().width).toBeLessThanOrEqual(260)
+})
+
 test("a pasted code fills every place, with its spaces", async () => {
   const check = vi.fn(async () => true)
   await render(show({ onCheck: check }))

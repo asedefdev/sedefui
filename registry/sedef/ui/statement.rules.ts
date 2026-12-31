@@ -5,7 +5,7 @@ export default defineItem({
   title: "Statement",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "A profit and loss or a balance sheet. Accounts open inward, totals stay where they are, and the difference between two periods is said with its sign and in words.",
@@ -107,5 +107,8 @@ export function ProfitAndLoss({ periods, lines, labels, entries }: Props) {
   registryDependencies: ["dropdown-menu", "rolling-number", "theme", "unfold"],
   lib: ["choice", "masks", "money", "plate", "rove", "statement"],
   screen: { unavailable: "It needs every account of the company, which an agent should not have to write out." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

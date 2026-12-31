@@ -5,7 +5,7 @@ export default defineItem({
   title: "One-Time Code",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "A code from a phone or a mail. It is checked when it is complete, and it says how many tries are left and when another code can be sent.",
@@ -120,5 +120,12 @@ export function SecondStep({ check }: { check: (code: string) => Promise<boolean
   registryDependencies: ["button", "theme"],
   lib: ["plate", "use-now"],
   screen: { unavailable: "An agent never asks for a code that was sent to a person." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "The plate keeps the same distance from the bed at both ends, and it is there from the start with autoFocus. The bed is as wide as the fields around it.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Aging",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What is owed and for how long. Every age is a section of one bed, every customer lies across it on the same scale, and what is promised is seen apart.",
@@ -122,5 +122,8 @@ export function Receivables({ customers, items, bands, labels, open }: Props) {
   registryDependencies: ["button", "rolling-number", "theme"],
   lib: ["aging", "masks", "money", "plate", "time"],
   screen: { unavailable: "It needs every open invoice of the company, which an agent should not have to write out." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

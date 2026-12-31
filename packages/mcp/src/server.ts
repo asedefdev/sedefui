@@ -15,7 +15,12 @@ import {
 import { findKey } from "@sedef/rules/key"
 import { z } from "zod"
 
-const instructions = `Sedef UI components are installed as source code. Before you build a screen, use search and get_item to pick components and read their rules, and get_guidelines for layout, density, copy, states and motion. Search also names ready screens with several components at work together: when one is close to what you build, install it, or read it, and put the real data in. The rules of every item are open, but the code of one whose tier is pro needs a key, and get_item says whether this project has one. If it has none, tell the person before you choose that item, and name the free one that comes closest. After you write or change JSX, run check and fix every error.`
+const instructions = (isWhole: boolean) =>
+  `Sedef UI components are installed as source code. Before you build a screen, use search and get_item to pick components and read their rules, and get_guidelines for layout, density, copy, states and motion. Search also names ready screens with several components at work together: when one is close to what you build, install it, or read it, and put the real data in. ${
+    isWhole
+      ? "This project has all of Sedef UI Pro: every item can be installed, whatever its tier, and none needs a key."
+      : "The rules of every item are open, but the code of one whose tier is pro needs a key, and get_item says whether this project has one. If it has none, tell the person before you choose that item, and name the free one that comes closest."
+  } After you write or change JSX, run check and fix every error.`
 
 const readOnly = { readOnlyHint: true, openWorldHint: false }
 const topics = Object.keys(guidelines) as [GuidelineTopic, ...GuidelineTopic[]]
@@ -121,11 +126,11 @@ const proNote = (hasKey: boolean) => ({
     : "This is a Pro item, and this project has no key, so it cannot be installed yet. Tell the person before you choose it. Whoever has a key puts it into .env.local as SEDEF_KEY: do not ask for it here. About Pro: https://sedefui.dev/pricing",
 })
 
-/** The MCP server. It reads the catalog, and checks only files inside root. */
-export function createServer({ root }: { root: string }): McpServer {
+/** The MCP server. It reads the catalog, and checks only files inside root. `whole` is the name of a package that has Pro inside. */
+export function createServer({ root, whole }: { root: string; whole?: string }): McpServer {
   const catalog = loadCatalog()
   const names = [...catalog.map((item) => item.name), ...screens.map(({ name }) => `screen-${name}`)].join(", ")
-  const server = new McpServer({ name: "sedef", version: "0.1.0" }, { instructions })
+  const server = new McpServer({ name: "sedef", version: "0.1.0" }, { instructions: instructions(whole !== undefined) })
 
   const found = z.object({
     name: z.string(),
@@ -167,11 +172,12 @@ export function createServer({ root }: { root: string }): McpServer {
     {
       title: "Get a Sedef item",
       description:
-        "Get one item's rules: when to use it, parts, variants, accessibility, good and bad examples, and its install command. For a screen, what it is made of and where it is installed. For a Pro item, whether this project has the key it needs.",
+        "Get one item's rules: when to use it, parts, variants, accessibility, good and bad examples, and its install command. A Pro component has a second one that also brings a working example. For a screen, what it is made of and where it is installed. For a Pro item, whether this project has the key it needs, if it needs one.",
       inputSchema: { name: z.string() },
       outputSchema: {
         item: z.looseObject({ name: z.string() }),
         install: z.string(),
+        installExample: z.string().optional(),
         pro: z.object({ hasKey: z.boolean(), note: z.string() }).optional(),
       },
       annotations: readOnly,
@@ -180,10 +186,12 @@ export function createServer({ root }: { root: string }): McpServer {
       const screen = screens.find((entry) => `screen-${entry.name}` === name)
       const item = screen ? asItem(screen) : catalog.find((entry) => entry.name === name)
       if (!item) return fail(`Sedef has no item named "${name}". Valid names: ${names}.`)
+      const commandFor = (one: string) => (whole ? `npx ${whole} add ${one}` : installCommand(one))
       return succeed({
         item,
-        install: installCommand(name),
-        ...(item.tier === "pro" && { pro: proNote(findKey(root) !== undefined) }),
+        install: commandFor(name),
+        ...(item.tier === "pro" && item.kind === "component" && { installExample: commandFor(`example-${name}`) }),
+        ...(item.tier === "pro" && !whole && { pro: proNote(findKey(root) !== undefined) }),
       })
     },
   )

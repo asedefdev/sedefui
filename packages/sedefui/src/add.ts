@@ -4,6 +4,7 @@ import { basename, dirname, join } from "node:path"
 import { findKey } from "@sedef/rules/key"
 import { bringPro } from "./paid"
 import { findProject, type PackageManager, type Place, type Project, relativeImport } from "./project"
+import { self } from "./self"
 
 /** One thing to install, as scripts/build-package.ts writes it into items.json. */
 export interface Item {
@@ -45,7 +46,7 @@ export async function resolve(
   for (const name of asked) {
     if (isKnown(name)) continue
     const [closest] = [...free.keys(), ...paid].sort((a, b) => likeness(b, name) - likeness(a, name))
-    throw new Error(`There is no ${name}. Did you mean ${closest}? "sedefui list" shows everything.`)
+    throw new Error(`There is no ${name}. Did you mean ${closest}? "${self.name} list" shows everything.`)
   }
 
   const here = new Map<string, Item>()
@@ -77,7 +78,7 @@ export async function resolve(
 /** Imports as this project writes them. */
 function adapt(content: string, path: string, project: Project): string {
   return content.replace(
-    /(["'])@sedef\/(ui|lib|screens)\/([^"']+)\1/g,
+    /(["'])@sedef\/(ui|lib|screens|examples)\/([^"']+)\1/g,
     (_, quote: string, place: Place, name: string) => {
       const alias = project.imports[place]
       const to = alias ? `${alias}/${name}` : relativeImport(path, join(project.folders[place], name))
@@ -200,7 +201,7 @@ export async function add(
     )
   if (overrides.length > 0 && !overwrite)
     log(
-      `\n${basename(project.css)} sets ${overrides.length} colors and sizes of its own, such as ${overrides[0]}, and they win over the theme.\nTo take them out, run: sedefui add theme --overwrite`,
+      `\n${basename(project.css)} sets ${overrides.length} colors and sizes of its own, such as ${overrides[0]}, and they win over the theme.\nTo take them out, run: ${self.name} add theme --overwrite`,
     )
   if (dryRun) log("\nNothing was written, because of --dry-run.")
   else if (changes.length === 0 && main === before) log("Everything is there already.")

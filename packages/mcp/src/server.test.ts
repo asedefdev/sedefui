@@ -23,9 +23,7 @@ beforeEach(async () => {
   root = join(folder, "project")
   mkdirSync(join(root, "src"), { recursive: true })
   writeFileSync(join(folder, "secret.tsx"), `export const secret = <button className="bg-red-500">x</button>`)
-  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
-  client = new Client({ name: "test", version: "0" })
-  await Promise.all([createServer({ root }).connect(serverSide), client.connect(clientSide)])
+  client = await connect()
 })
 afterEach(async () => {
   await client.close()
@@ -33,6 +31,12 @@ afterEach(async () => {
   rmSync(folder, { recursive: true, force: true })
 })
 
+async function connect(whole?: string) {
+  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
+  const client = new Client({ name: "test", version: "0" })
+  await Promise.all([createServer({ root, whole }).connect(serverSide), client.connect(clientSide)])
+  return client
+}
 const call = async (name: string, args: Record<string, unknown> = {}) =>
   (await client.callTool({ name, arguments: args })) as CallToolResult
 const text = (result: CallToolResult) => result.content.map((part) => (part.type === "text" ? part.text : "")).join("")
@@ -142,16 +146,30 @@ test("get_item of a Pro item says whether this project has a key, and never whic
   const pro = async (item: string) => {
     const result = await call("get_item", { name: item })
     expect(text(result)).not.toContain("sedef_live")
-    return result.structuredContent as { pro?: { hasKey: boolean; note: string }; install: string }
+    return result.structuredContent as {
+      pro?: { hasKey: boolean; note: string }
+      install: string
+      installExample?: string
+    }
   }
   const without = await pro(name)
   expect(without.pro).toEqual({ hasKey: false, note: expect.stringContaining("https://sedefui.dev/pricing") })
   expect(without.install).toBe(`npx sedefui@latest add ${name}`)
+  expect(without.installExample).toBe(`npx sedefui@latest add example-${name}`)
   // Somebody sets it while the server runs.
   writeFileSync(join(root, ".env.local"), "SEDEF_KEY=sedef_live_txn01habc_secret\n")
   expect((await pro(name)).pro).toEqual({ hasKey: true, note: expect.stringContaining("install command") })
   expect((await pro("screen-calendar")).pro?.hasKey).toBe(true)
   expect(await pro("button")).not.toHaveProperty("pro")
+})
+test("with everything inside the package, nothing needs a key, and the command is the one of that package", async () => {
+  const whole = await connect("everything")
+  expect(whole.getInstructions()).toContain("none needs a key")
+  const { name } = loadCatalog().find(({ tier }) => tier === "pro")!
+  const { structuredContent } = await whole.callTool({ name: "get_item", arguments: { name } })
+  expect(structuredContent).toMatchObject({ install: `npx everything add ${name}` })
+  expect(structuredContent).not.toHaveProperty("pro")
+  await whole.close()
 })
 test("get_item says what a screen is made of, and where it is installed", async () => {
   const { structuredContent } = await call("get_item", { name: "screen-calendar" })

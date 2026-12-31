@@ -43,6 +43,13 @@ const items: Items = {
       ],
     },
     {
+      name: "example-dialog",
+      title: "Dialog, an example",
+      needs: ["dialog"],
+      packages: {},
+      files: [{ place: "examples", name: "dialog.tsx", content: `import { Dialog } from "@sedef/ui/dialog"\n` }],
+    },
+    {
       name: "theme-north",
       title: "North",
       needs: ["theme"],
@@ -118,6 +125,12 @@ test("imports are relative where the project has no alias", async () => {
     'import { Button } from "../ui/button"\nimport { sales } from "./sales"\n',
   )
   expect(read("src/components/ui/button.tsx")).toContain('from "../../lib/glass"')
+})
+test("an example lies beside its component, under the same name", async () => {
+  alias('"@/*": ["./src/*"]')
+  await run(["example-dialog"])
+  expect(read("src/components/examples/dialog.tsx")).toBe('import { Dialog } from "@/components/ui/dialog"\n')
+  expect(read("src/components/ui/dialog.tsx")).toContain("Button")
 })
 test("the theme is a stylesheet of its own, imported after Tailwind, once", async () => {
   await run(["theme-north"])

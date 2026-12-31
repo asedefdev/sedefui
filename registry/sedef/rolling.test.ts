@@ -6,7 +6,8 @@ import { expect, test } from "vitest"
 const root = fileURLToPath(new URL("../..", import.meta.url))
 const files = globSync(["registry/sedef/ui/*.tsx", "apps/*/{app,components}/**/*.tsx", "examples/**/*.tsx"], {
   cwd: root,
-}).filter((file) => !file.endsWith(".test.tsx"))
+  // Those that are given are made of the others.
+}).filter((file) => !file.endsWith(".test.tsx") && !file.startsWith("examples/given/"))
 
 /** How many of them stand still, and why, in every still-numbers*.json. */
 const still: Record<string, [count: number, reason: string]> = Object.assign(

@@ -8,7 +8,7 @@ test("the real package has everything that is free, and no line that is paid", a
   const names = (tier: string) => [
     ...loadCatalog()
       .filter((item) => item.tier === tier)
-      .map(({ name }) => name),
+      .flatMap(({ name, tier }) => (tier === "pro" ? [name, `example-${name}`] : [name])),
     ...screens.filter((screen) => screen.tier === tier).map(({ name }) => `screen-${name}`),
   ]
   const own = real.items.map(({ name }) => name).filter((name) => !name.startsWith("theme-"))

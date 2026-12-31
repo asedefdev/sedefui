@@ -212,7 +212,12 @@ async function fromRegistry(address: string, names: string[]) {
     "@sedef": { url: `${address}/r/{name}.json`, headers: { Authorization: "Bearer ${SEDEF_KEY}" } },
   }
   writeFileSync(config, JSON.stringify({ ...settings, registries }, null, 2))
-  await run(shadcn, ["add", ...names.map((name) => `@sedef/${name}`), "--yes", "--overwrite"])
+  // shadcn asks for all that it is given at once, and macOS turns away whoever comes when 128 wait to be let in.
+  const atOnce = 60
+  for (let from = 0; from < names.length; from += atOnce) {
+    const some = names.slice(from, from + atOnce).map((name) => `@sedef/${name}`)
+    await run(shadcn, ["add", ...some, "--yes", "--overwrite"])
+  }
 }
 
 /** The package as npm would get it. */

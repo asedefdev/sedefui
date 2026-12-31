@@ -5,7 +5,7 @@ export default defineItem({
   title: "Copy Value",
   kind: "component",
   group: "Display",
-  version: "0.2.0",
+  version: "0.3.0",
   tier: "free",
   summary: "A value that people carry to another program. One press copies it, in the form that the other side needs.",
   keywords: [
@@ -48,6 +48,12 @@ export default defineItem({
   ],
   variants: [
     { prop: "copies", value: '"DE89370400440532013000"', meaning: "What is copied, when that is not what is read." },
+    {
+      prop: "marked",
+      value: "true",
+      meaning:
+        "Of CopyValue: always shows the mark for copying, where the value is there for nothing else, such as a command.",
+    },
     {
       prop: "canOpen",
       value: "false",
@@ -126,6 +132,11 @@ export function Account({ iban }: { iban: string }) {
     ],
   },
   changelog: [
+    {
+      version: "0.3.0",
+      notes:
+        "CopyValue: marked always shows the mark for copying, where the value is there for nothing else, such as a command.",
+    },
     {
       version: "0.2.0",
       notes:

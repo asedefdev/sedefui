@@ -5,13 +5,15 @@ import { globSync } from "tinyglobby"
 /** Whoever installs what comes from npm. */
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun"
 /** The folders that items are written into. */
-export type Place = "ui" | "lib" | "screens"
-/** Where a file goes, by what the registry calls it. */
-export const places: Record<string, Place> = {
+export type Place = "ui" | "lib" | "screens" | "examples"
+const places: Record<string, Place> = {
   "registry:ui": "ui",
   "registry:lib": "lib",
   "registry:component": "screens",
 }
+/** Where a file goes, by what the registry says of it. */
+export const placeOf = ({ type, target }: { type: string; target?: string }): Place | undefined =>
+  target?.startsWith("@components/examples/") ? "examples" : places[type]
 
 /** What has to be known about a project before anything is copied into it. */
 export interface Project {
@@ -105,8 +107,14 @@ export function findProject(root: string): Project {
     ui: settings.aliases?.ui ?? (settings.aliases?.components && `${settings.aliases.components}/ui`),
     lib: settings.aliases?.lib,
     screens: settings.aliases?.components && `${settings.aliases.components}/screens`,
+    examples: settings.aliases?.components && `${settings.aliases.components}/examples`,
   }
-  const usual: Record<Place, string> = { ui: "components/ui", lib: "lib", screens: "components/screens" }
+  const usual: Record<Place, string> = {
+    ui: "components/ui",
+    lib: "lib",
+    screens: "components/screens",
+    examples: "components/examples",
+  }
   const folders = {} as Project["folders"]
   const imports: Project["imports"] = {}
   for (const place of Object.keys(usual) as Place[]) {

@@ -30,28 +30,38 @@ const [menuWide, menuNarrow, gap] = [15, 3.25, 0.5]
 /** From here on the three stand beside each other. It is the same as @3xl. */
 const wide = 48
 
-interface AppFrameLabels {
+interface AppFrameMenuLabels {
   /** The button that brings the menu, on a phone. */
   menu: string
+}
+interface AppFrameLabels extends AppFrameMenuLabels {
   /** Names the panel for screen readers. */
   panel: string
   /** Names the edge that people pull. */
   edge: string
 }
 
+/** What the agent needs beside the page. An app without one leaves all of it out. */
+type AppFramePanelProps =
+  | {
+      /** Such as AppHelp or a Conversation. */
+      panel: React.ReactNode
+      panelOpen: boolean
+      onPanelOpenChange: (open: boolean) => void
+      labels: AppFrameLabels
+    }
+  | { panel?: undefined; panelOpen?: undefined; onPanelOpenChange?: undefined; labels: AppFrameMenuLabels }
+
 type AppFrameProps = Omit<React.ComponentProps<"div">, "title"> & {
   /** Draws the menu, a Sidebar. It is narrow when the panel needs the room. On a phone it cannot be folded, and there is no onNarrowChange. */
   menu: (narrow: boolean, onNarrowChange: ((narrow: boolean) => void) | undefined) => React.ReactNode
-  /** What the agent needs beside the page, such as AppHelp or a Conversation. */
-  panel: React.ReactNode
-  panelOpen: boolean
-  onPanelOpenChange: (open: boolean) => void
   /** Which page is open. On a phone, a new one comes into view. */
   place: string
   /** The width in rem of what stands in a page. As long as it fits, no line in it breaks anew when the panel opens. */
   column?: number
-  labels: AppFrameLabels
-}
+  /** What page and menu lie on. wash is the light of the theme, and shows only in glass. */
+  ground?: "bed" | "wash"
+} & AppFramePanelProps
 
 /**
  * Menu, page and panel on one bed. The panel takes its room from the margins first, then from the menu, and from the page last,
@@ -62,14 +72,18 @@ function AppFrame({
   style,
   menu,
   panel: panelContent,
-  panelOpen,
+  panelOpen: isWished = false,
   onPanelOpenChange,
   place,
   column = 44,
+  ground = "bed",
   labels,
   children,
   ...props
 }: AppFrameProps) {
+  const hasPanel = panelContent !== undefined
+  const panelOpen = hasPanel && isWished
+  const setPanelOpen = (open: boolean) => onPanelOpenChange?.(open)
   const track = React.useRef<HTMLDivElement>(null)
   const parts = {
     menu: React.useRef<HTMLDivElement>(null),
@@ -97,8 +111,8 @@ function AppFrame({
   }, [])
 
   const show = (next: FramePart, isSmooth = true) => {
-    const [box, one] = [track.current!, parts[next].current!]
-    if (!isPhone) return
+    const [box, one] = [track.current!, parts[next].current]
+    if (!isPhone || !one) return
     const space = gap * rem()
     const isRight = getComputedStyle(box).direction === "rtl"
     box.scrollTo({
@@ -158,15 +172,15 @@ function AppFrame({
       if (!box || !isPhone) return
       const middle = box.getBoundingClientRect().left + box.clientWidth / 2
       const seen = (Object.keys(parts) as FramePart[]).find((one) => {
-        const { left, right } = parts[one].current!.getBoundingClientRect()
-        return left <= middle && right >= middle
+        const lies = parts[one].current?.getBoundingClientRect()
+        return lies && lies.left <= middle && lies.right >= middle
       })
       if (!seen || seen === part) return
       setIsLeft(Boolean(parts[part].current?.contains(document.activeElement)))
       setPart(seen)
       if ((seen === "panel") === panelOpen) return
       wasOpen.current = seen === "panel"
-      onPanelOpenChange(seen === "panel")
+      setPanelOpen(seen === "panel")
     }, 90)
   }
 
@@ -190,20 +204,23 @@ function AppFrame({
       },
       onEnd: (isMeant) => {
         setIsPulled(false)
-        if (isMeant && now < panel.close) onPanelOpenChange(false)
+        if (isMeant && now < panel.close) setPanelOpen(false)
         setWidth(!isMeant ? from : now < panel.close ? panel.usual : within(now))
       },
     })
   }
 
   return (
-    <Frame value={{ show, panelOpen, setPanelOpen: onPanelOpenChange, menuLabel: labels.menu }}>
+    <Frame value={{ show, panelOpen, setPanelOpen, menuLabel: labels.menu }}>
       {/* In the dark a bed is light. A page is only a plate on it when the bed under a whole app is dimmer than one inside a page. */}
       <div
         data-slot="app-frame"
         style={{ "--panel": `${panelWidth}rem`, "--column": `${column}rem`, ...style } as React.CSSProperties}
         className={cn(
-          "@container/frame relative isolate overflow-hidden rounded-3xl bg-[light-dark(var(--bed),color-mix(in_srgb,var(--bed)_40%,transparent))] text-sm",
+          "@container/frame relative isolate overflow-hidden rounded-3xl bg-(--ground) text-sm [--ground:light-dark(var(--bed),color-mix(in_srgb,var(--bed)_40%,transparent))]",
+          // Between the lights of the wash lies a mix of them, so that no gray shows through.
+          ground === "wash" &&
+            "wash bg-[color-mix(in_oklab,color-mix(in_oklab,var(--wash-1),var(--wash-2))_calc(100%*var(--on-glass,0)),var(--ground))]",
           className,
         )}
         {...props}
@@ -238,59 +255,61 @@ function AppFrame({
           >
             {children}
           </div>
-          <div
-            ref={parts.panel}
-            tabIndex={-1}
-            role="complementary"
-            aria-label={labels.panel}
-            data-slot="app-frame-panel"
-            inert={isPhone ? part !== "panel" : !panelOpen}
-            data-open={panelOpen ? "" : undefined}
-            // What is written in a portal of the panel comes here, too, but does not lie in it.
-            onKeyDown={(event) => {
-              if (
-                event.key === "Escape" &&
-                isOver &&
-                !event.defaultPrevented &&
-                event.currentTarget.contains(event.target as Node)
-              )
-                onPanelOpenChange(false)
-            }}
-            className="w-full shrink-0 snap-center outline-hidden transition duration-250 ease-out group-data-pulled/frame:transition-none motion-reduce:transition-none @3xl/frame:absolute @3xl/frame:inset-y-2 @3xl/frame:end-2 @3xl/frame:z-10 @3xl/frame:w-(--panel) @3xl/frame:not-data-open:translate-x-[calc(100%+1rem)] @3xl/frame:not-data-open:opacity-0 rtl:@3xl/frame:not-data-open:-translate-x-[calc(100%+1rem)]"
-          >
+          {hasPanel && (
             <div
-              className={cn(
-                "h-full overflow-hidden rounded-2xl bg-card transition-shadow duration-300 motion-reduce:transition-none",
-                isOver ? "shadow-float" : "shadow-raised",
-              )}
-            >
-              {panelContent}
-            </div>
-            <div
-              role="separator"
-              aria-orientation="vertical"
-              tabIndex={0}
-              aria-label={labels.edge}
-              aria-valuemin={panel.least}
-              aria-valuemax={Math.round(widest)}
-              aria-valuenow={Math.round(panelWidth)}
-              onPointerDown={pull}
+              ref={parts.panel}
+              tabIndex={-1}
+              role="complementary"
+              aria-label={"panel" in labels ? labels.panel : undefined}
+              data-slot="app-frame-panel"
+              inert={isPhone ? part !== "panel" : !panelOpen}
+              data-open={panelOpen ? "" : undefined}
+              // What is written in a portal of the panel comes here, too, but does not lie in it.
               onKeyDown={(event) => {
-                const way = { ArrowLeft: 1, ArrowRight: -1 }[event.key]
-                if (!way) return
-                event.preventDefault()
-                setWidth(
-                  within(panelWidth + way * (getComputedStyle(event.currentTarget).direction === "rtl" ? -2 : 2)),
+                if (
+                  event.key === "Escape" &&
+                  isOver &&
+                  !event.defaultPrevented &&
+                  event.currentTarget.contains(event.target as Node)
                 )
+                  setPanelOpen(false)
               }}
-              className="group/edge absolute inset-y-0 -start-3 hidden w-4 cursor-col-resize touch-none place-items-center outline-hidden select-none @3xl/frame:grid"
+              className="w-full shrink-0 snap-center outline-hidden transition duration-250 ease-out group-data-pulled/frame:transition-none motion-reduce:transition-none @3xl/frame:absolute @3xl/frame:inset-y-2 @3xl/frame:end-2 @3xl/frame:z-10 @3xl/frame:w-(--panel) @3xl/frame:not-data-open:translate-x-[calc(100%+1rem)] @3xl/frame:not-data-open:opacity-0 rtl:@3xl/frame:not-data-open:-translate-x-[calc(100%+1rem)]"
             >
-              <span
-                aria-hidden="true"
-                className="h-10 w-1 rounded-full bg-foreground/20 opacity-0 transition duration-200 group-hover/edge:opacity-100 group-focus-visible/edge:h-16 group-focus-visible/edge:bg-foreground group-focus-visible/edge:opacity-100 group-data-pulled/frame:h-16 group-data-pulled/frame:bg-foreground/50 group-data-pulled/frame:opacity-100 motion-reduce:transition-none"
-              />
+              <div
+                className={cn(
+                  "h-full overflow-hidden rounded-2xl bg-card transition-shadow duration-300 motion-reduce:transition-none",
+                  isOver ? "shadow-float" : "shadow-raised",
+                )}
+              >
+                {panelContent}
+              </div>
+              <div
+                role="separator"
+                aria-orientation="vertical"
+                tabIndex={0}
+                aria-label={"edge" in labels ? labels.edge : undefined}
+                aria-valuemin={panel.least}
+                aria-valuemax={Math.round(widest)}
+                aria-valuenow={Math.round(panelWidth)}
+                onPointerDown={pull}
+                onKeyDown={(event) => {
+                  const way = { ArrowLeft: 1, ArrowRight: -1 }[event.key]
+                  if (!way) return
+                  event.preventDefault()
+                  setWidth(
+                    within(panelWidth + way * (getComputedStyle(event.currentTarget).direction === "rtl" ? -2 : 2)),
+                  )
+                }}
+                className="group/edge absolute inset-y-0 -start-3 hidden w-4 cursor-col-resize touch-none place-items-center outline-hidden select-none @3xl/frame:grid"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-10 w-1 rounded-full bg-foreground/20 opacity-0 transition duration-200 group-hover/edge:opacity-100 group-focus-visible/edge:h-16 group-focus-visible/edge:bg-foreground group-focus-visible/edge:opacity-100 group-data-pulled/frame:h-16 group-data-pulled/frame:bg-foreground/50 group-data-pulled/frame:opacity-100 motion-reduce:transition-none"
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </Frame>
@@ -341,4 +360,12 @@ function AppPage({ className, title, note, actions, heading: Heading = "h1", chi
   )
 }
 
-export { AppFrame, AppPage, useAppFrame, type AppFrameLabels, type AppFrameProps, type AppPageProps }
+export {
+  AppFrame,
+  AppPage,
+  useAppFrame,
+  type AppFrameLabels,
+  type AppFrameMenuLabels,
+  type AppFrameProps,
+  type AppPageProps,
+}

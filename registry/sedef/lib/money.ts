@@ -59,7 +59,8 @@ export function moneyOf(locale: string, currency: string) {
 export function times(amount: number, by: number) {
   const scale = 1_000_000
   const exact = BigInt(amount) * BigInt(Math.round(by * scale))
-  const [size, isLess] = [exact < 0n ? -exact : exact, exact < 0n]
+  const isLess = exact < 0
+  const size = isLess ? -exact : exact
   const rounded = Number((size + BigInt(scale / 2)) / BigInt(scale))
   return isLess ? tidy(-rounded) : rounded
 }

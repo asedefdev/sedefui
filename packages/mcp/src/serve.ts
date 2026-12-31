@@ -4,10 +4,10 @@ import { createServer } from "./server"
 
 /**
  * `sedefui mcp`. Not every client starts its servers in the project, so the folder can also be passed: `sedefui mcp <folder>`.
- * stdout carries the protocol, so nothing else may be printed there.
+ * `whole` is the name of a package that has everything inside. stdout carries the protocol, so nothing else may be printed there.
  */
-export async function serve(folder?: string): Promise<void> {
+export async function serve(folder?: string, whole?: string): Promise<void> {
   const root = folder ?? process.env.CLAUDE_PROJECT_DIR ?? process.cwd()
   if (!existsSync(root)) throw new Error(`Folder not found: ${root}`)
-  await createServer({ root }).connect(new StdioServerTransport())
+  await createServer({ root, whole }).connect(new StdioServerTransport())
 }

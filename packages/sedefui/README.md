@@ -32,7 +32,7 @@ The larger components and most of the whole screens belong to [Sedef UI Pro](htt
 SEDEF_KEY=your key
 ```
 
-Then `npx sedefui@latest add board` works like every other line above. In CI, set `SEDEF_KEY` in the environment instead. `add` sends the key to sedefui.dev and nowhere else, together with the name of the component. Keep it out of your repository. The code that you have added is in your project and needs no key.
+Then `npx sedefui@latest add board` works like every other line above. To start from something that already works, write `npx sedefui@latest add example-board`: it brings the component together with an example and its sample data. In CI, set `SEDEF_KEY` in the environment instead. `add` sends the key to sedefui.dev and nowhere else, together with the name of the component. Keep it out of your repository. The code that you have added is in your project and needs no key.
 
 More at [sedefui.dev](https://sedefui.dev) and on [GitHub](https://github.com/asedefdev/sedefui).
 

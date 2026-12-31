@@ -5,10 +5,10 @@ export default defineItem({
   title: "App Frame",
   kind: "component",
   group: "Navigation",
-  version: "0.1.1",
+  version: "0.2.0",
   tier: "free",
   summary:
-    "Menu, page and agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
+    "Menu, page and, if there is one, agent panel of a whole app on one bed. When the panel opens, what people read keeps its lines.",
   keywords: [
     "app shell",
     "layout",
@@ -23,10 +23,11 @@ export default defineItem({
   useWhen: [
     "An app has a menu, and an agent that people talk to beside their work.",
     "The same app must work with a finger on a phone.",
+    "An app has a menu and no agent. Leave out panel, panelOpen and onPanelOpenChange.",
   ],
   avoidWhen: [
     { when: "Something is looked at for a moment, over the page.", use: "Sheet." },
-    { when: "The page has no agent and no second part.", use: "Sidebar next to the page." },
+    { when: "The app keeps its own layout, and only a menu is missing.", use: "Sidebar next to the page." },
     { when: "It is a page for visitors, not an app.", use: "Your own layout." },
   ],
   parts: [
@@ -52,6 +53,12 @@ export default defineItem({
       value: "44",
       meaning:
         "How wide the text of a page is, in rem. A table with many columns wants more, a page to read wants less.",
+    },
+    {
+      prop: "ground",
+      value: "wash",
+      meaning:
+        "Menu and page lie on the light of the theme instead of its bed. It shows only in glass; in solid nothing changes. For an app that wears a brand.",
     },
     {
       prop: "heading",
@@ -114,6 +121,10 @@ export function App({ menu, children }: { menu: React.ReactNode; children: React
   lib: ["pull"],
   screen: { unavailable: "It is the app itself. An agent fills a page or the panel, not the frame around them." },
   changelog: [
+    {
+      version: "0.2.0",
+      notes: "The panel can be left out. ground puts the app on the light of its theme.",
+    },
     {
       version: "0.1.1",
       notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",

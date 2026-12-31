@@ -37,6 +37,13 @@ test("a press copies the form that the other side needs, and says so for a momen
   await expect.poll(said).toBe("IBAN, Copied")
   await expect.poll(said, { timeout: 3000 }).toBe("")
 })
+test("the mark for copying waits for the mouse, or is always there", async () => {
+  const sign = () => getComputedStyle(row().element().querySelector("svg")!).opacity
+  const { rerender } = await render(iban())
+  expect(sign()).toBe("0")
+  await rerender(iban({ marked: true }))
+  await expect.poll(sign).toBe("1")
+})
 test("it works with the keyboard", async () => {
   const write = allow()
   await render(iban({ copies: undefined }))

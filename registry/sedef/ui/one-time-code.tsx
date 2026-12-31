@@ -76,6 +76,13 @@ function OneTimeCode({
   const [wasWrong, setWasWrong] = React.useState(false)
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   React.useEffect(() => () => clearTimeout(timer.current), [])
+  // On a page that comes from the server, the first place may have the focus before React is there to hear of it.
+  React.useEffect(() => {
+    const own = Array.from(bed.current?.querySelectorAll("input") ?? []).indexOf(
+      document.activeElement as HTMLInputElement,
+    )
+    if (own >= 0) setAt(own)
+  }, [])
 
   // Once the time has come, nothing counts any more.
   const [isDue, setIsDue] = React.useState<number>()
@@ -143,7 +150,9 @@ function OneTimeCode({
         // Digits are read from left to right in every language.
         dir="ltr"
         data-busy={state === "checking" ? "" : undefined}
-        className="nacre nacre-wait relative isolate flex w-fit max-w-full gap-3 rounded-2xl bg-bed p-(--plate-inset) transition-opacity duration-200 data-disabled:opacity-50 motion-reduce:transition-none"
+        // As wide as the fields around it, until the digits would stand too far apart.
+        style={{ maxWidth: `calc(var(--control-height) * ${length * 1.85})` }}
+        className="nacre nacre-wait relative isolate flex w-full gap-1 rounded-2xl bg-bed p-(--plate-inset) transition-opacity duration-200 data-disabled:opacity-50 motion-reduce:transition-none"
       >
         <Plate under="input[data-checked]" />
         <span id={id} hidden>
@@ -152,7 +161,7 @@ function OneTimeCode({
         {groups.map((many, group) => (
           <React.Fragment key={group}>
             {group > 0 && (
-              <span aria-hidden="true" className="h-0.5 w-2 shrink-0 self-center rounded-full bg-foreground/20" />
+              <span aria-hidden="true" className="mx-1 h-0.5 w-2 shrink-0 self-center rounded-full bg-foreground/20" />
             )}
             {Array.from({ length: many }, (_, index) => {
               const own = groups.slice(0, group).reduce((sum, one) => sum + one, index)
@@ -168,7 +177,7 @@ function OneTimeCode({
                   onFocus={() => setAt(own)}
                   onBlur={() => setAt(undefined)}
                   className={cn(
-                    "-mx-1 h-[calc(var(--control-height)+0.75rem)] w-[calc(var(--control-height)*1.1)] min-w-0 shrink rounded-[calc(var(--radius)+0.25rem)] bg-transparent text-center text-xl font-medium text-foreground tabular-nums outline-hidden transition-[color,opacity] duration-200 selection:bg-transparent placeholder:text-foreground/20 placeholder:transition-opacity focus:placeholder:opacity-0 motion-reduce:transition-none max-sm:w-8",
+                    "h-[calc(var(--control-height)+0.75rem)] w-8 min-w-0 flex-1 rounded-[calc(var(--radius)+0.25rem)] bg-transparent text-center text-xl font-medium text-foreground tabular-nums caret-transparent outline-hidden transition-[color,opacity] duration-200 selection:bg-transparent placeholder:text-foreground/25 motion-reduce:transition-none",
                     state === "wrong" && "opacity-45",
                   )}
                 />
@@ -177,8 +186,11 @@ function OneTimeCode({
           </React.Fragment>
         ))}
       </CodePrimitive.Root>
-      <div className="flex min-h-(--control-height-sm) flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <p role="status" className="flex min-w-0 flex-1 basis-48 items-start gap-2 text-muted-foreground">
+      <div className="flex min-h-(--control-height-sm) flex-wrap items-start justify-between gap-x-3 gap-y-1">
+        <p
+          role="status"
+          className="flex min-w-0 flex-1 basis-48 items-start gap-2 pt-[calc((var(--control-height-sm)-1lh)/2)] text-muted-foreground"
+        >
           <span
             aria-hidden="true"
             className="relative grid h-lh w-(--icon-size) shrink-0 items-center *:col-start-1 *:row-start-1 *:size-(--icon-size)"

@@ -95,7 +95,15 @@ export interface ItemRules {
   lib?: string[]
   /** Every component has it; the theme does not. */
   screen?: ScreenRules
-  changelog: { version: string; notes: string }[]
+  changelog: ChangeNote[]
+}
+
+/** What a version changes, for whoever has the one before it. A new last number only puts something right. */
+export interface ChangeNote {
+  version: string
+  notes: string
+  /** What they have to change in their own code by hand. */
+  todo?: string
 }
 
 /** The work that a screen is for. */
