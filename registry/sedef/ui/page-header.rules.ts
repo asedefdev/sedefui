@@ -5,7 +5,7 @@ export default defineItem({
   title: "Page Header",
   kind: "component",
   group: "Navigation",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary:
     "The name of a record, its state and the one thing to do next. It gets thin where it stands when the page is scrolled.",
@@ -155,6 +155,10 @@ export function RequestHeader({ approve, copy }: { approve: () => void; copy: ()
   registryDependencies: ["button", "dropdown-menu", "rolling-number", "theme"],
   screen: { unavailable: "It belongs to the page of a record, and what can be done with it is up to the app." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "It keeps its room from the first frame on, so a page that opens further down no longer jumps.",
+    },
     {
       version: "0.1.1",
       notes:

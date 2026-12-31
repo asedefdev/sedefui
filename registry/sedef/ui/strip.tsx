@@ -65,9 +65,13 @@ function Strip({ label, children, min = 220, locale, labels, empty, className }:
     setFirst(next)
     // Not measured yet. Once it is, the row begins there.
     if (width === 0) return
-    goal.current = next
+    // The end of the way before says nothing about this one.
+    clearTimeout(stopped.current)
     const way = getComputedStyle(element).direction === "rtl" ? -1 : 1
-    element.scrollTo({ left: way * next * stepOf(element), behavior: still() ? "instant" : "smooth" })
+    const left = Math.min(next * stepOf(element), element.scrollWidth - element.clientWidth)
+    // Where it stands already, nothing moves, and nothing would say that it has arrived.
+    goal.current = Math.abs(Math.abs(element.scrollLeft) - left) < 2 ? undefined : next
+    element.scrollTo({ left: way * left, behavior: still() ? "instant" : "smooth" })
   }
   const look = () => {
     const element = view.current!

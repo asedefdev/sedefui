@@ -1,3 +1,5 @@
+import { createRoot } from "react-dom/client"
+import { flushSync } from "react-dom"
 import { expect, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 import { render } from "vitest-browser-react"
@@ -67,6 +69,26 @@ test("nothing below it moves when it gets thin", async () => {
   await settle()
   expect(place()).toBeCloseTo(before, 0)
   expect(bar().getBoundingClientRect().top).toBeCloseTo(box.getBoundingClientRect().top, 0)
+})
+test("nothing below it moves, also when the page is scrolled before its first frame", async () => {
+  const box = document.createElement("div")
+  document.body.append(box)
+  const app = createRoot(box)
+  flushSync(() => app.render(<Page />))
+  const text = () => page.getByText("Kalemler").element().getBoundingClientRect().top
+  const scroller = page.getByTestId("page").element()
+  const before = text()
+  // As a browser does that goes back to where somebody was.
+  flushSync(() => {
+    scroller.scrollTo(0, 200)
+    scroller.dispatchEvent(new Event("scroll"))
+  })
+  expect(root().dataset.thin).toBe("")
+  await settle()
+  const after = text() + scroller.scrollTop
+  app.unmount()
+  box.remove()
+  expect(after).toBeCloseTo(before, 0)
 })
 test("the path cannot be reached while it is thin", async () => {
   await render(<Page />)

@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from "vitest"
+import { beforeEach, expect, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 import { render } from "vitest-browser-react"
 import { settle } from "@/registry/test/animations"
@@ -58,6 +58,24 @@ test("the buttons go on by as many as are seen, and stop at the end", async () =
   await expect.element(place()).toHaveTextContent("8 to 10 of 10")
   await expect.element(next()).toBeDisabled()
   await expect.element(next()).toHaveFocus()
+  await expect.poll(isFirst("Document 8")).toBe(true)
+})
+
+test("a press right after the row has come to rest is not lost", async () => {
+  await render(<Documents />)
+  await expect.element(place()).toHaveTextContent("1 to 3 of 10")
+  await next().click()
+  await expect.poll(isFirst("Document 4")).toBe(true)
+  const button = next().element() as HTMLElement
+  // A slow computer: the row has not begun to move yet when the time after its last movement is over.
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+  list().element().dispatchEvent(new Event("scrollend"))
+  button.click()
+  vi.advanceTimersByTime(200)
+  vi.useRealTimers()
+  await new Promise((done) => setTimeout(done))
+  button.click()
+  await expect.element(place()).toHaveTextContent("8 to 10 of 10")
   await expect.poll(isFirst("Document 8")).toBe(true)
 })
 

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { expect, test, vi } from "vitest"
+import { expect, onTestFinished, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 import { render } from "vitest-browser-react"
 import { settle } from "@/registry/test/animations"
@@ -794,4 +794,34 @@ test.each(["light", "dark"])("the parts of a card in a conversation are accessib
   await button("Kartı aç").click()
   await settle()
   await expectNoAxeViolations(document.body)
+})
+test("with text twice as large on a phone, every button stays on the card and shows all its words", async () => {
+  await page.viewport(360, 800)
+  document.documentElement.style.fontSize = "200%"
+  onTestFinished(async () => {
+    document.documentElement.style.fontSize = ""
+    await page.viewport(1024, 768)
+  })
+  for (const large of [true, false]) {
+    const screen = await render(
+      <DecisionCard kind="approve" state="waiting">
+        <DecisionTitle>Siparişi vereyim mi?</DecisionTitle>
+        <DecisionActions
+          large={large}
+          confirmLabel="Siparişi hemen şimdi ver"
+          onConfirm={() => {}}
+          declineLabel="Vazgeç"
+          onDecline={() => {}}
+        />
+      </DecisionCard>,
+    )
+    await settle()
+    const edge = document.querySelector("[data-slot=decision-actions]")!.getBoundingClientRect().right
+    for (const one of document.querySelectorAll<HTMLElement>("[data-slot=decision-actions] > button")) {
+      expect.soft(one.getBoundingClientRect().right, one.textContent).toBeLessThanOrEqual(edge + 0.5)
+      expect.soft(one.scrollWidth, one.textContent).toBeLessThanOrEqual(one.clientWidth)
+      expect.soft(one.scrollHeight, one.textContent).toBeLessThanOrEqual(one.clientHeight)
+    }
+    await screen.unmount()
+  }
 })

@@ -77,7 +77,10 @@ export function CommentField() {
     ],
   },
   changelog: [
-    { version: "0.2.1", notes: "rows makes it start taller, as it says." },
+    {
+      version: "0.2.1",
+      notes: "rows makes it start taller, as it says. It had no effect before, so look at the fields where you set it.",
+    },
     {
       version: "0.2.0",
       notes:

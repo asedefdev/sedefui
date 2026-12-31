@@ -20,13 +20,13 @@ npx sedefui@latest add button
   <img src="brand/pictures/sales-light.png" alt="The sales screen: four numbers, a chart of the year with the chosen weeks on a plate, and revenue by place.">
 </picture>
 
-**Status:** early development. The site opens soon, with every component to try. Until then, [CONTRIBUTING.md](CONTRIBUTING.md) says how to run the examples from this repository. Before 1.0, names and props may still change. Every item has a changelog that says so, and what is in your project changes only when you add it again.
+**Status:** before 1.0, so names and props may still change. You can try every component at [sedefui.dev](https://sedefui.dev), and [CONTRIBUTING.md](CONTRIBUTING.md) says how to run the examples from this repository. Every item has a changelog that says so, and what is in your project changes only when you add it again.
 
 ## The code is yours
 
 - **It lives in your repository.** `add` copies the source of a component into your project. You read it, review it and change it like any other file of yours.
 - **Your app does not depend on us.** There is no Sedef package among your dependencies and no call to a server, and what is free needs no key and no account. What the components stand on is public and well known: React, Tailwind CSS and Base UI.
-- **It works behind closed doors.** The source is inside the npm package, so an internal npm mirror is enough. Besides npm, the command asks no server for anything.
+- **It works behind closed doors.** The source is inside the npm package, so an internal npm mirror is enough. For what is free, the command asks no server besides npm.
 - **You decide about updates.** A file that you have changed is never replaced unless you say so.
 - **It stays, whatever happens to us.** The license is [MIT](LICENSE): use the code in as many products as you like, sold or free, for as long as you like.
 
@@ -43,7 +43,7 @@ npx sedefui@latest add button
   <img src="brand/pictures/report-light.png" alt="A form for a report: the agent suggests a value and says why, and beside it says back in one sentence what it will do.">
 </picture>
 
-There are 225 components and 48 whole screens. 123 of the components and seven of the screens are free, under the MIT license, together with the theme, the rules, the checker and the MCP server. The rest belong to Sedef UI Pro. Their rules are here too, so that people and agents know what there is, but their source is not. A free component never needs a pro one.
+There are 226 components and 48 whole screens. 123 of the components and seven of the screens are free, under the MIT license, together with the theme, the rules, the checker and the MCP server. The rest belong to Sedef UI Pro. Their rules are here too, so that people and agents know what there is, but their source is not. A free component never needs a pro one.
 
 ## Use the components
 

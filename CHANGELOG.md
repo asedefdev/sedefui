@@ -2,6 +2,13 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.0
+
+- There are now 226 components, the theme, five ready themes and 48 whole screens. 123 of the components and seven of the screens are free.
+- New in Pro: `digest`, the report of an agent in a conversation. What needs the person has a box and up to two actions, and what is only good to know stands quietly below.
+- `decision-card` keeps its buttons inside the card when text is much larger, also on a phone.
+- A page with `page-header` no longer jumps when it opens further down, and `strip` counts both of two quick presses.
+
 ## 0.4.0
 
 - Every Pro component now comes with a working example, if you want it. Put `example-` in front of its name: `npx sedefui add example-board` copies the component, everything it needs, and an example with sample data that you replace with your own. Agents learn this command from `get_item`.

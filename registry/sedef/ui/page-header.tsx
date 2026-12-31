@@ -89,13 +89,15 @@ function PageHeader({
     return () => target.removeEventListener("scroll", read)
   }, [isOwn])
   // It keeps its room while it is thin. Otherwise the page would move under whoever scrolls it.
-  React.useEffect(() => {
+  // Measured before the first frame, because a browser that goes back to a page scrolls it at once.
+  React.useLayoutEffect(() => {
     if (isThin) return
     const element = bar.current!
     const read = () => {
       const isMoving = element.getAnimations({ subtree: true }).some((one) => one.playState === "running")
-      if (!isMoving) setRoom(element.offsetHeight)
+      setRoom((old) => (isMoving ? (old ?? element.offsetHeight) : element.offsetHeight))
     }
+    read()
     const size = new ResizeObserver(read)
     size.observe(element)
     element.addEventListener("transitionend", read)

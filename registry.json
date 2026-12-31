@@ -1882,9 +1882,13 @@
         }
       ],
       "meta": {
-        "version": "0.5.2",
+        "version": "0.5.3",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.5.3",
+            "notes": "With very large text on a narrow screen, the words of a button go on in a second line. Before, the button could stick out of the card."
+          },
           {
             "version": "0.5.2",
             "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
@@ -1927,7 +1931,7 @@
           "title": "Decision Card",
           "kind": "component",
           "group": "Agent",
-          "version": "0.5.2",
+          "version": "0.5.3",
           "tier": "free",
           "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
           "keywords": [
@@ -2229,6 +2233,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.5.3",
+              "notes": "With very large text on a narrow screen, the words of a button go on in a second line. Before, the button could stick out of the card."
+            },
             {
               "version": "0.5.2",
               "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
@@ -12686,7 +12694,7 @@
         "changelog": [
           {
             "version": "0.2.1",
-            "notes": "rows makes it start taller, as it says."
+            "notes": "rows makes it start taller, as it says. It had no effect before, so look at the fields where you set it."
           },
           {
             "version": "0.2.0",
@@ -12795,7 +12803,7 @@
           "changelog": [
             {
               "version": "0.2.1",
-              "notes": "rows makes it start taller, as it says."
+              "notes": "rows makes it start taller, as it says. It had no effect before, so look at the fields where you set it."
             },
             {
               "version": "0.2.0",
@@ -16152,9 +16160,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.1",
+        "version": "0.1.2",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.2",
+            "notes": "It keeps its room from the first frame on, so a page that opens further down no longer jumps."
+          },
           {
             "version": "0.1.1",
             "notes": "On a phone the name has the whole width: the tools and the three dots stand beside the main button, a long name takes fewer lines, and the state is no longer cut."
@@ -16169,7 +16181,7 @@
           "title": "Page Header",
           "kind": "component",
           "group": "Navigation",
-          "version": "0.1.1",
+          "version": "0.1.2",
           "tier": "free",
           "summary": "The name of a record, its state and the one thing to do next. It gets thin where it stands when the page is scrolled.",
           "keywords": [
@@ -16313,6 +16325,10 @@
             "unavailable": "It belongs to the page of a record, and what can be done with it is up to the app."
           },
           "changelog": [
+            {
+              "version": "0.1.2",
+              "notes": "It keeps its room from the first frame on, so a page that opens further down no longer jumps."
+            },
             {
               "version": "0.1.1",
               "notes": "On a phone the name has the whole width: the tools and the three dots stand beside the main button, a long name takes fewer lines, and the state is no longer cut."
@@ -21084,9 +21100,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "The second of two quick presses counts as well, also on a slow computer."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -21097,7 +21117,7 @@
           "title": "Strip",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "Several things side by side, of which only some have room. It settles in place, says which are seen, and never moves by itself.",
           "keywords": [
@@ -21190,6 +21210,10 @@
             "unavailable": "What stands in it is drawn by the app."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "The second of two quick presses counts as well, also on a slow computer."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."

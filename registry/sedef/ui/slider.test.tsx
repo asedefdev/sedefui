@@ -108,6 +108,17 @@ const check = () => {
   }
   return new Set(all.map((one) => Math.round(boxOf(one).top))).size
 }
+test("the names take only the room of their own lines, from the first frame on", async () => {
+  await render(
+    <div className="text-base/8">
+      <Slider aria-label="Limit" defaultValue={50} marks={marks} />
+    </div>,
+  )
+  const [name] = names()
+  expect(slot("slider-names").offsetHeight).toBe(name!.offsetHeight)
+  await settle()
+  expect(slot("slider-names").offsetHeight).toBe(name!.offsetHeight)
+})
 test.each(["ltr", "rtl"] as const)("names of marks that stand close together are not cut, %s", async (dir) => {
   const close = [
     { value: 0, label: "Nobody asks" },

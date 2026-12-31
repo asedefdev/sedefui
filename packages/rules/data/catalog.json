@@ -2697,7 +2697,7 @@
     "title": "Decision Card",
     "kind": "component",
     "group": "Agent",
-    "version": "0.5.2",
+    "version": "0.5.3",
     "tier": "free",
     "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
     "keywords": [
@@ -3000,6 +3000,10 @@
     },
     "changelog": [
       {
+        "version": "0.5.3",
+        "notes": "With very large text on a narrow screen, the words of a button go on in a second line. Before, the button could stick out of the card."
+      },
+      {
         "version": "0.5.2",
         "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
       },
@@ -3031,6 +3035,130 @@
         "version": "0.2.0",
         "notes": "Numbers roll to their new value, digit by digit."
       },
+      {
+        "version": "0.1.0",
+        "notes": "First version."
+      }
+    ]
+  },
+  {
+    "name": "digest",
+    "title": "Digest",
+    "kind": "component",
+    "group": "Agent",
+    "version": "0.1.0",
+    "tier": "pro",
+    "summary": "The report of an agent, in a conversation. First what the person has to look at, each with a box for done, and then what is only good to know.",
+    "keywords": [
+      "report card",
+      "morning report",
+      "daily digest",
+      "email summary",
+      "scheduled report",
+      "briefing",
+      "agent report",
+      "chat report",
+      "action items",
+      "monitoring report"
+    ],
+    "useWhen": [
+      "An agent reports in a conversation, every morning for example, and some of it is for the person to do.",
+      "A report has more than one point, and each of them can be answered or marked as done."
+    ],
+    "avoidWhen": [
+      {
+        "when": "An agent asks one question, or wants leave for one thing.",
+        "use": "Decision Card."
+      },
+      {
+        "when": "Several agents worked through the night, and it matters when, and what can be undone.",
+        "use": "While Away."
+      },
+      {
+        "when": "Notifications come in all day, from people and agents.",
+        "use": "Inbox."
+      },
+      {
+        "when": "The answer is only text.",
+        "use": "Conversation."
+      }
+    ],
+    "parts": [
+      {
+        "name": "Digest",
+        "description": "The report of an agent, in a conversation. First what the person has to look at, each with a box for done, and then what is only good to know."
+      }
+    ],
+    "variants": [
+      {
+        "prop": "items",
+        "value": "up to 5",
+        "meaning": "What the person has to look at. Put first what matters most: its first action is the filled button. Once that one is done, the next one has it."
+      },
+      {
+        "prop": "info",
+        "value": "what is only good to know",
+        "meaning": "It has no box, so nobody takes it for work. Two of them show at first, and a button shows the rest."
+      },
+      {
+        "prop": "missing",
+        "value": "one sentence",
+        "meaning": "What the report could not see, such as an account that did not answer. Always say it, or somebody takes the report for complete."
+      },
+      {
+        "prop": "busy",
+        "value": "one sentence",
+        "meaning": "What the agent is doing while the report is still being made. Leave it out once the report is complete, and the result takes its place."
+      },
+      {
+        "prop": "folded",
+        "value": "true",
+        "meaning": "Only one line stays, with the result. Fold a report when the next one comes."
+      },
+      {
+        "prop": "onDoneChange",
+        "value": "a promise",
+        "meaning": "Keep what is done on the server. The mark shows at once, and goes back when it could not be kept."
+      }
+    ],
+    "accessibility": [
+      "The result is a heading, and is read out when it changes.",
+      "Each box is named by labels.done, with the title of what it is about.",
+      "Whoever chose an action goes on from the box when the action was all there was to do. After the button for the rest, they go on with what it has shown.",
+      "What is missing is also read out while the report is only a line."
+    ],
+    "examples": [
+      {
+        "title": "The report of every morning",
+        "kind": "good",
+        "code": "import { Avatar, AvatarFallback } from \"@/components/ui/avatar\"\nimport { Digest, type DigestItem, type DigestLabels } from \"@/components/ui/digest\"\n\nconst labels: DigestLabels = {\n  title: (open, all) =>\n    open > 0\n      ? `${open} ${open === 1 ? \"thing needs\" : \"things need\"} you`\n      : all > 0\n        ? \"You are through with all of it\"\n        : \"Nothing needs you today\",\n  info: \"Good to know\",\n  more: (count) => `${count} more`,\n  done: (title) => `Done: ${title}`,\n  fold: \"Close the report\",\n  unfold: \"Open the report\",\n}\n\nexport function MorningReport(props: {\n  items: DigestItem[]\n  info: DigestItem[]\n  missing?: string\n  isOld: boolean\n  act: (item: string, action: string) => Promise<void>\n  keep: (item: string, done: boolean) => Promise<void>\n}) {\n  return (\n    <Digest\n      face={\n        <Avatar kind=\"agent\" tone=\"sea\">\n          <AvatarFallback>P</AvatarFallback>\n        </Avatar>\n      }\n      name=\"Post\"\n      report=\"Morning report\"\n      time=\"08:00\"\n      items={props.items}\n      info={props.info}\n      missing={props.missing}\n      folded={props.isOld}\n      onAct={props.act}\n      onDoneChange={props.keep}\n      labels={labels}\n    />\n  )\n}"
+      },
+      {
+        "title": "Every point of the report has a filled button",
+        "kind": "bad",
+        "violates": "single-primary",
+        "code": "import { Button } from \"@/components/ui/button\"\n\nexport function Report({ act }: { act: (id: string) => void }) {\n  return (\n    <div>\n      <Button onClick={() => act(\"appeal\")}>Write the appeal</Button>\n      <Button onClick={() => act(\"remind\")}>Remind me tonight</Button>\n    </div>\n  )\n}"
+      }
+    ],
+    "checks": [
+      "single-primary"
+    ],
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "button",
+      "checkbox",
+      "theme",
+      "unfold"
+    ],
+    "lib": [
+      "use-once"
+    ],
+    "screen": {
+      "unavailable": "The app keeps what is done, and sends each answer to the agent. Only the app can do that."
+    },
+    "changelog": [
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -21107,7 +21235,7 @@
     "changelog": [
       {
         "version": "0.2.1",
-        "notes": "rows makes it start taller, as it says."
+        "notes": "rows makes it start taller, as it says. It had no effect before, so look at the fields where you set it."
       },
       {
         "version": "0.2.0",
@@ -23665,7 +23793,7 @@
     "title": "Page Header",
     "kind": "component",
     "group": "Navigation",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "free",
     "summary": "The name of a record, its state and the one thing to do next. It gets thin where it stands when the page is scrolled.",
     "keywords": [
@@ -23809,6 +23937,10 @@
       "unavailable": "It belongs to the page of a record, and what can be done with it is up to the app."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "It keeps its room from the first frame on, so a page that opens further down no longer jumps."
+      },
       {
         "version": "0.1.1",
         "notes": "On a phone the name has the whole width: the tools and the three dots stand beside the main button, a long name takes fewer lines, and the state is no longer cut."
@@ -28012,7 +28144,7 @@
     "title": "Strip",
     "kind": "component",
     "group": "Display",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "Several things side by side, of which only some have room. It settles in place, says which are seen, and never moves by itself.",
     "keywords": [
@@ -28105,6 +28237,10 @@
       "unavailable": "What stands in it is drawn by the app."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "The second of two quick presses counts as well, also on a slow computer."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."

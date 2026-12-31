@@ -5,7 +5,7 @@ export default defineItem({
   title: "Strip",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Several things side by side, of which only some have room. It settles in place, says which are seen, and never moves by itself.",
@@ -106,5 +106,8 @@ export function Papers(props: StripProps) {
   registryDependencies: ["button", "theme"],
   lib: ["draw", "use-size"],
   screen: { unavailable: "What stands in it is drawn by the app." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "The second of two quick presses counts as well, also on a slow computer." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })
