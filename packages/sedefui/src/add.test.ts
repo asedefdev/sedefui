@@ -146,10 +146,67 @@ test("a file that somebody changed stays, until they say otherwise", async () =>
   await run(["button"])
   expect(read("src/components/ui/button.tsx")).toBe("mine")
   expect(lines.join("\n")).toContain(
-    "so it stays as it is. To take ours, add --overwrite:\n  src/components/ui/button.tsx",
+    "so it stays as it is:\n  src/components/ui/button.tsx\nTo take ours, run: sedefui add button --overwrite",
   )
   await run(["button"], { overwrite: true })
   expect(read("src/components/ui/button.tsx")).toContain("Button = 1")
+})
+test("--overwrite replaces what was asked for, and nothing that it only needs", async () => {
+  const css = '@import "tailwindcss";\n\n:root {\n  --primary: black;\n}\n'
+  write("src/index.css", css)
+  await run(["dialog"])
+  for (const path of ["components/ui/dialog.tsx", "components/ui/button.tsx", "lib/glass.ts", "sedef.css"])
+    write(`src/${path}`, "mine")
+  lines = []
+  await run(["@sedef/dialog"], { overwrite: true })
+  expect(read("src/components/ui/dialog.tsx")).toContain("Button")
+  for (const path of ["components/ui/button.tsx", "lib/glass.ts", "sedef.css"]) expect(read(`src/${path}`)).toBe("mine")
+  expect(read("src/index.css")).toContain("--primary: black")
+  const said = lines.join("\n")
+  expect(said).toContain(
+    "so they stay as they are:\n  src/lib/glass.ts\n  src/components/ui/button.tsx\n  src/sedef.css\n",
+  )
+  expect(said).toContain("To take ours, run: sedefui add theme button --overwrite")
+  expect(said).toContain("index.css sets 1 colors and sizes of its own")
+})
+test("a file that two parts share belongs to the one that was asked for", async () => {
+  const shared = { place: "lib" as const, name: "names.ts", content: "export const names = 1\n" }
+  const two: Items = {
+    paid: [],
+    items: [
+      items.items[0]!,
+      { name: "who", title: "Who", needs: ["theme"], packages: {}, files: [shared] },
+      { name: "team", title: "Team", needs: ["who"], packages: {}, files: [shared] },
+    ],
+  }
+  const go = (overwrite: boolean) =>
+    add(["team"], two, { cwd: root, overwrite, log: () => {}, install: () => {}, bring })
+  await go(false)
+  write("src/lib/names.ts", "mine")
+  await go(true)
+  expect(read("src/lib/names.ts")).toBe(shared.content)
+})
+test("a project whose own stylesheet holds the theme gets no second one, until it asks", async () => {
+  // This is what the shadcn command leaves behind.
+  const css = '@import "tailwindcss";\n\n:root {\n  --primary: black;\n  --bed: gray;\n}\n'
+  write("src/index.css", css)
+  await run(["button"])
+  await run(["button"], { overwrite: true })
+  expect(read("src/index.css")).toBe(css)
+  expect(existsSync(join(root, "src/sedef.css"))).toBe(false)
+  expect(read("src/lib/glass.ts")).toContain("glass")
+  expect(lines.join("\n")).not.toContain("colors and sizes")
+  write("src/lib/glass.ts", "mine")
+  await run(["button"], { overwrite: true })
+  expect(lines.join("\n")).toContain("that also takes your own colors and sizes out of index.css")
+  await run(["theme"])
+  expect(existsSync(join(root, "src/sedef.css"))).toBe(true)
+  expect(read("src/index.css")).toContain("--bed: gray")
+  // From now on the theme is the stylesheet beside it, and the bed is only a color of their own.
+  write("src/sedef.css", "mine")
+  lines = []
+  await run(["button"])
+  expect(lines.join("\n")).toContain("  src/sedef.css\n")
 })
 test("a second time changes nothing", async () => {
   await run(["button"])

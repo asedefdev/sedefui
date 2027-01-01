@@ -22,7 +22,7 @@ Yarn 1 has no `dlx`. Use the line for npm there: whatever the lockfile in your p
 | `sedefui check <path>` | Checks your screens against the rules, for people and for CI           |
 | `sedefui mcp`          | Starts the MCP server, so that your coding agent knows the rules       |
 
-`add` never replaces a file that you have changed, unless you add `--overwrite`. With `--dry-run` it only says what it would do. The source of what is free is inside this package, so it also works with an internal npm mirror.
+`add` never replaces a file that you have changed. With `--overwrite` it does, but only for what you name: `add dialog --overwrite` takes the newest dialog and leaves your button and your colors alone. With `--dry-run` it only says what it would do. The source of what is free is inside this package, so it also works with an internal npm mirror.
 
 ## Sedef UI Pro
 

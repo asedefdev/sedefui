@@ -13,7 +13,8 @@ const usage = `Usage: ${self.name} <command>
       : `
                     What is in Pro needs your key: SEDEF_KEY in .env.local`
   }
-    --overwrite     Also replaces files that you have changed
+    --overwrite     Takes our newest version of what you name, also where you
+                    have changed it. Everything else stays as it is
     --dry-run       Says what would happen, and changes nothing
     --cwd <folder>  Another project than the one you are in
   list              Shows everything that can be added

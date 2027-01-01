@@ -63,8 +63,10 @@ The first time, this also brings the theme: a stylesheet called `sedef.css`, imp
 ```bash
 npx sedefui@latest list                  # everything there is
 npx sedefui@latest add dialog --dry-run  # what would happen, without doing it
-npx sedefui@latest add dialog --overwrite # also replace files that you have changed
+npx sedefui@latest add dialog --overwrite # take the newest dialog, also where you have changed it
 ```
+
+`--overwrite` replaces only what you name. If the dialog needs another part that is different in your project, such as the button, that one stays as it is, and the command says how to take ours. Your colors stay too, unless you name `theme`.
 
 To give a whole team the same version, install the command into the project. Then `npx sedefui` runs that one, and it stays out of your build:
 

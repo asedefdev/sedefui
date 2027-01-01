@@ -32,6 +32,9 @@ function likeness(a: string, b: string): number {
   return (2 * [...one].filter((pair) => two.has(pair)).length) / (one.size + two.size || 1)
 }
 
+/** Names may be written as shadcn writes them, with @sedef/ in front. */
+const plain = (name: string) => name.replace(/^@sedef\//, "")
+
 const newest = (name: string) => `Take the newest: npx sedefui@latest add ${name}`
 
 /** The items with everything they need, the theme first. What is paid is brought from elsewhere, once every name is known. */
@@ -42,7 +45,7 @@ export async function resolve(
 ): Promise<Item[]> {
   const free = new Map(items.map((item) => [item.name, item]))
   const isKnown = (name: string) => free.has(name) || paid.includes(name)
-  const asked = ["theme", ...names.map((name) => name.replace(/^@sedef\//, ""))]
+  const asked = ["theme", ...names.map(plain)]
   for (const name of asked) {
     if (isKnown(name)) continue
     const [closest] = [...free.keys(), ...paid].sort((a, b) => likeness(b, name) - likeness(a, name))
@@ -101,6 +104,9 @@ const withoutOverrides = (css: string, names: string[]) =>
     block.replace(/^[ \t]*(--[\w-]+)\s*:[^;]*;[ \t]*\n?/gm, (line, name: string) => (names.includes(name) ? "" : line)),
   )
 
+/** Whether the page's own stylesheet holds the theme, as the shadcn command leaves it. Only Sedef UI has a --bed. */
+const holdsTheme = (css: string) => /^\s*--bed\s*:/m.test(css) && !css.includes('"./sedef.css"')
+
 /** Adds an import after the last one, because a stylesheet allows them only at its start. */
 function withImport(css: string, file: string): string {
   const line = `@import "./${file}";`
@@ -132,7 +138,10 @@ function installPackages(manager: PackageManager, packages: string[], root: stri
     throw new Error(`${manager} could not install ${packages.join(" ")}. Nothing was written into your project.`)
 }
 
-/** Copies items into a project. What somebody has changed there stays as it is, unless overwrite is set. */
+/**
+ * Copies items into a project. What somebody has changed there stays as it is. With overwrite, the items that were named
+ * are replaced, and still nothing else: what they need may have been changed for other reasons.
+ */
 export async function add(
   names: string[],
   items: Items,
@@ -147,31 +156,39 @@ export async function add(
 ) {
   const project = findProject(cwd)
   const chosen = await resolve(names, items, bring)
-  const written = new Map<string, string>()
+  const asked = new Set(names.map(plain))
+  const written = new Map<string, { content: string; of: string }>()
+  const put = (path: string, content: string, of: string) => {
+    // Two parts may share a file. Then it belongs to the one that was named.
+    const first = written.get(path)?.of
+    written.set(path, { content, of: first && !asked.has(of) ? first : of })
+  }
   for (const item of chosen)
     for (const { place, name, content } of item.files) {
       const path = join(project.folders[place], name)
-      written.set(path, adapt(content, path, project))
+      put(path, adapt(content, path, project), item.name)
     }
 
-  const styles = chosen.filter(({ css }) => css !== undefined)
   const before = readFileSync(join(project.root, project.css), "utf8")
+  const isHeld = holdsTheme(before) && !asked.has("theme")
+  const styles = chosen.filter(({ name, css }) => css !== undefined && !(isHeld && name === "theme"))
   let main = before
   for (const { name, css } of styles) {
     const file = name === "theme" ? "sedef.css" : `sedef-${name}.css`
-    written.set(join(dirname(project.css), file), css!)
+    put(join(dirname(project.css), file), css!, name)
     main = withImport(main, file)
   }
   const overrides = themeOverrides(main, chosen[0]!.css!)
-  if (overwrite) main = withoutOverrides(main, overrides)
+  const takesOut = overwrite && asked.has("theme")
+  if (takesOut) main = withoutOverrides(main, overrides)
 
-  const state = (path: string, content: string) => {
+  const state = (path: string, content: string, of: string) => {
     const place = join(project.root, path)
     if (!existsSync(place)) return "new"
     if (readFileSync(place, "utf8") === content) return "same"
-    return overwrite ? "replaced" : "kept"
+    return overwrite && asked.has(of) ? "replaced" : "kept"
   }
-  const files = [...written].map(([path, content]) => ({ path, content, state: state(path, content) }))
+  const files = [...written].map(([path, { content, of }]) => ({ path, content, of, state: state(path, content, of) }))
   const packages = Object.entries(Object.assign({}, ...chosen.map((item) => item.packages)) as Record<string, string>)
     .filter(([name]) => !project.installed.has(name))
     .map(([name, version]) => `${name}@${version}`)
@@ -195,11 +212,15 @@ export async function add(
 
   // Whether somebody here has changed a file, or a newer version of ours has, cannot be seen from the file.
   const kept = files.filter((file) => file.state === "kept")
-  if (kept.length > 0)
+  if (kept.length > 0) {
+    const owners = [...new Set(kept.map(({ of }) => of))]
     log(
-      `\n${kept.length === 1 ? "This file is different in your project, so it stays as it is" : "These files are different in your project, so they stay as they are"}. To take ours, add --overwrite:\n${kept.map(({ path }) => `  ${path}`).join("\n")}`,
+      `\n${kept.length === 1 ? "This file is different in your project, so it stays as it is" : "These files are different in your project, so they stay as they are"}:\n${kept.map(({ path }) => `  ${path}`).join("\n")}\nTo take ours, run: ${self.name} add ${owners.join(" ")} --overwrite`,
     )
-  if (overrides.length > 0 && !overwrite)
+    if (isHeld && owners.includes("theme"))
+      log(`With theme in it, that also takes your own colors and sizes out of ${basename(project.css)}.`)
+  }
+  if (overrides.length > 0 && !takesOut && !isHeld)
     log(
       `\n${basename(project.css)} sets ${overrides.length} colors and sizes of its own, such as ${overrides[0]}, and they win over the theme.\nTo take them out, run: ${self.name} add theme --overwrite`,
     )

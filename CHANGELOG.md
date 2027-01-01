@@ -2,6 +2,11 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.2
+
+- `add <name> --overwrite` now replaces only what you name. It used to replace everything that part needs as well, and it took your own colors out of your stylesheet. What is different in your project is listed, with the command that takes ours.
+- A project that got the theme through the `shadcn` command keeps it where it is. `add` no longer puts a second one beside it.
+
 ## 0.5.1
 
 - A line of code that is too long for its box fades at the edge where it goes on, in `code-view` and `rich-text`. Before, it was cut off there, and in a grid it could make its column wider than the page.
