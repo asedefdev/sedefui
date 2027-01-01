@@ -2,6 +2,13 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.4
+
+- Words stay readable when somebody has set larger text on their phone. We went through every component with text a third larger, and in more than 20 of them names had shrunk to a letter or two. What does not fit beside them goes below now. With normal text they look as before.
+- In a `segmented-control`, the room beside a name gives way before the name is cut.
+- With text twice as large, a folded `decision-card` still says what was decided, and the names in `usage` can be read.
+- Our tests now look for lost words too.
+
 ## 0.5.3
 
 - A `button` with words that are wider than their place now goes on in a second line and grows with them. Before, it reached past the edge of a phone when text was much larger. With one line it looks as it did. To set its height yourself, use `--height`.

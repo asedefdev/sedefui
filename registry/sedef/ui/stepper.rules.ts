@@ -5,7 +5,7 @@ export default defineItem({
   title: "Stepper",
   kind: "component",
   group: "Navigation",
-  version: "0.4.0",
+  version: "0.4.1",
   tier: "free",
   summary: "Shows the steps of one long task: what is done, where the user is, and what comes next.",
   keywords: [
@@ -171,6 +171,8 @@ export function Preparation({ since, log, isConnected }: { since: string; log: s
     ],
   },
   changelog: [
+    { version: "0.4.1", notes: "With very large text on a phone, the name of the step has more room." },
+
     {
       version: "0.4.0",
       notes:

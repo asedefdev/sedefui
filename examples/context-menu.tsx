@@ -58,7 +58,7 @@ export function ContextMenuExample() {
     choose(chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id])
   }
   return (
-    <div className="w-full max-w-xl rounded-3xl bg-card p-(--space-inset) text-sm shadow-raised">
+    <div className="@container w-full max-w-xl rounded-3xl bg-card p-(--space-inset) text-sm shadow-raised">
       <ContextMenu>
         <ContextMenuTrigger
           role="listbox"
@@ -97,10 +97,12 @@ export function ContextMenuExample() {
                 )}
               >
                 <RollingNumber className="w-20 shrink-0 text-muted-foreground max-sm:hidden">{row.id}</RollingNumber>
-                <span className="min-w-0 flex-1 truncate font-medium">{row.name}</span>
-                <RollingNumber className="text-xs text-muted-foreground">
-                  {approved.includes(row.id) ? "Approved" : "Open"}
-                </RollingNumber>
+                <span className="flex min-w-0 flex-1 items-center gap-3 @max-[13rem]:flex-col @max-[13rem]:items-start @max-[13rem]:gap-0">
+                  <span className="min-w-0 flex-1 truncate font-medium @max-[13rem]:w-full">{row.name}</span>
+                  <RollingNumber className="text-xs text-muted-foreground">
+                    {approved.includes(row.id) ? "Approved" : "Open"}
+                  </RollingNumber>
+                </span>
                 <RollingNumber className="w-18 text-end">{euro.format(row.amount)}</RollingNumber>
               </button>
             )

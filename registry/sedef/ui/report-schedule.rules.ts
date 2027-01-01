@@ -5,7 +5,7 @@ export default defineItem({
   title: "Report Schedule",
   kind: "component",
   group: "Build",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "The same report again and again: when, to whom and which view. The next mail stands beside it as it will arrive.",
@@ -115,5 +115,12 @@ export function WeeklyReport({ setAddresses, ...props }: ReportScheduleProps & {
   ],
   lib: ["names", "repeats", "time", "who"],
   screen: { unavailable: "It sends mail to people again and again, so a person has to set it up." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "What a reader does not see stands below the name in a narrow place. Before, it could lie over the picture of the reader.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

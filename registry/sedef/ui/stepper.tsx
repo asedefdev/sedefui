@@ -357,7 +357,7 @@ function StepperItem({
           aria-hidden="true"
           data-slot="stepper-detail"
           className={cn(
-            "pointer-events-none col-span-full col-start-1 row-start-2 flex flex-col gap-0.5 px-1 opacity-0 transition-opacity duration-200 group-aria-[current=step]/step:opacity-100 has-[[data-slot=stepper-description]]:pt-[calc(var(--plate-inset)+0.5rem)] @max-sm/stepper:pe-20 @max-sm/stepper:pt-[calc(var(--plate-inset)+0.5rem)] motion-reduce:transition-none [&_[data-slot=stepper-title]]:hidden [&_[data-slot=stepper-title]]:font-semibold [&_[data-slot=stepper-title]]:text-foreground @max-sm/stepper:[&_[data-slot=stepper-title]]:block [ol:not(:has([aria-current=step]))>[data-state=error]:not([data-state=error]~*)>&]:opacity-100 [ol:not(:has([aria-current=step],[data-state=error]))>:last-child>&]:opacity-100",
+            "pointer-events-none col-span-full col-start-1 row-start-2 flex flex-col gap-0.5 px-1 opacity-0 transition-opacity duration-200 group-aria-[current=step]/step:opacity-100 has-[[data-slot=stepper-description]]:pt-[calc(var(--plate-inset)+0.5rem)] @max-sm/stepper:pe-20 @max-[13rem]/stepper:pe-16 @max-sm/stepper:pt-[calc(var(--plate-inset)+0.5rem)] motion-reduce:transition-none [&_[data-slot=stepper-title]]:hidden [&_[data-slot=stepper-title]]:font-semibold [&_[data-slot=stepper-title]]:text-foreground @max-sm/stepper:[&_[data-slot=stepper-title]]:block [ol:not(:has([aria-current=step]))>[data-state=error]:not([data-state=error]~*)>&]:opacity-100 [ol:not(:has([aria-current=step],[data-state=error]))>:last-child>&]:opacity-100",
             isSaid && "pt-[calc(var(--plate-inset)+0.5rem)]",
           )}
         >

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Sort List",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: "An order that people make by hand. The places stand still, the rows move, and a line says where it ends.",
   keywords: [
@@ -106,5 +106,12 @@ export function PaymentOrder({ byAmount, ...props }: SortListProps & { byAmount:
   registryDependencies: ["rolling-number", "theme"],
   lib: ["plate", "reorder"],
   screen: { unavailable: "The order is a decision of a person. An agent may propose one in its answer." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "With very large text on a phone, the amount stands under the name. Before, only the first letter of the name was left.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

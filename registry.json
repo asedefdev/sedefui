@@ -1890,9 +1890,13 @@
         }
       ],
       "meta": {
-        "version": "0.5.4",
+        "version": "0.5.5",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.5.5",
+            "notes": "A folded card keeps its outcome in sight with very large text on a phone, and the time no longer lies under the arrow. The name of the agent, the item and the source have room as well: what does not fit beside them goes below."
+          },
           {
             "version": "0.5.4",
             "notes": "A button with long words goes on in a second line the way every button does now."
@@ -1943,7 +1947,7 @@
           "title": "Decision Card",
           "kind": "component",
           "group": "Agent",
-          "version": "0.5.4",
+          "version": "0.5.5",
           "tier": "free",
           "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
           "keywords": [
@@ -2245,6 +2249,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.5.5",
+              "notes": "A folded card keeps its outcome in sight with very large text on a phone, and the time no longer lies under the arrow. The name of the agent, the item and the source have room as well: what does not fit beside them goes below."
+            },
             {
               "version": "0.5.4",
               "notes": "A button with long words goes on in a second line the way every button does now."
@@ -4367,9 +4375,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.1",
+        "version": "0.1.2",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.2",
+            "notes": "With very large text on a phone, a value stands under its name, and both can be read."
+          },
           {
             "version": "0.1.1",
             "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
@@ -4384,7 +4396,7 @@
           "title": "Data Tree",
           "kind": "component",
           "group": "Data",
-          "version": "0.1.1",
+          "version": "0.1.2",
           "tier": "free",
           "summary": "Nested data, such as what another system sent. A closed row says what is in it, a search opens what holds it, and against another version only the difference is marked.",
           "keywords": [
@@ -4494,6 +4506,10 @@
           },
           "changelog": [
             {
+              "version": "0.1.2",
+              "notes": "With very large text on a phone, a value stands under its name, and both can be read."
+            },
+            {
               "version": "0.1.1",
               "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
             },
@@ -4536,9 +4552,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.2",
+        "version": "0.1.3",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.3",
+            "notes": "With very large text on a phone, the columns to choose from stand in one list, and their names can be read."
+          },
           {
             "version": "0.1.2",
             "notes": "On a phone with much larger text, its buttons stay on the screen."
@@ -4557,7 +4577,7 @@
           "title": "Export",
           "kind": "component",
           "group": "Data",
-          "version": "0.1.2",
+          "version": "0.1.3",
           "tier": "free",
           "summary": "Says what leaves the house before it does: how many rows, which columns, and what in them is private.",
           "keywords": [
@@ -4660,6 +4680,10 @@
           },
           "changelog": [
             {
+              "version": "0.1.3",
+              "notes": "With very large text on a phone, the columns to choose from stand in one list, and their names can be read."
+            },
+            {
               "version": "0.1.2",
               "notes": "On a phone with much larger text, its buttons stay on the screen."
             },
@@ -4697,9 +4721,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.2.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.1",
+            "notes": "With very large text on a phone, each filter has a row to itself."
+          },
           {
             "version": "0.2.0",
             "notes": "Numbers roll to their new value, digit by digit."
@@ -4714,7 +4742,7 @@
           "title": "Filter Bar",
           "kind": "component",
           "group": "Data",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "tier": "free",
           "summary": "The filters of a screen in one row, each at a place of its own. One in force lies on a plate and says what it lets through.",
           "keywords": [
@@ -4848,6 +4876,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.1",
+              "notes": "With very large text on a phone, each filter has a row to itself."
+            },
             {
               "version": "0.2.0",
               "notes": "Numbers roll to their new value, digit by digit."
@@ -6998,9 +7030,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "With very large text on a phone, each name stands over its line."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -7011,7 +7047,7 @@
           "title": "Trend Cell",
           "kind": "component",
           "group": "Numbers",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "A line the size of a cell, for a table. The line of the chosen row leaves its cell and becomes the large one, so nobody has to look for it.",
           "keywords": [
@@ -7131,6 +7167,10 @@
           },
           "changelog": [
             {
+              "version": "0.1.1",
+              "notes": "With very large text on a phone, each name stands over its line."
+            },
+            {
               "version": "0.1.0",
               "notes": "First version."
             }
@@ -7158,9 +7198,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "With very large text on a phone, the period and the names can still be read: what does not fit beside them goes below. The badge takes no room until it has something to say."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -7171,7 +7215,7 @@
           "title": "Usage",
           "kind": "component",
           "group": "Numbers",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "How much of a fixed allowance is used, and by whom. Each one has its own piece of the bar under its name, at its place in the whole.",
           "keywords": [
@@ -7280,6 +7324,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "With very large text on a phone, the period and the names can still be read: what does not fit beside them goes below. The badge takes no room until it has something to say."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -10874,9 +10922,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "With very large text on a phone, how far somebody may sign stands under the name. Before, only the first letter of the name was left."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -10887,7 +10939,7 @@
           "title": "People Picker",
           "kind": "component",
           "group": "Input",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "Chooses people, teams and agents. People are round, agents are tiles, and who may not do it says so before being chosen.",
           "keywords": [
@@ -10981,6 +11033,10 @@
             "unavailable": "Who may do what comes from the app, and a person chooses who gets the work."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "With very large text on a phone, how far somebody may sign stands under the name. Before, only the first letter of the name was left."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -11502,9 +11558,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.3",
+        "version": "0.1.4",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.4",
+            "notes": "Where a name would be cut, the room beside it gives way first. So names can still be read with larger text, and long ones show more letters. In several rows, the plate now looks the same as in one."
+          },
           {
             "version": "0.1.3",
             "notes": "A finger may land a little above or below a choice, so it can be reached in every density."
@@ -11527,7 +11587,7 @@
           "title": "Segmented Control",
           "kind": "component",
           "group": "Input",
-          "version": "0.1.3",
+          "version": "0.1.4",
           "tier": "free",
           "summary": "Picks one of two to five short choices that take effect at once.",
           "keywords": [
@@ -11653,6 +11713,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.1.4",
+              "notes": "Where a name would be cut, the room beside it gives way first. So names can still be read with larger text, and long ones show more letters. In several rows, the plate now looks the same as in one."
+            },
             {
               "version": "0.1.3",
               "notes": "A finger may land a little above or below a choice, so it can be reached in every density."
@@ -12307,9 +12371,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "With very large text on a phone, the amount stands under the name. Before, only the first letter of the name was left."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -12320,7 +12388,7 @@
           "title": "Sort List",
           "kind": "component",
           "group": "Input",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "An order that people make by hand. The places stand still, the rows move, and a line says where it ends.",
           "keywords": [
@@ -12423,6 +12491,10 @@
             "unavailable": "The order is a decision of a person. An agent may propose one in its answer."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "With very large text on a phone, the amount stands under the name. Before, only the first letter of the name was left."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."
@@ -17048,9 +17120,13 @@
         }
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.4.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.4.1",
+            "notes": "With very large text on a phone, the name of the step has more room."
+          },
           {
             "version": "0.4.0",
             "notes": "For work that takes long: the states working, stopped and offline, a time that counts by itself, and a log that opens in place. In an upright one, a line fills from step to step. Update the theme too, because the ring is there. No change in your code is needed."
@@ -17073,7 +17149,7 @@
           "title": "Stepper",
           "kind": "component",
           "group": "Navigation",
-          "version": "0.4.0",
+          "version": "0.4.1",
           "tier": "free",
           "summary": "Shows the steps of one long task: what is done, where the user is, and what comes next.",
           "keywords": [
@@ -17265,6 +17341,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.4.1",
+              "notes": "With very large text on a phone, the name of the step has more room."
+            },
             {
               "version": "0.4.0",
               "notes": "For work that takes long: the states working, stopped and offline, a time that counts by itself, and a log that opens in place. In an upright one, a line fills from step to step. Update the theme too, because the ring is there. No change in your code is needed."
@@ -19117,9 +19197,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.1",
+        "version": "0.1.2",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.2",
+            "notes": "With very large text on a phone, the version and what was read stand under the name of the file."
+          },
           {
             "version": "0.1.1",
             "notes": "The word that can be another one follows the corner of the theme, has an edge in high contrast, and is easier to reach with a finger."
@@ -19134,7 +19218,7 @@
           "title": "File List",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.1",
+          "version": "0.1.2",
           "tier": "free",
           "summary": "The documents of a record: which version counts, who added it, and which fields were read from it.",
           "keywords": [
@@ -19267,6 +19351,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.1.2",
+              "notes": "With very large text on a phone, the version and what was read stand under the name of the file."
+            },
             {
               "version": "0.1.1",
               "notes": "The word that can be another one follows the corner of the theme, has an edge in high contrast, and is easier to reach with a finger."
@@ -22024,9 +22112,13 @@
         }
       ],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.2.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.1",
+            "notes": "With very large text on a phone, the bars step aside, and the names have their room."
+          },
           {
             "version": "0.2.0",
             "notes": "Numbers roll to their new value, digit by digit."
@@ -22041,7 +22133,7 @@
           "title": "Tree List",
           "kind": "component",
           "group": "Display",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "tier": "free",
           "summary": "Things inside things, each with the amount of all that is in it. Choosing one narrows the rest of the screen to it.",
           "keywords": [
@@ -22157,6 +22249,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.1",
+              "notes": "With very large text on a phone, the bars step aside, and the names have their room."
+            },
             {
               "version": "0.2.0",
               "notes": "Numbers roll to their new value, digit by digit."
@@ -22308,9 +22404,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.1",
+            "notes": "Where only a few letters of the words would fit beside the faces, only the faces are shown."
+          },
           {
             "version": "0.1.0",
             "notes": "First version."
@@ -22321,7 +22421,7 @@
           "title": "Who Is Here",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "tier": "free",
           "summary": "Who else has this record open, and what they are changing right now. Whoever moves to another field goes there before your eyes.",
           "keywords": [
@@ -22421,6 +22521,10 @@
             "unavailable": "Only the server knows who has it open. An agent must not say so."
           },
           "changelog": [
+            {
+              "version": "0.1.1",
+              "notes": "Where only a few letters of the words would fit beside the faces, only the faces are shown."
+            },
             {
               "version": "0.1.0",
               "notes": "First version."

@@ -115,18 +115,24 @@ function HereAt({ place, className, most = 3 }: PlaceProps & { place: string }) 
   return (
     <span
       data-slot="here-at"
-      className={cn("flex h-(--control-height-sm) min-w-0 items-center justify-end gap-1.5", className)}
+      className={cn(
+        // Where next to nothing would be left of the words beside the faces, they go on below, where nobody sees them.
+        "flex h-(--control-height-sm) min-w-0 flex-row-reverse flex-wrap justify-start gap-x-1.5 overflow-y-clip",
+        className,
+      )}
     >
+      <span className="flex h-full shrink-0 items-center gap-1.5">
+        <Faces people={people.filter(({ at }) => at === place)} most={most} />
+      </span>
       <span
         aria-hidden={writer ? undefined : true}
         className={cn(
-          "min-w-0 truncate text-xs text-muted-foreground transition-opacity duration-200 motion-reduce:transition-none",
+          "min-w-0 flex-[1_1_5em] truncate text-end text-xs/(--control-height-sm) text-muted-foreground transition-opacity duration-200 motion-reduce:transition-none",
           !writer && "opacity-0",
         )}
       >
         {kept && labels.writing(kept)}
       </span>
-      <Faces people={people.filter(({ at }) => at === place)} most={most} />
     </span>
   )
 }

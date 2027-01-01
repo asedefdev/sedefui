@@ -5,7 +5,7 @@ export default defineItem({
   title: "Segmented Control",
   kind: "component",
   group: "Input",
-  version: "0.1.3",
+  version: "0.1.4",
   tier: "free",
   summary: "Picks one of two to five short choices that take effect at once.",
   keywords: ["segmented button", "button group", "view switch", "single choice"],
@@ -99,6 +99,12 @@ export function ReportRange() {
     ],
   },
   changelog: [
+    {
+      version: "0.1.4",
+      notes:
+        "Where a name would be cut, the room beside it gives way first. So names can still be read with larger text, and long ones show more letters. In several rows, the plate now looks the same as in one.",
+    },
+
     {
       version: "0.1.3",
       notes: "A finger may land a little above or below a choice, so it can be reached in every density.",

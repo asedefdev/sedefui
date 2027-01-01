@@ -5,7 +5,7 @@ export default defineItem({
   title: "Digest",
   kind: "component",
   group: "Agent",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "The report of an agent, in a conversation. First what the person has to look at, each with a box for done, and then what is only good to know.",
@@ -154,6 +154,12 @@ export function Report({ act }: { act: (id: string) => void }) {
   lib: ["use-once"],
   screen: { unavailable: "The app keeps what is done, and sends each answer to the agent. Only the app can do that." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes:
+        "With very large text on a phone, the boxes and icons stand over the words, so that words and buttons are not broken.",
+    },
+
     { version: "0.1.1", notes: "A button with long words goes on in a second line the way every button does now." },
     { version: "0.1.0", notes: "First version." },
   ],

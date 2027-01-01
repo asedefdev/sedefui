@@ -57,9 +57,15 @@ function Usage({ className, period, reset, value, parts = [], warnFrom = 80, loc
       {...props}
     >
       <div className="flex min-w-0 flex-col">
-        <div className="flex min-h-[calc(var(--mark-size)+0.5rem)] min-w-0 items-center justify-between gap-(--space-item)">
-          <p className="min-w-0 wrap-anywhere text-muted-foreground">{period}</p>
-          <span className="grid shrink-0 justify-items-end *:col-start-1 *:row-start-1">
+        <div className="relative flex min-h-[calc(var(--mark-size)+0.5rem)] min-w-0 flex-wrap items-center gap-x-(--space-item)">
+          <p className="min-w-0 flex-1 basis-[min(100%,5em)] wrap-anywhere text-muted-foreground">{period}</p>
+          {/* As long as there is nothing to say, it fades out above the row and takes no room from the words. */}
+          <span
+            className={cn(
+              "ms-auto grid shrink-0 justify-items-end *:col-start-1 *:row-start-1",
+              !state && "pointer-events-none absolute end-0",
+            )}
+          >
             {(["near", "over"] as const).map((one) => (
               <Badge
                 key={one}
@@ -73,7 +79,8 @@ function Usage({ className, period, reset, value, parts = [], warnFrom = 80, loc
             ))}
           </span>
         </div>
-        <p className="text-5xl font-medium tracking-tight">
+        {/* The widest it gets is 100%, and that fits on a phone with very large text as well. */}
+        <p className="text-[min(3rem,14vw)]/none font-medium tracking-tight">
           <RollingNumber>{say(value)}</RollingNumber>
         </p>
       </div>
@@ -100,7 +107,7 @@ function Usage({ className, period, reset, value, parts = [], warnFrom = 80, loc
             {parts.map((part, index) => (
               <li
                 key={part.id}
-                className="relative flex min-h-(--control-height) min-w-0 items-center gap-(--space-item) pb-2"
+                className="relative flex min-h-(--control-height) min-w-0 flex-wrap items-center gap-x-(--space-item) pb-2"
               >
                 <span
                   aria-hidden="true"
@@ -117,10 +124,10 @@ function Usage({ className, period, reset, value, parts = [], warnFrom = 80, loc
                 <span aria-hidden="true" className="w-[calc(var(--mark-size)+0.375rem)] shrink-0">
                   {part.face}
                 </span>
-                <span className="min-w-0 flex-1 truncate" title={part.name}>
+                <span className="min-w-0 flex-1 basis-[min(100%,3em)] truncate" title={part.name}>
                   {part.name}
                 </span>
-                <RollingNumber className="shrink-0 font-medium">{say(part.value)}</RollingNumber>
+                <RollingNumber className="ms-auto shrink-0 font-medium">{say(part.value)}</RollingNumber>
               </li>
             ))}
           </ul>

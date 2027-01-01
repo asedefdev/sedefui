@@ -5,7 +5,7 @@ export default defineItem({
   title: "Usage",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "How much of a fixed allowance is used, and by whom. Each one has its own piece of the bar under its name, at its place in the whole.",
@@ -100,5 +100,12 @@ export function Month({ used }: { used: number }) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "With very large text on a phone, the period and the names can still be read: what does not fit beside them goes below. The badge takes no room until it has something to say.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

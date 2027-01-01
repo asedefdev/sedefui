@@ -5,7 +5,7 @@ export default defineItem({
   title: "Agent Spending",
   kind: "component",
   group: "Agent",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "What agents have spent this month, and where it leads. When people pull the limit down, they see which job stops on which day, and they decide by its place who gets the money first.",
@@ -92,6 +92,12 @@ export function Spending({ past, jobs, labels, save }: { past: number[]; jobs: S
     unavailable: "Only a person sets what agents may spend. An agent that needs more asks with a Decision Card.",
   },
   changelog: [
+    {
+      version: "0.1.2",
+      notes:
+        "With very large text on a phone, the name of each job has a line of its own. The first or last day of the month no longer lies under today.",
+    },
+
     { version: "0.1.1", notes: "Says when to use Usage instead. Nothing looks different." },
     { version: "0.1.0", notes: "First version." },
   ],

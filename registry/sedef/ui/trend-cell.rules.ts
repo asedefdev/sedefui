@@ -5,7 +5,7 @@ export default defineItem({
   title: "Trend Cell",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "A line the size of a cell, for a table. The line of the chosen row leaves its cell and becomes the large one, so nobody has to look for it.",
@@ -111,5 +111,8 @@ export function Freight({ months }: { months: number[] }) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "With very large text on a phone, each name stands over its line." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

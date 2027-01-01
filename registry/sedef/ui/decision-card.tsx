@@ -183,7 +183,7 @@ interface DecisionAgentProps {
 /** Who asks. Comes first in the card. Its face, or a mark in the color of the brand, steps back once a person has decided. */
 function DecisionAgent({ className, face, icon, topic, topicIcon, aside, children }: DecisionAgentProps) {
   return (
-    <div data-slot="decision-agent" className={cn("flex min-w-0 items-center gap-2.5 text-sm", className)}>
+    <div data-slot="decision-agent" className={cn("flex min-w-0 flex-wrap items-center gap-x-2.5 text-sm", className)}>
       {face ? (
         <span
           aria-hidden="true"
@@ -202,7 +202,7 @@ function DecisionAgent({ className, face, icon, topic, topicIcon, aside, childre
           {icon ?? <BotIcon />}
         </span>
       )}
-      <span className="flex min-w-0 flex-col">
+      <span className="flex min-w-0 flex-1 basis-[min(100%,5em)] flex-col">
         <span className="truncate font-medium">{children}</span>
         {topic && (
           <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground [&>svg]:size-(--icon-size) [&>svg]:shrink-0">
@@ -270,7 +270,10 @@ function DecisionItem({ className, picture, icon, date, detail, tone = "default"
   return (
     <div
       data-slot="decision-item"
-      className={cn("mt-(--space-inset)! flex min-w-0 items-center gap-(--space-stack)", className)}
+      className={cn(
+        "mt-(--space-inset)! flex min-w-0 flex-wrap items-center gap-x-(--space-stack) gap-y-(--space-item)",
+        className,
+      )}
     >
       {picture !== undefined && picture !== missing ? (
         <img
@@ -305,7 +308,7 @@ function DecisionItem({ className, picture, icon, date, detail, tone = "default"
           </span>
         )
       )}
-      <span className="flex min-w-0 flex-col gap-0.5 wrap-anywhere">
+      <span className="flex min-w-0 flex-1 basis-[min(100%,5em)] flex-col gap-0.5 wrap-anywhere">
         <span ref={smoothText} className="font-medium">
           {children}
         </span>
@@ -404,12 +407,12 @@ function DecisionDetails({ className, source, label, closeLabel, children }: Dec
         ref={row}
         data-slot="decision-details"
         className={cn(
-          "-mx-(--space-item) flex min-h-(--control-height) min-w-0 cursor-default items-center gap-x-4 rounded-lg px-(--space-item) py-1 text-start transition outline-hidden hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+          "-mx-(--space-item) flex min-h-(--control-height) min-w-0 cursor-default flex-wrap items-center gap-x-4 rounded-lg px-(--space-item) py-1 text-start transition outline-hidden hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
           className,
         )}
       >
         {source !== undefined && (
-          <bdi dir="ltr" className="min-w-0 wrap-anywhere">
+          <bdi dir="ltr" className="min-w-0 flex-1 basis-[min(100%,7em)] text-start wrap-anywhere">
             {source}
           </bdi>
         )}
@@ -958,7 +961,7 @@ function DecisionOutcome({ className, aside, time, children, ...props }: Decisio
       data-slot="decision-outcome"
       data-hidden={Icon ? undefined : ""}
       className={cn(
-        "mt-(--space-section)! flex min-w-0 items-center gap-2.5 self-center font-medium wrap-anywhere",
+        "@container/outcome mt-(--space-section)! flex min-w-0 flex-wrap items-center gap-x-2.5 self-center font-medium wrap-anywhere",
         last,
         state === "failed" && "row-start-19",
         // The arrow that opens the card stands at the end.
@@ -978,13 +981,20 @@ function DecisionOutcome({ className, aside, time, children, ...props }: Decisio
           <Icon className="size-[calc(var(--icon-size)*0.875)]" strokeWidth={2.5} />
         </span>
       )}
-      <span className="min-w-0 group-data-folded/decision:truncate">{children}</span>
-      {aside !== undefined && (
-        <span className="min-w-0 font-normal text-muted-foreground group-data-folded/decision:grow group-data-folded/decision:basis-0 group-data-folded/decision:truncate">
-          {aside}
+      {/* One line, as long as there is room for one. In a narrow card or with very large text it goes on below, and in the end only the outcome and its time are left until the card is opened. */}
+      <span className="flex min-w-0 flex-1 flex-col items-start @max-[8rem]/outcome:basis-full @min-[12rem]/outcome:flex-row @min-[12rem]/outcome:items-center @min-[12rem]/outcome:gap-2.5">
+        <span className="min-w-0 group-data-folded/decision:@min-[12rem]/outcome:truncate">{children}</span>
+        {aside !== undefined && (
+          <span className="min-w-0 font-normal text-muted-foreground group-data-folded/decision:@max-[8rem]/outcome:hidden group-data-folded/decision:@min-[12rem]/outcome:grow group-data-folded/decision:@min-[12rem]/outcome:basis-0 group-data-folded/decision:@min-[12rem]/outcome:truncate">
+            {aside}
+          </span>
+        )}
+      </span>
+      {time !== undefined && (
+        <span className="shrink-0 font-normal text-muted-foreground @max-[12rem]/outcome:basis-full @min-[8rem]/outcome:@max-[12rem]/outcome:ps-[2.125rem]">
+          {time}
         </span>
       )}
-      {time !== undefined && <span className="ms-auto shrink-0 font-normal text-muted-foreground">{time}</span>}
     </p>
   )
 }

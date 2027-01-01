@@ -5,7 +5,7 @@ export default defineItem({
   title: "Conversation",
   kind: "component",
   group: "Agent",
-  version: "0.4.2",
+  version: "0.4.3",
   tier: "pro",
   summary:
     "What people and agents say and do about one piece of work, in one line of time. An agent's work stands in it as a single line.",
@@ -196,6 +196,12 @@ export function Task({ merge }: { merge: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.4.3",
+      notes:
+        "With very large text on a phone, how far the work is goes below what the agent does, so the words are not broken.",
+    },
+
     {
       version: "0.4.2",
       notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",

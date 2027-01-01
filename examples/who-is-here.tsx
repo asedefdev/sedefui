@@ -40,7 +40,7 @@ const fields = [
 function Row({ id, name, value }: { id: string; name: string; value: string }) {
   const writer = useWriterAt(id)
   return (
-    <div className="grid min-h-(--row-height) grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 max-sm:grid-cols-[4.75rem_auto_minmax(0,1fr)] px-3">
+    <div className="grid min-h-(--row-height) grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 px-3 max-sm:grid-cols-[4.75rem_auto_minmax(0,1fr)] @max-[13rem]:grid-cols-[auto_minmax(0,1fr)] @max-[13rem]:gap-y-0 @max-[13rem]:py-2 @max-[13rem]:*:first:col-span-full">
       <span className="text-muted-foreground">{name}</span>
       <span
         ref={smoothText}
@@ -69,7 +69,7 @@ export function WhoIsHereExample() {
         <h3 className="truncate text-lg font-medium tracking-tight">Marmara Seramik</h3>
         <LookingOn />
       </div>
-      <div className="rounded-2xl bg-bed p-(--plate-inset)">
+      <div className="@container rounded-2xl bg-bed p-(--plate-inset)">
         {fields.map(({ id, name, values }) => (
           <Row key={id} id={id} name={name} value={values[moment]!} />
         ))}

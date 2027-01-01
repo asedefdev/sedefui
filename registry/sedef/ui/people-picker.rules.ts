@@ -5,7 +5,7 @@ export default defineItem({
   title: "People Picker",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Chooses people, teams and agents. People are round, agents are tiles, and who may not do it says so before being chosen.",
@@ -102,5 +102,12 @@ export function Approver({ find }: { find: (name: string) => void }) {
   registryDependencies: ["avatar", "rolling-number", "theme"],
   lib: ["mark", "names", "plate"],
   screen: { unavailable: "Who may do what comes from the app, and a person chooses who gets the work." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "With very large text on a phone, how far somebody may sign stands under the name. Before, only the first letter of the name was left.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

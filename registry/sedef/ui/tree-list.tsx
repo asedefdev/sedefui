@@ -275,7 +275,10 @@ function TreeList({
           {row.value !== undefined && (
             <>
               {hasBars && (
-                <span aria-hidden="true" className="relative h-3 w-14 shrink-0 @xs/tree:w-20">
+                <span
+                  aria-hidden="true"
+                  className="relative h-3 w-14 shrink-0 @max-[13.5rem]/tree:hidden @xs/tree:w-20"
+                >
                   {row.before !== undefined && (
                     <span
                       data-slot="tree-list-before"

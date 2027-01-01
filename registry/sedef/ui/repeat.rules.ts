@@ -5,7 +5,7 @@ export default defineItem({
   title: "Repeat",
   kind: "component",
   group: "Input",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "pro",
   summary: "When something happens again, as a sentence whose parts can be changed, with its next runs below.",
   keywords: [
@@ -101,6 +101,11 @@ export function ReportDays({ rule, labels, onChange }: { rule: RepeatRule; label
     ],
   },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "With very large text on a phone, the next three times stand below each other, and the days can be read.",
+    },
+
     {
       version: "0.2.0",
       notes:

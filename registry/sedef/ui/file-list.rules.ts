@@ -5,7 +5,7 @@ export default defineItem({
   title: "File List",
   kind: "component",
   group: "Display",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary: "The documents of a record: which version counts, who added it, and which fields were read from it.",
   keywords: [
@@ -122,6 +122,11 @@ export function InvoiceFiles(props: FileListProps) {
     ],
   },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "With very large text on a phone, the version and what was read stand under the name of the file.",
+    },
+
     {
       version: "0.1.1",
       notes:

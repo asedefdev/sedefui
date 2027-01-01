@@ -35,10 +35,31 @@ function plate(element: HTMLElement | null) {
   })
   choice.observe(group, { subtree: true, attributeFilter: ["data-checked"] })
   const stop = lightOnMove(element)
+  const release = giveWay(group)
   return () => {
     choice.disconnect()
     stop?.()
+    release?.()
   }
+}
+
+/** Where a name would be cut, its padding gives way first: to the least if all names fit then, or else only by some. */
+function giveWay(element: HTMLElement | null) {
+  if (!element?.parentElement) return
+  const isCut = () =>
+    [...element.querySelectorAll("[data-slot=segmented-control-item] > span")].some(
+      (name) => name.scrollWidth > name.clientWidth,
+    )
+  const fit = () => {
+    delete element.dataset.tight
+    if (!isCut()) return
+    element.dataset.tight = "full"
+    if (isCut()) element.dataset.tight = "cut"
+  }
+  fit()
+  const size = new ResizeObserver(fit)
+  for (const one of [element.parentElement, element, element.firstElementChild]) if (one) size.observe(one)
+  return () => size.disconnect()
 }
 
 /**
@@ -117,7 +138,7 @@ function SegmentedControl({ className, children, wrap = false, style, ref, ...pr
     >
       {children}
       {isWrapped ? (
-        <Plate under="[data-checked]" className="rounded-md" />
+        <Plate under="[data-checked]" className="rounded-md shadow-none!" />
       ) : (
         <span
           ref={plate}
@@ -137,7 +158,7 @@ function SegmentedControlItem({ className, children, ...props }: StyledProps<Rad
     <RadioPrimitive.Root
       data-slot="segmented-control-item"
       className={cn(
-        "relative flex h-[calc(var(--control-height)-2*var(--plate-inset))] min-w-0 cursor-default items-center justify-center gap-1.5 rounded-md px-(--control-padding) text-sm font-medium text-muted-foreground transition outline-hidden select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-checked:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none forced-colors:data-checked:outline-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
+        "relative flex h-[calc(var(--control-height)-2*var(--plate-inset))] min-w-0 cursor-default items-center justify-center gap-1.5 rounded-md px-(--control-padding) whitespace-nowrap text-sm font-medium text-muted-foreground transition outline-hidden select-none group-data-[tight=cut]/segmented:px-2 group-data-[tight=full]/segmented:px-1 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-checked:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none forced-colors:data-checked:outline-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-(--icon-size)",
         className,
       )}
       // Its own words are its name, also in a field, whose label names the group.

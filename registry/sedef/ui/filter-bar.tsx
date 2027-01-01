@@ -79,7 +79,7 @@ function Filter({ className, label, value, active, onClear, clearLabel, children
       data-slot="filter"
       data-on={active ? "" : undefined}
       className={cn(
-        "group/filter relative isolate min-w-0 first:col-span-2 last:even:col-span-2 @md/filters:first:col-span-1 @md/filters:last:even:col-span-1",
+        "group/filter relative isolate min-w-0 first:col-span-2 last:even:col-span-2 @max-[13rem]/filters:col-span-2 @md/filters:first:col-span-1 @md/filters:last:even:col-span-1",
         className,
       )}
     >

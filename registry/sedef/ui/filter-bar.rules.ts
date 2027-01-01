@@ -5,7 +5,7 @@ export default defineItem({
   title: "Filter Bar",
   kind: "component",
   group: "Data",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary:
     "The filters of a screen in one row, each at a place of its own. One in force lies on a plate and says what it lets through.",
@@ -129,6 +129,8 @@ export function CustomerFilter({ name, setName }: { name: string; setName: (name
     ],
   },
   changelog: [
+    { version: "0.2.1", notes: "With very large text on a phone, each filter has a row to itself." },
+
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },
   ],

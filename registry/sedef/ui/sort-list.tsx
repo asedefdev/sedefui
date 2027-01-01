@@ -51,7 +51,7 @@ interface SortListProps extends Omit<React.ComponentProps<"div">, "children"> {
   labels: SortListLabels
 }
 
-const row = "h-[calc(var(--row-height)+0.5rem)]"
+const row = "h-[calc(var(--row-height)+0.5rem)] @max-[13rem]/sort:h-[calc(var(--row-height)+1.75rem)]"
 
 /** An order that is made by hand. The numbers stand still and the rows move, so everybody sees which place a row gets. */
 function SortList({
@@ -117,7 +117,7 @@ function SortList({
     setSaid(labels.moved(item.name, number.format(to + 1), of))
   }
   return (
-    <div data-slot="sort-list" className={cn("min-w-0 text-sm", className)} {...props}>
+    <div data-slot="sort-list" className={cn("@container/sort min-w-0 text-sm", className)} {...props}>
       <div className="grid grid-cols-[minmax(2.25rem,auto)_minmax(0,1fr)]">
         <div aria-hidden="true" className="py-(--plate-inset) text-muted-foreground">
           {ids.map((_, index) => (
@@ -158,7 +158,7 @@ function SortList({
                     reorder.start(event, item.id)
                   }}
                   className={cn(
-                    "group/item relative mb-0.5 flex items-center gap-3 bg-plate ps-2 pe-4 shadow-raised transition-shadow duration-200 select-none last:mb-0 data-dragging:z-1 data-dragging:shadow-lifted data-held:z-1 data-held:shadow-lifted motion-reduce:transition-none",
+                    "group/item relative mb-0.5 flex items-center gap-3 @max-[13rem]/sort:flex-wrap @max-[13rem]/sort:content-center @max-[13rem]/sort:gap-y-0.5 bg-plate ps-2 pe-4 shadow-raised transition-shadow duration-200 select-none last:mb-0 data-dragging:z-1 data-dragging:shadow-lifted data-held:z-1 data-held:shadow-lifted motion-reduce:transition-none",
                     disabled ? "ps-4" : "cursor-grab data-dragging:cursor-grabbing",
                     row,
                     plateCorner,
@@ -182,13 +182,18 @@ function SortList({
                       />
                       <span
                         data-grip=""
-                        className="relative -ms-2 -me-3 grid h-full w-9 shrink-0 touch-none place-items-center text-muted-foreground opacity-60 transition-opacity duration-200 group-hover/item:opacity-100 group-data-dragging/item:opacity-100 group-data-held/item:opacity-100 motion-reduce:transition-none"
+                        className="relative -ms-2 -me-3 grid h-full @max-[13rem]/sort:h-auto w-9 shrink-0 touch-none place-items-center text-muted-foreground opacity-60 transition-opacity duration-200 group-hover/item:opacity-100 group-data-dragging/item:opacity-100 group-data-held/item:opacity-100 motion-reduce:transition-none"
                       >
                         <GripIcon className="size-(--icon-size)" />
                       </span>
                     </>
                   )}
-                  <span className="pointer-events-none relative min-w-0 flex-1">
+                  <span
+                    className={cn(
+                      "pointer-events-none relative min-w-0 flex-1",
+                      !disabled && "@max-[13rem]/sort:basis-[calc(100%-2.25rem)]",
+                    )}
+                  >
                     <span className="block truncate font-medium transition-colors duration-300 group-data-out/item:text-muted-foreground motion-reduce:transition-none">
                       {item.name}
                     </span>
@@ -196,7 +201,12 @@ function SortList({
                       <span className="block truncate text-xs text-muted-foreground">{item.note}</span>
                     )}
                   </span>
-                  <RollingNumber className="pointer-events-none relative shrink-0 transition-colors duration-300 group-data-out/item:text-muted-foreground motion-reduce:transition-none">
+                  <RollingNumber
+                    className={cn(
+                      "pointer-events-none relative shrink-0 transition-colors duration-300 group-data-out/item:text-muted-foreground motion-reduce:transition-none @max-[13rem]/sort:basis-full",
+                      !disabled && "@max-[13rem]/sort:ps-7",
+                    )}
+                  >
                     {item.aside}
                   </RollingNumber>
                 </li>

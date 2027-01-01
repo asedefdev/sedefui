@@ -5,7 +5,7 @@ export default defineItem({
   title: "Tree List",
   kind: "component",
   group: "Display",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary:
     "Things inside things, each with the amount of all that is in it. Choosing one narrows the rest of the screen to it.",
@@ -113,6 +113,8 @@ export function RevenueByPlace({ places }: { places: TreeListItem[] }) {
     ],
   },
   changelog: [
+    { version: "0.2.1", notes: "With very large text on a phone, the bars step aside, and the names have their room." },
+
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },
   ],

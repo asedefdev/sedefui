@@ -230,13 +230,13 @@ function FileList({
                     add(one.id, given)
                   }}
                   className={cn(
-                    "nacre-wait relative flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors duration-200 data-over:bg-foreground/8 motion-reduce:transition-none",
+                    "nacre-wait relative flex w-full items-center gap-3 @max-[13rem]:flex-wrap @max-[13rem]:gap-y-0.5 px-3 py-2.5 text-start transition-colors duration-200 data-over:bg-foreground/8 motion-reduce:transition-none",
                     pressRow,
                     plateCorner,
                   )}
                 >
                   <Page file={one} />
-                  <span className="min-w-0 flex-1">
+                  <span className="min-w-0 flex-1 @max-[13rem]:basis-[calc(100%-2.5rem)]">
                     {/* A name keeps its own direction, so that the ending stays behind it. */}
                     <span className="flex">
                       <span dir="auto" title={one.name} className="flex min-w-0 font-medium">
@@ -248,7 +248,7 @@ function FileList({
                       {isOver && now ? labels.drop?.(now.number + 1) : now && `${now.by}, ${now.when}`}
                     </RollingNumber>
                   </span>
-                  <span className="shrink-0 text-end text-xs text-muted-foreground">
+                  <span className="shrink-0 text-end text-xs text-muted-foreground @max-[13rem]:flex @max-[13rem]:basis-full @max-[13rem]:flex-wrap @max-[13rem]:gap-x-2 @max-[13rem]:ps-10">
                     <RollingNumber className="block">{now && labels.version(now.number)}</RollingNumber>
                     <RollingNumber className="block">{labels.read(one.read?.length ?? 0)}</RollingNumber>
                   </span>

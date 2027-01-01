@@ -166,12 +166,12 @@ function TrendTable({
                     tabIndex={isOn ? 0 : -1}
                     onClick={() => choose(one.id)}
                     className={cn(
-                      "grid h-(--row-height) w-full grid-cols-[minmax(0,1fr)_auto_3.5rem] items-center gap-3 px-3 text-start @md/trends:grid-cols-[minmax(0,1fr)_auto_4.5rem_3.5rem]",
+                      "grid h-(--row-height) w-full @max-[13rem]/trends:h-auto @max-[13rem]/trends:min-h-(--row-height) @max-[13rem]/trends:grid-cols-[minmax(0,1fr)_auto] @max-[13rem]/trends:gap-y-1 @max-[13rem]/trends:py-2 grid-cols-[minmax(0,1fr)_auto_3.5rem] items-center gap-3 px-3 text-start @md/trends:grid-cols-[minmax(0,1fr)_auto_4.5rem_3.5rem]",
                       pressRow,
                       plateCorner,
                     )}
                   >
-                    <span className="truncate">{one.name}</span>
+                    <span className="truncate @max-[13rem]/trends:col-span-full">{one.name}</span>
                     <TrendCell
                       data-cell={one.id}
                       values={one.values}
@@ -197,7 +197,7 @@ function TrendTable({
               pending && "opacity-45",
             )}
           >
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex items-end justify-between gap-4 @max-[13rem]/trends:flex-col @max-[13rem]/trends:items-start @max-[13rem]/trends:gap-1">
               <p className="min-w-0">
                 <RollingNumber className="block truncate font-medium">{row.name}</RollingNumber>
                 <RollingNumber className="block truncate text-muted-foreground">{steps[place]}</RollingNumber>

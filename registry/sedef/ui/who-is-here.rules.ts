@@ -5,7 +5,7 @@ export default defineItem({
   title: "Who Is Here",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Who else has this record open, and what they are changing right now. Whoever moves to another field goes there before your eyes.",
@@ -116,5 +116,11 @@ export function Supplier({ people }: { people: PersonHere[] }) {
   registryDependencies: ["avatar", "theme"],
   lib: ["pull"],
   screen: { unavailable: "Only the server knows who has it open. An agent must not say so." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "Where only a few letters of the words would fit beside the faces, only the faces are shown.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

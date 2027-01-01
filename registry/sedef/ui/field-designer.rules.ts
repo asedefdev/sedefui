@@ -5,7 +5,7 @@ export default defineItem({
   title: "Field Designer",
   kind: "component",
   group: "Build",
-  version: "0.1.2",
+  version: "0.1.3",
   tier: "pro",
   summary:
     "A new field, tried on the records that are already there. What does not fit is counted before anything changes.",
@@ -110,6 +110,11 @@ export function DeliveryDate(props: FieldDesignerProps) {
   lib: ["names", "plate", "read-values", "time"],
   screen: { unavailable: "It changes every record. An agent may propose the field, and a person adds it." },
   changelog: [
+    {
+      version: "0.1.3",
+      notes: "With very large text on a phone, the two counts stand below each other instead of being cut.",
+    },
+
     { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.1",

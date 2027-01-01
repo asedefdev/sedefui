@@ -219,7 +219,7 @@ function DataTree({
         onKeyDown={press}
         style={{ height: `calc(var(--line) * ${tall} + 2 * var(--plate-inset))` }}
         className={cn(
-          "relative isolate min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl bg-bed py-(--plate-inset) outline-hidden transition-shadow duration-200 motion-reduce:transition-none [--line:var(--control-height-sm)] [--step:0.5rem] @lg/data:[--step:1.125rem] focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:[--line:2.5rem]",
+          "relative isolate min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl bg-bed py-(--plate-inset) outline-hidden transition-shadow duration-200 motion-reduce:transition-none [--line:var(--control-height-sm)] [--step:0.5rem] @lg/data:[--step:1.125rem] focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:[--line:2.5rem] @max-[13rem]/data:[--line:3.25rem] @max-[13rem]/data:pointer-coarse:[--line:3.25rem]",
           moves,
         )}
       >
@@ -274,17 +274,23 @@ function DataTree({
                   choose(one.id)
                   if (one.isOpen !== undefined) fold(one, !one.isOpen)
                 }}
-                style={{ top: place * list.high }}
+                style={
+                  {
+                    top: place * list.high,
+                    "--in": `calc(0.5rem + var(--step) * ${Math.min(one.level - 1, 10)})`,
+                  } as React.CSSProperties
+                }
                 className={cn(
                   "absolute inset-x-(--plate-inset) grid cursor-default grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-x-3 rounded-[max(0px,calc(var(--radius)*1.5-var(--plate-inset)))] pe-3 transition-[top,opacity,background-color] duration-220 ease-out select-none motion-reduce:transition-none hover:bg-foreground/4 aria-selected:hover:bg-transparent starting:opacity-0 @xl/data:grid-cols-[minmax(0,2fr)_minmax(0,4fr)]",
+                  // With very large text, what it holds stands under its name.
+                  one.isOpen
+                    ? "@max-[13rem]/data:grid-cols-[minmax(0,1fr)_auto]"
+                    : "@max-[13rem]/data:content-center @max-[13rem]/data:grid-cols-[minmax(0,1fr)]",
                   line,
                   moves,
                 )}
               >
-                <span
-                  style={{ paddingInlineStart: `calc(0.5rem + var(--step) * ${Math.min(one.level - 1, 10)})` }}
-                  className="flex min-w-0 items-center gap-1"
-                >
+                <span className="flex min-w-0 items-center gap-1 ps-(--in)">
                   <span aria-hidden="true" className="grid size-4 shrink-0 place-items-center text-muted-foreground">
                     {inside && (
                       <ChevronRightIcon
@@ -308,7 +314,12 @@ function DataTree({
                     {String(one.key)}
                   </Found>
                 </span>
-                <span className="flex min-w-0 items-baseline gap-x-2">
+                <span
+                  className={cn(
+                    "flex min-w-0 items-baseline gap-x-2",
+                    !one.isOpen && "@max-[13rem]/data:ps-[calc(var(--in)+1.25rem)]",
+                  )}
+                >
                   {one.state === "changed" && (
                     <del className="max-w-1/2 truncate text-muted-foreground decoration-foreground/35">
                       {holds(one.before) ? count(one.before) : write(one.before)}
@@ -324,7 +335,7 @@ function DataTree({
                       (inside || hollow || one.value === null || isGone) && "text-muted-foreground",
                       isGone && !inside && "line-through decoration-foreground/35",
                       one.state === "changed" && "font-medium",
-                      one.isOpen && "opacity-0",
+                      one.isOpen && "opacity-0 @max-[13rem]/data:hidden",
                     )}
                   >
                     {said}

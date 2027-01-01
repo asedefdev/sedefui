@@ -22,7 +22,7 @@ const row = 44
 /** Scroll, and the bar says the month. The amber marks on it go to the disputed payments. */
 export function ScrollAreaExample() {
   return (
-    <div className="w-full max-w-xl rounded-3xl bg-card p-(--space-inset) shadow-raised">
+    <div className="@container w-full max-w-xl rounded-3xl bg-card p-(--space-inset) shadow-raised">
       <ScrollArea
         label="Payments"
         className="h-80 rounded-2xl bg-bed"
@@ -36,10 +36,12 @@ export function ScrollAreaExample() {
         <ul className="ps-4 pe-8 text-sm">
           {payments.map((one) => (
             <li key={one.id} className="flex h-11 items-center gap-3">
-              <RollingNumber className="w-14 shrink-0 text-muted-foreground">{dayOf.format(one.date)}</RollingNumber>
+              <RollingNumber className="w-14 shrink-0 text-muted-foreground @max-[13rem]:hidden">
+                {dayOf.format(one.date)}
+              </RollingNumber>
               <span className="min-w-0 flex-1 truncate">{one.supplier}</span>
               {one.isDisputed && (
-                <Badge variant="warning" bare className="text-xs">
+                <Badge variant="warning" bare className="text-xs @max-[13rem]:hidden">
                   Disputed
                 </Badge>
               )}

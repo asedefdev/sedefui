@@ -88,7 +88,7 @@ function Face({ one, isSmall }: { one: Pickable; isSmall?: boolean }) {
 }
 
 /** How tall a row is, as CSS. */
-const height = "(var(--row-height) + 0.5rem)"
+const height = "var(--one)"
 /** Rows that are drawn above and below those that are seen. */
 const spare = 6
 
@@ -157,7 +157,11 @@ function PeoplePicker({
     if (query) type("")
   }
   return (
-    <div data-slot="people-picker" className={cn("flex min-w-0 flex-col gap-2 text-sm", className)} {...props}>
+    <div
+      data-slot="people-picker"
+      className={cn("@container/people flex min-w-0 flex-col gap-2 text-sm", className)}
+      {...props}
+    >
       <div className="flex items-baseline justify-between gap-3">
         <label htmlFor={`${id}-input`} className="min-w-0 font-medium text-pretty">
           {label}
@@ -237,8 +241,9 @@ function PeoplePicker({
         aria-busy={loading || undefined}
         tabIndex={-1}
         onScroll={() => setFirst(Math.floor(box.current!.scrollTop / rowHeight()))}
+        // With very large text, how far somebody may sign stands under the name.
         style={{ height: `calc(6 * ${height})` }}
-        className="relative -mx-3 overflow-y-auto outline-hidden"
+        className="relative -mx-3 overflow-y-auto outline-hidden [--one:calc(var(--row-height)+0.5rem)] @max-[13rem]/people:[--one:calc(var(--row-height)+2.5rem)]"
       >
         <div
           role="presentation"
@@ -264,7 +269,7 @@ function PeoplePicker({
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => choose(one)}
                 style={{ height: `calc(${height})`, top: `calc(${from + place} * ${height})` }}
-                className="absolute inset-x-0 flex cursor-default items-center gap-3 px-3 select-none"
+                className="absolute inset-x-0 flex cursor-default items-center gap-3 @max-[13rem]/people:flex-wrap @max-[13rem]/people:content-center @max-[13rem]/people:gap-y-0.5 px-3 select-none"
               >
                 <span
                   className={cn(
@@ -274,7 +279,7 @@ function PeoplePicker({
                 >
                   <Face one={one} />
                 </span>
-                <span className="min-w-0 flex-1 leading-tight">
+                <span className="min-w-0 flex-1 leading-tight @max-[13rem]/people:basis-[calc(100%-4.25rem)]">
                   <span
                     className={cn(
                       "block truncate font-medium transition-colors duration-200 motion-reduce:transition-none",
@@ -285,7 +290,7 @@ function PeoplePicker({
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">{one.note}</span>
                 </span>
-                <span className="grid max-w-1/2 shrink-0 items-center justify-items-end text-end text-xs *:col-start-1 *:row-start-1">
+                <span className="grid max-w-1/2 shrink-0 items-center justify-items-end text-end text-xs @max-[13rem]/people:max-w-full @max-[13rem]/people:basis-full @max-[13rem]/people:justify-items-start @max-[13rem]/people:ps-17 @max-[13rem]/people:text-start *:col-start-1 *:row-start-1">
                   {one.blocked ? (
                     <>
                       <span
