@@ -1,8 +1,8 @@
 # Security
 
-Please do not open an issue for a security problem. Report it privately with **Report a vulnerability** on the Security tab of this repository. Say what can happen, in which version, and how to see it.
+Please do not open an issue for a security problem. Report it privately with **Report a vulnerability** on the Security tab of this repository. Say what can happen, in which version, and how to see it. If you have no account on GitHub, write to hi@sedef.dev. [sedefui.dev/security](https://sedefui.dev/security) says what happens next and what you may try.
 
-We answer every report. Once there is a fix, it is published together with a note about the problem, which names you if you like.
+We answer within 5 working days. Once there is a fix, it is published together with a note about the problem, which names you if you like.
 
 ## What counts
 
