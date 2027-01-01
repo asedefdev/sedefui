@@ -5,7 +5,7 @@ export default defineItem({
   title: "Due List",
   kind: "component",
   group: "Process",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary: "What is late, what is for today and what is still coming, in one stream. A job is pulled to its new day.",
   keywords: [
@@ -100,6 +100,10 @@ export function MyDay({ jobs }: { jobs: string[] }) {
   lib: ["pull"],
   screen: { unavailable: "What is moved or done has to be written down by the app." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "A row stays on the screen when text is much larger. What is late gets shorter together with the name.",
+    },
     {
       version: "0.1.1",
       notes: "A day that is exactly full no longer counts as too full when the hours are parts of an hour.",

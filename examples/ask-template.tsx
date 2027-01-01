@@ -53,7 +53,7 @@ export function AskTemplateExample() {
   const [isMaking, setIsMaking] = React.useState(false)
   return (
     <div className="w-full max-w-2xl rounded-3xl bg-card p-(--space-inset) shadow-raised">
-      <div className="mb-2 flex min-h-(--control-height) items-center justify-between gap-4">
+      <div className="mb-2 flex min-h-(--control-height) flex-wrap items-center justify-between gap-4">
         <p className="font-medium">{isMaking ? "From what you wrote on Monday" : "Every month"}</p>
         <Button variant="ghost" size="sm" onClick={() => setIsMaking(!isMaking)}>
           {isMaking ? "Back" : "Make one of my own"}

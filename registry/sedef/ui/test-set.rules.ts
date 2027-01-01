@@ -5,7 +5,7 @@ export default defineItem({
   title: "Test Set",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Examples with a known answer, run again after every change of the agent. What broke stands first, and what stayed as it was is one line.",
@@ -124,5 +124,8 @@ export function SupplierAnswers(props: {
   registryDependencies: ["button", "rolling-number", "theme", "unfold"],
   lib: ["draw", "plate", "pull", "rove", "suggest", "test-runs", "use-once", "use-size", "words"],
   screen: { unavailable: "The results come from real runs of an agent, and an agent must not judge itself." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

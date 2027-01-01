@@ -140,6 +140,42 @@ test("its height follows the three densities", async () => {
     await expect.poll(height).toBe(size)
   }
 })
+test("words that are wider than their place go on in a second line, and the button grows with them", async () => {
+  const screen = await render(
+    <div style={{ width: 160 }} className="flex">
+      <Button>Hand over thirty-seven records</Button>
+      <Button size="icon" aria-label="Close" className="-me-4" />
+    </div>,
+  )
+  const sizes = () =>
+    screen
+      .getByRole("button")
+      .elements()
+      .map((one) => one.getBoundingClientRect())
+      .map(({ width, height }) => [width, height])
+  // The density of the test before may still be on its way back.
+  await expect.poll(sizes).toEqual([
+    [expect.any(Number), 56],
+    [36, 36],
+  ])
+  expect(sizes()[0]![0]).toBeLessThanOrEqual(160)
+})
+test("an icon without words makes it as tall as words do", async () => {
+  const screen = await render(
+    <>
+      <Button>Enter</Button>
+      <Button aria-label="Left">
+        <svg viewBox="0 0 16 16" />
+      </Button>
+    </>,
+  )
+  const heights = () =>
+    screen
+      .getByRole("button")
+      .elements()
+      .map((one) => one.getBoundingClientRect().height)
+  await expect.poll(heights).toEqual([36, 36])
+})
 test("controls are capsules: the corner is half the height in every density", async () => {
   const screen = await render(<Button>Save</Button>)
   const corner = () => getComputedStyle(screen.getByRole("button").element()).borderRadius

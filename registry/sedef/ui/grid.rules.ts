@@ -5,7 +5,7 @@ export default defineItem({
   title: "Grid",
   kind: "component",
   group: "Data",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "Any number of rows to work in. What is chosen is one plate: it is pulled larger, and its corner fills. What an agent wrote stands apart until a person has looked.",
@@ -121,6 +121,10 @@ export function InvoiceGrid({ save, ...props }: GridProps & { save: () => void }
     unavailable: "An agent does not draw it. It writes into the cells of one that is open, and leaves a note for each.",
   },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
     {
       version: "0.1.1",
       notes:

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Rules",
   kind: "component",
   group: "Process",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary: "A rule is a sentence. Before it is turned on, it is tried on what really came in.",
   keywords: [
@@ -116,6 +116,7 @@ export function InvoiceRule({ setAbove }: { setAbove: (above: number) => void })
   lib: ["choice", "day-range", "rove", "time"],
   screen: { unavailable: "A rule works on its own from then on, so a person sets it up in the app." },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.1",
       notes:

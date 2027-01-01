@@ -79,7 +79,7 @@ export function SidebarExample() {
   const [page, setPage] = React.useState("today")
   const [isNarrow, setNarrow] = React.useState(false)
   return (
-    <div className="flex h-136 w-60">
+    <div className="flex h-136 w-60 max-w-full">
       <Menu page={page} onPageChange={setPage} narrow={isNarrow} onNarrowChange={setNarrow} />
     </div>
   )

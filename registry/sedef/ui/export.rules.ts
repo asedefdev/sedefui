@@ -5,7 +5,7 @@ export default defineItem({
   title: "Export",
   kind: "component",
   group: "Data",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary: "Says what leaves the house before it does: how many rows, which columns, and what in them is private.",
   keywords: [
@@ -104,6 +104,7 @@ export function InvoicesOut({ mail, print, ...props }: ExportProps & { mail: () 
     unavailable: "Only a person decides what leaves the house. An agent can open the screen where that is done.",
   },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.1",
       notes: "What stands in it for screen readers only no longer makes the area around it scroll as well.",

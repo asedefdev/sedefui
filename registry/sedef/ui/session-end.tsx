@@ -173,7 +173,7 @@ function SessionEnd({
           <Button
             pending={isKeeping && !isOver}
             onClick={() => void run(async () => onKeep())}
-            className="ms-auto min-w-28"
+            className="ms-auto min-w-[min(7rem,60vw)]"
           >
             {labels.stay}
           </Button>

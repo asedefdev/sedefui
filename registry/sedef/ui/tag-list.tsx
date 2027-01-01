@@ -145,7 +145,7 @@ function TagList({ label, tags, value, onValueChange, onCreate, labels, disabled
                       ? `${labels.more(hidden.length)}: ${hidden.map(({ name }) => name).join(", ")}`
                       : undefined
                   }
-                  className="h-(--control-height-xs) shrink-0 gap-1.5 px-2.5 text-xs"
+                  className="gap-1.5 px-2.5 text-xs whitespace-nowrap [--height:var(--control-height-xs)]"
                 />
               }
             >

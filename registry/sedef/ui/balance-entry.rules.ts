@@ -5,7 +5,7 @@ export default defineItem({
   title: "Balance Entry",
   kind: "component",
   group: "Data",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "A journal entry with two sides that have to be the same. The difference hangs between them, and it can only be saved when it is zero.",
@@ -109,6 +109,10 @@ export function InvoiceEntry({ accounts, start, suggestion, labels, save }: Prop
   lib: ["entry", "masks", "money", "next-id", "plate", "typed-value"],
   screen: { unavailable: "A person books the entry. An agent may propose the line that is missing." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "The amount leaves room for the account and the button beside it when text is much larger.",
+    },
     { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
     { version: "0.1.0", notes: "First version." },
   ],

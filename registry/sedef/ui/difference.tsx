@@ -171,7 +171,7 @@ function Difference({ label, before, after, defaultView = "beside", labels, clas
           <SegmentedControlItem value="beside">{labels.beside}</SegmentedControlItem>
           <SegmentedControlItem value="stacked">{labels.stacked}</SegmentedControlItem>
         </SegmentedControl>
-        <span className="flex min-h-(--control-height) flex-1 items-center justify-end gap-1">
+        <span className="flex min-h-(--control-height) flex-1 flex-wrap items-center justify-end gap-1">
           <RollingNumber role="status" className="me-2 text-muted-foreground @max-xl:me-auto @max-xl:ps-3">
             {changes ? labels.change(at + 1, changes) : labels.none}
           </RollingNumber>

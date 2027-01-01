@@ -882,10 +882,10 @@ function DecisionActions({
       className={cn(
         "mt-(--space-section)! flex flex-wrap self-center rounded-[calc(var(--radius)+var(--plate-inset))] group-data-[state=failed]/decision:mt-3! *:grow",
         // Words that need more than the whole row go on in a second line. Until then a button is as wide as they are.
-        "*:h-auto *:max-w-full *:min-w-fit *:py-0.5 *:wrap-break-word *:whitespace-normal",
+        "*:min-w-fit *:wrap-break-word",
         large
-          ? "gap-(--space-item) *:min-h-[calc(var(--control-height)+0.75rem)]"
-          : cn("*:min-h-(--control-height)", onDecline && "bg-bed p-(--plate-inset)"),
+          ? "gap-(--space-item) *:[--height:calc(var(--control-height)+0.75rem)]"
+          : cn("*:[--height:var(--control-height)]", onDecline && "bg-bed p-(--plate-inset)"),
         last,
         className,
       )}

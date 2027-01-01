@@ -5,7 +5,7 @@ export default defineItem({
   title: "Decision Card",
   kind: "component",
   group: "Agent",
-  version: "0.5.3",
+  version: "0.5.4",
   tier: "free",
   summary:
     "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
@@ -322,6 +322,7 @@ export function Reminders({ send }: { send: () => void }) {
     ],
   },
   changelog: [
+    { version: "0.5.4", notes: "A button with long words goes on in a second line the way every button does now." },
     {
       version: "0.5.3",
       notes:

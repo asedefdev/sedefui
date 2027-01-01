@@ -656,7 +656,7 @@ function CodeView({
               </span>
             </Button>
           )}
-          <CopyButton text={text} labels={labels} className="min-w-32">
+          <CopyButton text={text} labels={labels} className="min-w-[min(8rem,60vw)]">
             <RollingNumber>{labels.copy(from ? to - from + 1 : 0)}</RollingNumber>
           </CopyButton>
         </span>

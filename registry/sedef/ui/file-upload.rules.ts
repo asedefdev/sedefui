@@ -5,7 +5,7 @@ export default defineItem({
   title: "File Upload",
   kind: "component",
   group: "Input",
-  version: "0.3.0",
+  version: "0.3.1",
   tier: "free",
   summary: "Takes files by choosing or dropping, sorts out those that do not fit, and shows how each one is doing.",
   keywords: [
@@ -141,6 +141,10 @@ export function Portrait({ initials, onChange }: { initials: string; onChange: (
   lib: ["files"],
   screen: { unavailable: "Files come from the user's device, so the app itself asks for them." },
   changelog: [
+    {
+      version: "0.3.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
     {
       version: "0.3.0",
       notes:

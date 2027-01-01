@@ -194,7 +194,7 @@ function PaginationTrack({ className, page, total, onPageChange, locale, ...prop
       aria-valuenow={shown}
       aria-valuetext={`${write(shown)} / ${write(last)}`}
       className={cn(
-        "relative isolate min-w-40 flex-1 cursor-ew-resize touch-pan-y rounded-[calc(var(--radius)+var(--plate-inset))] bg-bed p-(--plate-inset) transition outline-hidden select-none hover:bg-bed-hover focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+        "relative isolate min-w-[min(10rem,35vw)] flex-1 cursor-ew-resize touch-pan-y rounded-[calc(var(--radius)+var(--plate-inset))] bg-bed p-(--plate-inset) transition outline-hidden select-none hover:bg-bed-hover focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
         className,
       )}
       onKeyDown={(event) => {

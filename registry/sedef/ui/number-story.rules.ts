@@ -5,7 +5,7 @@ export default defineItem({
   title: "Number Story",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Why a number is what it is. The sum, the words and the place each of them comes from stand together, and pressing any of them shows its source.",
@@ -146,5 +146,8 @@ export function Margin(props: NumberStoryProps) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

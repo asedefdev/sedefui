@@ -111,7 +111,7 @@ function Setting({
         disabled={disabled}
         data-slot="setting"
         className={cn(
-          "relative grid min-h-[calc(var(--row-height)+0.5rem)] grid-cols-[minmax(min-content,1fr)_auto] items-center gap-x-(--space-stack) gap-y-0.5 py-(--space-item)",
+          "relative grid min-h-[calc(var(--row-height)+0.5rem)] grid-cols-[minmax(min-content,1fr)_auto] items-center gap-x-(--space-stack) @max-[13rem]/settings:grid-cols-1 gap-y-0.5 py-(--space-item)",
           origin !== undefined && "@xl/settings:grid-cols-[minmax(0,1fr)_minmax(0,11rem)_10rem]",
           className,
         )}
@@ -173,7 +173,7 @@ function Setting({
         {origin !== undefined && (
           <div
             className={cn(
-              "relative flex min-w-0 @max-xl/settings:col-span-2 @max-xl/settings:row-start-2 @xl/settings:justify-end",
+              "relative flex min-w-0 @max-xl/settings:col-span-2 @max-xl/settings:row-start-2 @max-[13rem]/settings:col-span-1 @max-[13rem]/settings:row-start-3 @xl/settings:justify-end",
               // Under the title, also when an icon stands before it.
               media === undefined
                 ? "@max-xl/settings:-ms-2.5"
@@ -186,7 +186,7 @@ function Setting({
         {(children !== undefined || value !== undefined || isPressed) && (
           <div
             className={cn(
-              "relative col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1.5 text-end *:data-[slot=select-trigger]:w-36 *:data-[slot=select-trigger]:max-w-full @xl/settings:*:data-[slot=select-trigger]:w-40",
+              "relative col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1.5 text-end @max-[13rem]/settings:col-start-1 @max-[13rem]/settings:row-start-2 @max-[13rem]/settings:justify-start @max-[13rem]/settings:text-start *:data-[slot=select-trigger]:w-[min(9rem,50cqw)] *:data-[slot=select-trigger]:max-w-full @xl/settings:*:data-[slot=select-trigger]:w-40",
               origin !== undefined && "@xl/settings:col-start-3",
               isPressed && children === undefined && "pointer-events-none text-muted-foreground",
               disabled && isPressed && "opacity-50",

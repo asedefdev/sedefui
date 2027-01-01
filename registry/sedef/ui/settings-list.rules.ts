@@ -5,7 +5,7 @@ export default defineItem({
   title: "Settings List",
   kind: "component",
   group: "Input",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary: "Settings in sections: a control, a value or a link at the end of each row, and who decided it.",
   keywords: [
@@ -131,6 +131,11 @@ export function MailSettings({ time, setTime }: { time: string; setTime: (time: 
   registryDependencies: ["button", "popover", "rolling-number", "theme"],
   screen: { unavailable: "Settings belong to the person and the app. An agent asks for a change in a Decision Card." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes:
+        "Where there is hardly any room, such as on a phone with much larger text, the value stands under the title.",
+    },
     {
       version: "0.1.1",
       notes:

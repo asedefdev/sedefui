@@ -198,7 +198,7 @@ function SectionedForm({
       className={cn("@container/form flex h-108 min-w-0 flex-col text-sm", className)}
       {...props}
     >
-      <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-(--space-section) @2xl/form:grid-cols-[12rem_minmax(0,1fr)] @2xl/form:grid-rows-[minmax(0,1fr)]">
+      <div className="grid grid-cols-1 min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-(--space-section) @2xl/form:grid-cols-[12rem_minmax(0,1fr)] @2xl/form:grid-rows-[minmax(0,1fr)]">
         <nav
           aria-label={labels.sections}
           className="relative isolate -ms-3 flex min-w-0 gap-0.5 self-start overflow-x-auto [scrollbar-width:none] @max-2xl/form:-me-3 @2xl/form:max-h-full @2xl/form:flex-col @2xl/form:overflow-y-auto"
@@ -294,7 +294,12 @@ function SectionedForm({
           >
             {labels.next}
           </Button>
-          <Button type="submit" className="min-w-32" pending={state === "saving"} disabled={state === "saved"}>
+          <Button
+            type="submit"
+            className="min-w-[min(8rem,60vw)]"
+            pending={state === "saving"}
+            disabled={state === "saved"}
+          >
             <RollingNumber>{state === "saved" ? (labels.saved ?? labels.save) : labels.save}</RollingNumber>
           </Button>
         </span>

@@ -671,7 +671,7 @@ function TableFoot({
         <div
           inert={isChoosing}
           data-hidden={isChoosing ? "" : undefined}
-          className="col-start-1 row-start-1 flex min-h-[calc(var(--control-height)+0.75rem)] min-w-0 items-center justify-between gap-4 px-(--control-padding) transition duration-200 data-hidden:translate-y-1 data-hidden:opacity-0 motion-reduce:transition-none"
+          className="col-start-1 row-start-1 flex min-h-[calc(var(--control-height)+0.75rem)] min-w-0 flex-wrap items-center justify-between gap-x-4 px-(--control-padding) transition duration-200 data-hidden:translate-y-1 data-hidden:opacity-0 motion-reduce:transition-none"
         >
           <p ref={smoothText} className="shrink-0 whitespace-nowrap tabular-nums">
             {rows > 0 && labels.range(number.format(from), number.format(from + rows - 1), number.format(count))}
@@ -687,7 +687,7 @@ function TableFoot({
                 if (size) onPageSizeChange(size)
               }}
             >
-              <SelectTrigger aria-labelledby={`${id}-size`} className="w-auto shrink-0 tabular-nums">
+              <SelectTrigger aria-labelledby={`${id}-size`} className="w-auto max-w-full shrink-0 tabular-nums">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent align="end">
@@ -819,7 +819,7 @@ function DataTableSelectionBar({ className, children, ...props }: React.Componen
               <Button
                 variant="link"
                 size="sm"
-                className="h-auto min-h-0 justify-start overflow-hidden px-0 text-xs text-brand-text"
+                className="h-auto min-h-0 justify-start overflow-hidden p-0 text-xs text-brand-text"
                 onClick={selectAll}
               >
                 <RollingNumber>{labels.selectAll(number.format(total))}</RollingNumber>

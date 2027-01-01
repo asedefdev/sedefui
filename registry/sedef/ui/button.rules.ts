@@ -5,7 +5,7 @@ export default defineItem({
   title: "Button",
   kind: "component",
   group: "Input",
-  version: "0.2.3",
+  version: "0.3.0",
   tier: "free",
   summary: "Starts an action: save, send, delete, open.",
   keywords: ["cta", "submit", "action", "icon button"],
@@ -163,6 +163,11 @@ export function DeleteButton({ remove }: { remove: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.3.0",
+      notes:
+        "Words that are wider than their place go on in a second line, and the button grows with them, so nothing reaches past the edge of a phone when text is much larger. With one line it looks as before. To set the height yourself, `--height` is the height with one line. `whitespace-nowrap` keeps the words on one line.",
+    },
     {
       version: "0.2.3",
       notes:

@@ -124,7 +124,7 @@ interface FieldOriginActionsProps {
   onRevert: () => void
 }
 
-const small = "h-(--control-height-xs) gap-1 rounded-md px-2 text-xs"
+const small = "[--height:var(--control-height-xs)] gap-1 rounded-md px-2 text-xs"
 
 /** They keep their place when they are no longer needed, so the form does not move. */
 function FieldOriginActions({ className, acceptLabel, revertLabel, onAccept, onRevert }: FieldOriginActionsProps) {
@@ -138,7 +138,7 @@ function FieldOriginActions({ className, acceptLabel, revertLabel, onAccept, onR
       data-slot="field-origin-actions"
       inert={state !== "suggested"}
       className={cn(
-        "-me-1 flex shrink-0 basis-auto! gap-0.5 transition-opacity duration-200 inert:opacity-0 motion-reduce:transition-none",
+        "-me-1 flex max-w-full shrink-0 basis-auto! flex-wrap gap-0.5 transition-opacity duration-200 inert:opacity-0 motion-reduce:transition-none",
         className,
       )}
     >
@@ -186,7 +186,7 @@ function FieldOriginLater({
       {...props}
     >
       <p className="min-w-0 flex-1 basis-32 py-0.5 wrap-anywhere">{children}</p>
-      <div className="flex shrink-0 gap-0.5">
+      <div className="flex max-w-full shrink-0 flex-wrap gap-0.5">
         <Button variant="ghost" size="sm" className={small} onClick={then(onTake)}>
           {takeLabel}
         </Button>

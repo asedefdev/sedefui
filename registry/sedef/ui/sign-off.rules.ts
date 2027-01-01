@@ -5,7 +5,7 @@ export default defineItem({
   title: "Sign Off",
   kind: "component",
   group: "Process",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Two people sign the same thing. The second one sees what the first one saw, and nobody can sign what has changed in between.",
@@ -106,5 +106,8 @@ export function PaymentRelease({ release }: { release: () => void }) {
   dependencies: ["cn"],
   registryDependencies: ["button", "rolling-number", "theme"],
   screen: { unavailable: "A signature is given by a person, on a page that the app has made for it." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

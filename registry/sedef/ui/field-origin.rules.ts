@@ -5,7 +5,7 @@ export default defineItem({
   title: "Field Origin",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Shows which fields an agent filled in and from where, and never lets an agent overwrite what a person typed.",
@@ -144,5 +144,11 @@ export function Term() {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

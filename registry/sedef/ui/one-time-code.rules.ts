@@ -5,7 +5,7 @@ export default defineItem({
   title: "One-Time Code",
   kind: "component",
   group: "Input",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary:
     "A code from a phone or a mail. It is checked when it is complete, and it says how many tries are left and when another code can be sent.",
@@ -121,6 +121,7 @@ export function SecondStep({ check }: { check: (code: string) => Promise<boolean
   lib: ["plate", "use-now"],
   screen: { unavailable: "An agent never asks for a code that was sent to a person." },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.1",
       notes:

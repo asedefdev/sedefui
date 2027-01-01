@@ -5,7 +5,7 @@ export default defineItem({
   title: "Audit Trail",
   kind: "component",
   group: "Trust",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What happened, by whom, why, and which agent carried it out. The plate lies over the days that are looked at, and what is let through is exactly what is handed over.",
@@ -114,5 +114,8 @@ export function Trail(props: AuditTrailProps) {
     unavailable:
       "What happened comes from the records of the app. An agent must not choose what an auditor sees, least of all about itself.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

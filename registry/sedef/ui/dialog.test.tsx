@@ -211,6 +211,10 @@ test("its actions share the width, and each gets a line when they do not fit", a
   await screen.rerender(answers("Go on without saving anything"))
   expect(boxes()[1]!.top).toBeGreaterThanOrEqual(boxes()[0]!.bottom)
   expect(boxes()[1]!.right).toBeLessThanOrEqual(320)
+  expect(boxes()[0]!.height).toBeCloseTo(boxes()[1]!.height, 0)
+  await screen.rerender(answers("Go on without saving anything that you have written here today"))
+  expect(boxes()[0]!.height).toBeGreaterThan(boxes()[1]!.height)
+  expect(boxes()[0]!.right).toBeLessThanOrEqual(320)
 })
 test("lets the keyboard reach and scroll long text", async () => {
   await page.viewport(375, 667)

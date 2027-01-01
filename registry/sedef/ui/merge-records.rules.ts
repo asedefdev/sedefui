@@ -5,7 +5,7 @@ export default defineItem({
   title: "Merge Records",
   kind: "component",
   group: "Data",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "Records that are the same thing. Only where they differ is there something to choose, and what comes out stands beside it.",
@@ -101,6 +101,7 @@ export function SameSupplier({ skip, next, ...props }: MergeRecordsProps & { ski
     unavailable: "A person decides which records are one. An agent names the pairs, and opens the screen for them.",
   },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.1",
       notes:

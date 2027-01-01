@@ -5,7 +5,7 @@ export default defineItem({
   title: "Document Check",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "A document beside the values that an agent has read in it. Whoever chooses a value is taken to its place on the page, confirms it, corrects it, or shows another place.",
@@ -115,5 +115,11 @@ export function Invoice({ pages, fields, labels }: { pages: DocumentPage[]; fiel
     unavailable:
       "It shows a document of the app. An agent hands over the values it has read with their places, and a person confirms them.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

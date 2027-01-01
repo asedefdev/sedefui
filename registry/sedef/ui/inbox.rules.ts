@@ -5,7 +5,7 @@ export default defineItem({
   title: "Inbox",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What happened, in the order of what it asks of you. What waits for an answer comes first and is answered on the spot, and everything else is read or put off with a pull.",
@@ -111,5 +111,12 @@ export function Notifications({ events, labels, act }: { events: InboxItem[]; la
     unavailable:
       "It belongs to one person and gathers everything that waits for them. An agent sends its question to the app, which shows it there.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "Where there is hardly any room, such as on a phone with much larger text, the tools of a row stand under its words.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

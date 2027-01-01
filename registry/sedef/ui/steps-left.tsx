@@ -67,7 +67,7 @@ function StepsLeft({ title, steps, onAction, labels, heading = 3, className }: S
     <section
       data-slot="steps-left"
       aria-labelledby={id}
-      className={cn("flex w-full min-w-0 flex-col gap-(--space-stack) text-sm", className)}
+      className={cn("@container/steps flex w-full min-w-0 flex-col gap-(--space-stack) text-sm", className)}
     >
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
@@ -109,7 +109,7 @@ function StepsLeft({ title, steps, onAction, labels, heading = 3, className }: S
               // The button is reached with Tab. A press anywhere on the row only brings it into sight.
               onClick={() => isOwn && setAt(one.id)}
               className={cn(
-                "grid min-h-[calc(var(--row-height)+0.5rem)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 transition-colors",
+                "grid min-h-[calc(var(--row-height)+0.5rem)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 @max-[11rem]/steps:grid-cols-[auto_minmax(0,1fr)] transition-colors",
                 quiet,
                 !isNext && isOwn && "transition-colors hover:bg-foreground/4 motion-reduce:transition-none",
                 plateCorner,
@@ -152,7 +152,7 @@ function StepsLeft({ title, steps, onAction, labels, heading = 3, className }: S
                 )}
               </span>
               {/* The button stands where the time stood. */}
-              <span className="grid items-center justify-items-end *:col-start-1 *:row-start-1">
+              <span className="grid items-center justify-items-end *:col-start-1 *:row-start-1 @max-[11rem]/steps:col-start-2 @max-[11rem]/steps:justify-items-start">
                 <span
                   ref={smoothText}
                   className={cn(

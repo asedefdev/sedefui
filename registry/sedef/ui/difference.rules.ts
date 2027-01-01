@@ -5,7 +5,7 @@ export default defineItem({
   title: "Difference",
   kind: "component",
   group: "Display",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary: "What changed between two texts. The rest steps back, and long stretches without a change are folded.",
   keywords: [
@@ -127,5 +127,11 @@ export function ContractChanges(props: DifferenceProps) {
       },
     ],
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

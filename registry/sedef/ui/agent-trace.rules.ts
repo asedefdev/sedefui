@@ -5,7 +5,7 @@ export default defineItem({
   title: "Agent Trace",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "How an agent came to its result: each step where it lies in time, what it read and what it cost. It can begin again from any of them.",
@@ -118,5 +118,8 @@ export function InvoiceTrace({ title, steps, facts, result, isWorking, restart }
   registryDependencies: ["button", "input", "theme"],
   lib: ["plate", "rove"],
   screen: { unavailable: "The trace of an agent must not be written by an agent. The app records it." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

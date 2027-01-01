@@ -232,7 +232,7 @@ function Export({
             pending={isLeaving}
             disabled={!taken.length || !rows}
             onClick={() => onExport({ ...value, columns: taken.map(({ id }) => id) })}
-            className="min-w-44"
+            className="min-w-[min(11rem,60vw)]"
           >
             <RollingNumber>{isOver ? labels.again : labels.action(number(rows))}</RollingNumber>
           </Button>

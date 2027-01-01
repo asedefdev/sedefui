@@ -294,7 +294,7 @@ function FileUploadPicture({
         take(files)
       }}
       className={cn(
-        "group/area flex min-w-0 items-center gap-(--space-stack) rounded-2xl bg-foreground/4 p-(--space-stack) text-sm transition-colors duration-200 data-near:bg-brand/8! data-over:bg-brand/16! motion-reduce:transition-none",
+        "group/area flex min-w-0 flex-wrap items-center gap-(--space-stack) rounded-2xl bg-foreground/4 p-(--space-stack) text-sm transition-colors duration-200 data-near:bg-brand/8! data-over:bg-brand/16! motion-reduce:transition-none",
         className,
       )}
     >
@@ -347,7 +347,7 @@ function FileUploadPicture({
           <UploadIcon className="size-6" />
         </span>
       </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-(--space-item)">
+      <div className="flex min-w-0 flex-1 basis-32 flex-col gap-(--space-item)">
         <div className="-ms-(--space-item) flex min-w-0 flex-wrap items-center gap-y-(--space-item)">
           <FileUploadTrigger
             size="sm"

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Steps Left",
   kind: "component",
   group: "Navigation",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "What is left to do before something works, in any order. It counts what is left, says how long it takes, and whose turn it is.",
@@ -105,5 +105,12 @@ export function Setup({ steps, open, skip }: { steps: StepLeft[]; open: (id: str
     unavailable:
       "The app knows what it needs to work, and what is done. An agent that lists its own steps uses Agent Run.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "Where there is hardly any room, such as on a phone with much larger text, the button stands under the words.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

@@ -260,7 +260,7 @@ function Question({ item, answers, entry, onValueChange, onPhotos, disabled, loc
               )}
             </div>
             {!disabled && (
-              <div className="flex min-h-(--control-height-sm) items-center justify-between gap-3">
+              <div className="flex min-h-(--control-height-sm) flex-wrap items-center justify-between gap-x-3">
                 <p ref={smoothText} role="status" className="text-xs text-warning">
                   {missing.length > 0 && labels.missing(missing)}
                 </p>

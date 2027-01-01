@@ -405,7 +405,7 @@ function WorkPlan({
           disabled={isOn ? !onStop : troubles.size > 0 || real.length === 0}
           pending={pending ?? false}
           onClick={isOn ? onStop : onStart}
-          className="min-w-32"
+          className="min-w-[min(8rem,60vw)]"
         >
           <span ref={smoothText}>{isOn ? labels.stop : labels.start}</span>
         </Button>

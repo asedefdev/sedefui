@@ -5,7 +5,7 @@ export default defineItem({
   title: "Model Choice",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Which model is enough for a piece of work, measured on examples of your own: how many answers were corrected, how long it takes and what a month costs.",
@@ -134,5 +134,8 @@ export function Models({ use }: { use: (model: string) => void }) {
   registryDependencies: ["button", "rolling-number", "slider", "theme"],
   lib: ["model-sums", "plate", "rove", "use-once"],
   screen: { unavailable: "The numbers come from real measurements, and a person decides what is paid for." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

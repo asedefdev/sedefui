@@ -153,7 +153,7 @@ function FieldFix({ className, onClick, ...props }: ButtonProps) {
     <Button
       data-slot="field-fix"
       variant="outline"
-      className={cn("-my-1 h-(--control-height-xs) rounded-md px-2.5", className)}
+      className={cn("-my-1 rounded-md px-2.5 [--height:var(--control-height-xs)]", className)}
       onClick={(event) => {
         event.currentTarget
           .closest("[data-slot=field]")

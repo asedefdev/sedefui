@@ -5,7 +5,7 @@ export default defineItem({
   title: "Delivery Log",
   kind: "component",
   group: "Build",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What was sent to other systems, and whether they have it. Each row shows how often it was tried, and what is stuck for the same reason is sent again together.",
@@ -111,5 +111,8 @@ export function Notices(props: DeliveryLogProps) {
   screen: {
     unavailable: "Sending again acts on another system. An agent says what is stuck and why, and a person sends it.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

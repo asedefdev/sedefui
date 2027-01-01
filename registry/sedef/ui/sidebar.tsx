@@ -60,7 +60,7 @@ function Sidebar({
           data-narrow={narrow ? "" : undefined}
           aria-label={label}
           className={cn(
-            "flex h-full shrink-0 flex-col overflow-hidden rounded-2xl bg-bed p-(--plate-inset) text-sm transition-[width] duration-250 ease-out motion-reduce:transition-none",
+            "flex h-full max-w-full shrink-0 flex-col overflow-hidden rounded-2xl bg-bed p-(--plate-inset) text-sm transition-[width] duration-250 ease-out motion-reduce:transition-none",
             narrow ? "w-[calc(var(--control-height)+2*var(--plate-inset))]" : "w-60",
             className,
           )}

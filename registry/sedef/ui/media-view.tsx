@@ -340,7 +340,7 @@ function MediaView({
         <p id={`${id}-keys`} className="sr-only">
           {labels.keys}
         </p>
-        <div className="floating absolute end-2 bottom-2 flex items-center rounded-full p-1">
+        <div className="floating absolute end-2 bottom-2 flex max-w-[calc(100%-1rem)] flex-wrap items-center justify-end rounded-[1.75rem] p-1">
           <Button
             variant="ghost"
             size="icon-sm"

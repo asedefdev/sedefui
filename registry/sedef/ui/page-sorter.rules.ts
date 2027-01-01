@@ -5,7 +5,7 @@ export default defineItem({
   title: "Page Sorter",
   kind: "component",
   group: "Data",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "The pages of a paper as small sheets. They are pulled into another order, turned and taken out, several at once, and a line between two of them begins a new document.",
@@ -119,6 +119,10 @@ export function Scan({ turnAll, ...props }: PageSorterProps & { turnAll: () => v
   lib: ["carry", "pages", "plan", "pull"],
   screen: { unavailable: "The pages are pictures from the app. An agent proposes a split with suggestion." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
     { version: "0.1.1", notes: "Follows Unfold 0.1.1, which closes the gap beside the suggestion by itself." },
     { version: "0.1.0", notes: "First version." },
   ],

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Formula",
   kind: "component",
   group: "Build",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "A field that is worked out. Real records show the result, and a mistake is said in a sentence, with the way out.",
@@ -105,6 +105,7 @@ export function InterestFormula(props: FormulaProps) {
   lib: ["formula", "time"],
   screen: { unavailable: "A formula changes every record. An agent may write one, and a person puts it in." },
   changelog: [
+    { version: "0.1.2", notes: "A button with long words goes on in a second line the way every button does now." },
     {
       version: "0.1.1",
       notes:

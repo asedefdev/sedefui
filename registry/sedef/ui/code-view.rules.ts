@@ -5,7 +5,7 @@ export default defineItem({
   title: "Code View",
   kind: "component",
   group: "Display",
-  version: "0.1.4",
+  version: "0.1.5",
   tier: "free",
   summary:
     "Text whose lines have an address. A press on a number marks its line, and Shift or a pull marks more of them.",
@@ -148,6 +148,7 @@ export function Behind(props: CodeViewProps) {
     ],
   },
   changelog: [
+    { version: "0.1.5", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.4",
       notes:

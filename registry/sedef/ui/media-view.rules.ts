@@ -5,7 +5,7 @@ export default defineItem({
   title: "Media View",
   kind: "component",
   group: "Display",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary:
     "Scans and pictures, looked at closely. What was read from them stands beside, and a press goes to the place it was read from.",
@@ -122,6 +122,10 @@ export function Papers({ pages, download }: { pages: MediaPage[]; download: () =
   lib: ["plate", "rove", "use-size"],
   screen: { unavailable: "It needs the scans of the app and the exact place of every value on them." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
     {
       version: "0.1.1",
       notes: "Home and End go to the first and the last page, and Page Up and Page Down to the one before and after.",

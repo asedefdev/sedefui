@@ -5,7 +5,7 @@ export default defineItem({
   title: "Stop All",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Stops all agents. A plate is pulled down over their work like a shutter, and says before what stays half done and what cannot be undone.",
@@ -143,5 +143,12 @@ export function Emergency({ stop, pause }: { stop: () => void; pause: () => void
   registryDependencies: ["button", "rolling-number", "theme"],
   lib: ["draw", "plate", "pull", "use-once"],
   screen: { unavailable: "Only a person stops the agents, and only the app can reach them." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes:
+        "Where there is hardly any room, such as on a phone with much larger text, the plate is taller and its question stands above the two answers.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

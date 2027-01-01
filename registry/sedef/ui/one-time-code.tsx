@@ -214,7 +214,7 @@ function OneTimeCode({
             variant="ghost"
             size="sm"
             disabled={rest !== 0 || state === "right" || disabled}
-            className="-me-3 min-w-36 justify-end max-sm:-ms-3 max-sm:justify-start"
+            className="-me-3 min-w-[min(9rem,60vw)] justify-end max-sm:-ms-3 max-sm:justify-start"
             onClick={() => {
               clearTimeout(timer.current)
               setCode("")

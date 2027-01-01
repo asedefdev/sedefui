@@ -5,7 +5,7 @@ export default defineItem({
   title: "Conditions",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary: "A filter that reads as a sentence. Each line says how many records are left after it.",
   keywords: [
@@ -109,5 +109,11 @@ export function InvoiceConditions(props: ConditionsProps) {
   screen: {
     unavailable: "An agent puts conditions into the list that a person has open. It does not draw the sentence.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

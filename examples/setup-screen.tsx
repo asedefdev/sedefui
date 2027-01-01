@@ -273,7 +273,7 @@ export function SetupScreen({ language = "en" }: { language?: Language }) {
       aria-label={words.title}
       className={cn(
         card,
-        "grid gap-x-12 gap-y-(--space-section) text-sm lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:p-2",
+        "grid grid-cols-1 gap-x-12 gap-y-(--space-section) text-sm lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:p-2",
       )}
     >
       <div className="grid min-w-0 *:col-start-1 *:row-start-1 lg:p-8">
@@ -322,7 +322,7 @@ export function SetupScreen({ language = "en" }: { language?: Language }) {
                 return (
                   <div
                     key={key}
-                    className="grid min-h-(--row-height) grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
+                    className="grid min-h-(--row-height) grid-cols-[min(6.5rem,35%)_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
                   >
                     <dt className="text-muted-foreground">
                       <RollingNumber>{name}</RollingNumber>

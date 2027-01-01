@@ -5,7 +5,7 @@ export default defineItem({
   title: "Ask Template",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "A request that comes again and again, as a sentence with blanks. A sentence that somebody wrote can become one.",
@@ -125,5 +125,8 @@ export function PriceCheck() {
   registryDependencies: ["button", "dropdown-menu", "rolling-number", "theme"],
   lib: ["blanks", "pull", "rove", "use-once"],
   screen: { unavailable: "It calls an agent with what a person fills in, and only the app can do that." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

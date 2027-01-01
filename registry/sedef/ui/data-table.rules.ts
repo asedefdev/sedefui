@@ -5,7 +5,7 @@ export default defineItem({
   title: "Data Table",
   kind: "component",
   group: "Data",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary:
     "A table to work in: sorts, pages, hides columns and drags them into order, and selects records, up to all that match.",
@@ -162,6 +162,10 @@ export function CustomerActions({ remove }: { remove: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },
   ],

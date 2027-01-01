@@ -5,7 +5,7 @@ export default defineItem({
   title: "Long Form",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Many fields in sections, with what is still missing and the line that saves them in one place, so nobody has to search for either.",
@@ -151,5 +151,8 @@ export function NewSupplier({ labels, send }: { labels: SectionedFormLabels; sen
   registryDependencies: ["button", "rolling-number", "theme"],
   lib: ["mark"],
   screen: { unavailable: "Its fields belong to the app, and what they hold is sent to the app." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

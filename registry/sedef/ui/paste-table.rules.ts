@@ -5,7 +5,7 @@ export default defineItem({
   title: "Paste Table",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Cells from a spreadsheet are pasted into a table that people go on working in, with the keys they know. A cell that cannot be read says why, on itself, and offers what was probably meant.",
@@ -104,5 +104,11 @@ export function OrderLines({ columns, labels }: { columns: PasteColumn[]; labels
     unavailable:
       "It needs functions that read the cells, and somebody who pastes. An agent can fill value through the app, and people see what cannot be read.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

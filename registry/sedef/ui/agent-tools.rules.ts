@@ -5,7 +5,7 @@ export default defineItem({
   title: "Agent Tools",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What an agent has in its hands, told by what it does: reads, writes or spends money. Each tool is tried in its place, and the answer is the one the agent gets.",
@@ -119,5 +119,8 @@ export function TryPayment({ pay }: { pay: () => void }) {
   registryDependencies: ["button", "field", "input", "rolling-number", "theme", "unfold"],
   lib: ["plate", "use-once"],
   screen: { unavailable: "It calls the real tools of an agent, and only the app can reach them." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

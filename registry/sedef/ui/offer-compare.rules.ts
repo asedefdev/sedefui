@@ -5,7 +5,7 @@ export default defineItem({
   title: "Offer Compare",
   kind: "component",
   group: "Data",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "Offers side by side, line by line, after they were made equal. It says what one supplier for everything costs, what the best of each line would come to, and who is ahead when delivery counts more.",
@@ -126,6 +126,10 @@ export function SpareParts(props: OfferCompareProps) {
       "The choice goes back into the app line by line, and each number needs its source. Build it where the offers are.",
   },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "On a phone, its two buttons stand below each other when their words do not fit side by side.",
+    },
     { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
     { version: "0.1.0", notes: "First version." },
   ],

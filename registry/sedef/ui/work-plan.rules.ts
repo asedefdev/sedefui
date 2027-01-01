@@ -5,7 +5,7 @@ export default defineItem({
   title: "Work Plan",
   kind: "component",
   group: "Agent",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "free",
   summary:
     "What an agent is going to do, before it does it. A step that is taken out is not done, and a step that is added has somebody who does it.",
@@ -133,6 +133,7 @@ export function PlanFooter({ start, startAll }: { start: () => void; startAll: (
   lib: ["names", "plate", "reorder", "time"],
   screen: { unavailable: "A plan is work that somebody has to say yes to, and the app starts it." },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.1",
       notes:

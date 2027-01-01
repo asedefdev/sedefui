@@ -5,7 +5,7 @@ export default defineItem({
   title: "Payment Run",
   kind: "component",
   group: "Process",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "Which invoices are paid with the cash there is. Every chosen one settles into a bed of cash, in an order that is pulled, and what does not fit says how much is missing.",
@@ -108,6 +108,11 @@ export function WeeklyRun({ send, pay }: { send: () => void; pay: () => void }) 
   lib: ["masks", "money", "pay-run", "plate", "reorder", "time"],
   screen: { unavailable: "What is paid is decided by a person. An agent may propose the order the app begins with." },
   changelog: [
+    {
+      version: "0.1.2",
+      notes:
+        "Where there is hardly any room, such as on a phone with much larger text, the amount stands under the supplier.",
+    },
     { version: "0.1.1", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
     { version: "0.1.0", notes: "First version." },
   ],

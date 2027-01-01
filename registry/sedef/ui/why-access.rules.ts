@@ -5,7 +5,7 @@ export default defineItem({
   title: "Why Access",
   kind: "component",
   group: "Trust",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "Why somebody can see something, as one sentence, with every way that leads there. A way can be cut at any link, and it is said what else ends with it.",
@@ -101,6 +101,7 @@ export function SalaryAccess(props: WhyAccessProps) {
     unavailable: "Why somebody has access comes from the rights in the app. An agent must not say it or change it.",
   },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     {
       version: "0.1.1",
       notes:

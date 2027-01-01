@@ -64,7 +64,7 @@ export function PageHeaderExample() {
           tone={tone}
           facts="PR-3291, €48,210, asked for by Lena Vogt, needed by 15 January"
           action={
-            <Button className="min-w-34" onClick={() => setAt((at + 1) % stages.length)}>
+            <Button className="min-w-[min(8.5rem,60vw)]" onClick={() => setAt((at + 1) % stages.length)}>
               <RollingNumber>{action}</RollingNumber>
             </Button>
           }

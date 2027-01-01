@@ -5,7 +5,7 @@ export default defineItem({
   title: "Publish",
   kind: "component",
   group: "Build",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary: "From a draft to what everybody works with: on whose screen what changes, and until when it can go back.",
   keywords: [
@@ -109,5 +109,8 @@ export function PublishForm(props: PublishProps) {
   screen: {
     unavailable: "It changes the screens of others, so a person has to do it. An agent may prepare the draft.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

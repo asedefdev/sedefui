@@ -684,7 +684,7 @@ function LineItems({
                   {labels.waits(money.say(sumLines(open, taxes).total), open.length)}
                 </RollingNumber>
               </p>
-              <span className="flex shrink-0 gap-1 @max-2xl/lines:-ms-3">
+              <span className="flex max-w-full flex-wrap gap-1 @max-2xl/lines:-ms-3">
                 <Button
                   variant="ghost"
                   size="sm"

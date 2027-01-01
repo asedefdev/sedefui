@@ -42,7 +42,7 @@ export function ProgressExample() {
         locale="en-GB"
         labels={progressLabels}
       />
-      <Button variant="outline" className="min-w-28" onClick={() => (isDone ? setDone(0) : setOn(!isOn))}>
+      <Button variant="outline" className="min-w-[min(7rem,60vw)]" onClick={() => (isDone ? setDone(0) : setOn(!isOn))}>
         {isDone ? "Read again" : isOn ? "Pause" : "Go on"}
       </Button>
     </div>

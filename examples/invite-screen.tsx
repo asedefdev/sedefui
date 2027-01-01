@@ -216,7 +216,7 @@ function TeamTable({ words, name, state }: { words: Words; name: string; state: 
 /** Both keep their place beside the table. Above it, on a phone, the one that is not there takes none. */
 const pane = (isShown: boolean) =>
   cn(
-    "grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none",
+    "grid grid-cols-1 transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none",
     isShown ? "grid-rows-[1fr]" : "opacity-0 max-lg:grid-rows-[0fr] lg:grid-rows-[1fr]",
   )
 const inPane =
@@ -267,7 +267,7 @@ export function InviteScreen({ language = "en" }: { language?: Language }) {
         >
           <RollingNumber>{words.heading(state, parts[0] ?? "")}</RollingNumber>
         </h2>
-        <div className="grid *:col-start-1 *:row-start-1">
+        <div className="grid grid-cols-1 *:col-start-1 *:row-start-1">
           <div inert={state !== "open"} className={pane(state === "open")}>
             <form
               noValidate

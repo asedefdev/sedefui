@@ -5,7 +5,7 @@ export default defineItem({
   title: "Prompt Area",
   kind: "component",
   group: "Agent",
-  version: "0.5.2",
+  version: "0.5.3",
   tier: "free",
   summary: "Where people write to an agent, also while it works. It says where the words will go before they are sent.",
   keywords: [
@@ -49,7 +49,7 @@ export default defineItem({
     {
       name: "PromptInput",
       description:
-        "Grows with the words. Enter sends, Shift and Enter starts a new line. label names it. With mentions and mentionsLabel, an @ opens a list of those who can be called, and a name becomes a chip with its face. onCalledChange gives one id for each call. Show the sent words with MentionText.",
+        "Grows with the words. Enter sends, Shift and Enter starts a new line. On a phone, Enter starts a new line and the button sends. label names it. With mentions and mentionsLabel, an @ opens a list of those who can be called, and a name becomes a chip with its face. onCalledChange gives one id for each call. Show the sent words with MentionText.",
     },
     {
       name: "PromptBar",
@@ -239,6 +239,11 @@ export function Steer({ way, setWay, send }: { way: string; setWay: (way: string
     unavailable: "It is how people reach the agent. The app places it, so an agent cannot put words in their mouth.",
   },
   changelog: [
+    {
+      version: "0.5.3",
+      notes:
+        "On a phone, Enter starts a new line, because its keyboard has no Shift and Enter. The button sends. In the list of names, Enter still chooses.",
+    },
     {
       version: "0.5.2",
       notes:

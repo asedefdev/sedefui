@@ -5,7 +5,7 @@ export default defineItem({
   title: "Signature",
   kind: "component",
   group: "Process",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "A name under a document, drawn by hand or written. It says who signed which version and when, and falls away when the document changes.",
@@ -94,5 +94,11 @@ export function Received({ rename, ...props }: SignatureProps & { rename: (name:
   registryDependencies: ["button", "input", "segmented-control", "theme", "unfold"],
   lib: ["pen", "plate", "time"],
   screen: { unavailable: "Only a person signs. An agent must never offer to do it." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

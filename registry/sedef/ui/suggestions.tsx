@@ -87,12 +87,12 @@ function Suggestions({
       <div
         inert={!hasButtons}
         className={cn(
-          "grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none",
+          "grid grid-cols-1 grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none",
           !hasButtons && isOn && "grid-rows-[0fr] opacity-0",
         )}
       >
         <div className="flex min-h-0 overflow-clip [overflow-clip-margin:0.375rem]">
-          <div className="flex w-full items-center gap-1 pt-(--space-stack)">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-1 pt-(--space-stack)">
             <Button
               size="icon-sm"
               variant="ghost"
@@ -114,13 +114,14 @@ function Suggestions({
             >
               <ChevronRightIcon className="rtl:-scale-x-100" />
             </Button>
-            <span className="flex-1" />
-            <Button size="sm" variant="ghost" onClick={() => item && onRefuse(item)}>
-              {labels.refuse}
-            </Button>
-            <Button size="sm" onClick={() => item && onAccept(item)}>
-              {labels.accept}
-            </Button>
+            <div className="ms-auto flex flex-wrap justify-end gap-1">
+              <Button size="sm" variant="ghost" onClick={() => item && onRefuse(item)}>
+                {labels.refuse}
+              </Button>
+              <Button size="sm" onClick={() => item && onAccept(item)}>
+                {labels.accept}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

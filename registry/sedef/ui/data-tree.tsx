@@ -362,7 +362,11 @@ function DataTree({
         </div>
         <span
           inert={!row}
-          className={cn("flex shrink-0 gap-1 transition-opacity duration-200", moves, !row && "opacity-0")}
+          className={cn(
+            "flex flex-wrap gap-1 self-start transition-opacity @lg/data:shrink-0 duration-200",
+            moves,
+            !row && "opacity-0",
+          )}
         >
           <CopyButton variant="secondary" text={() => row?.path ?? ""} labels={labels}>
             {labels.copyPath}

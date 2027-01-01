@@ -5,7 +5,7 @@ export default defineItem({
   title: "Take Over",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "An agent at work on a record. A person takes the work from its place, does it by hand, and gives it back where it was.",
@@ -135,5 +135,11 @@ export function InvoiceEntry({ supplier, write }: { supplier: string; write: (va
   registryDependencies: ["avatar", "button", "theme"],
   lib: ["plate"],
   screen: { unavailable: "A person takes the work here. The app has to stop the agent at that moment." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

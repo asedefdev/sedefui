@@ -323,7 +323,7 @@
     "title": "Access Keys",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "The keys of programs and agents, each as long as it lives. The past shows how much it was used, the end is pulled, and a renewed key works together with the old one until nothing needs that any more.",
     "keywords": [
@@ -434,6 +434,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.1.1",
         "notes": "A plate lies under the key that is shown below."
       },
@@ -448,7 +452,7 @@
     "title": "Agent Memory",
     "kind": "component",
     "group": "Agent",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "tier": "pro",
     "summary": "What an agent keeps in mind, as sentences that read like a text or as a list of notes. Each says where it comes from, and people add to it, correct it or make the agent forget it where it stands.",
     "keywords": [
@@ -582,6 +586,10 @@
       "unavailable": "It belongs to the person, who judges what the agent has learned. An agent proposes a new fact through the app, which shows it there until the person agrees."
     },
     "changelog": [
+      {
+        "version": "0.4.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.4.0",
         "notes": "titleSize makes the heading as large as that of a FormSection on the same page."
@@ -1500,7 +1508,7 @@
     "title": "Agent Tools",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "What an agent has in its hands, told by what it does: reads, writes or spends money. Each tool is tried in its place, and the answer is the one the agent gets.",
     "keywords": [
@@ -1628,6 +1636,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -1638,7 +1650,7 @@
     "title": "Agent Trace",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "How an agent came to its result: each step where it lies in time, what it read and what it cost. It can begin again from any of them.",
     "keywords": [
@@ -1742,6 +1754,10 @@
       "unavailable": "The trace of an agent must not be written by an agent. The app records it."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -1982,7 +1998,7 @@
     "title": "Ask Template",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "A request that comes again and again, as a sentence with blanks. A sentence that somebody wrote can become one.",
     "keywords": [
@@ -2097,6 +2113,10 @@
       "unavailable": "It calls an agent with what a person fills in, and only the app can do that."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -2360,7 +2380,7 @@
     "title": "Comments",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "tier": "pro",
     "summary": "People and agents talk about certain words of a text. The words lie on a bed with a pearl beside them, and what an agent proposes goes into the text once a person takes it.",
     "keywords": [
@@ -2465,6 +2485,10 @@
       "unavailable": "The text and what is said about it belong to the app. An agent answers through the app, and a person takes its change."
     },
     "changelog": [
+      {
+        "version": "0.1.3",
+        "notes": "The button over chosen words stays whole at both edges, also when text is much larger."
+      },
       {
         "version": "0.1.2",
         "notes": "The quiet button is as easy to read as the main one, on a plate in the dark, too."
@@ -2697,7 +2721,7 @@
     "title": "Decision Card",
     "kind": "component",
     "group": "Agent",
-    "version": "0.5.3",
+    "version": "0.5.4",
     "tier": "free",
     "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
     "keywords": [
@@ -3000,6 +3024,10 @@
     },
     "changelog": [
       {
+        "version": "0.5.4",
+        "notes": "A button with long words goes on in a second line the way every button does now."
+      },
+      {
         "version": "0.5.3",
         "notes": "With very large text on a narrow screen, the words of a button go on in a second line. Before, the button could stick out of the card."
       },
@@ -3046,7 +3074,7 @@
     "title": "Digest",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "The report of an agent, in a conversation. First what the person has to look at, each with a box for done, and then what is only good to know.",
     "keywords": [
@@ -3159,6 +3187,10 @@
       "unavailable": "The app keeps what is done, and sends each answer to the agent. Only the app can do that."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "A button with long words goes on in a second line the way every button does now."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -3327,7 +3359,7 @@
     "title": "Field Origin",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "Shows which fields an agent filled in and from where, and never lets an agent overwrite what a person typed.",
     "keywords": [
@@ -3473,6 +3505,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -3606,7 +3642,7 @@
     "title": "Impact Preview",
     "kind": "component",
     "group": "Agent",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "tier": "pro",
     "summary": "Shows what a change to many records will do before it runs: how many, how, which ones need a look, and whether it can be undone.",
     "keywords": [
@@ -3782,6 +3818,10 @@
     },
     "changelog": [
       {
+        "version": "0.2.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.2.0",
         "notes": "Numbers roll to their new value, digit by digit."
       },
@@ -3796,7 +3836,7 @@
     "title": "Inbox",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "What happened, in the order of what it asks of you. What waits for an answer comes first and is answered on the spot, and everything else is read or put off with a pull.",
     "keywords": [
@@ -3899,6 +3939,10 @@
       "unavailable": "It belongs to one person and gathers everything that waits for them. An agent sends its question to the app, which shows it there."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "Where there is hardly any room, such as on a phone with much larger text, the tools of a row stand under its words."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -4031,7 +4075,7 @@
     "title": "Live Screen",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "The live screen of an agent. A person watches it, takes it over, uses it by hand or from a phone, and gives it back.",
     "keywords": [
@@ -4148,6 +4192,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.1",
         "notes": "agent takes a picture in image, and the letter of a face is always a capital one."
       },
@@ -4162,7 +4210,7 @@
     "title": "Model Choice",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Which model is enough for a piece of work, measured on examples of your own: how many answers were corrected, how long it takes and what a month costs.",
     "keywords": [
@@ -4280,6 +4328,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -4290,7 +4342,7 @@
     "title": "Prompt Area",
     "kind": "component",
     "group": "Agent",
-    "version": "0.5.2",
+    "version": "0.5.3",
     "tier": "free",
     "summary": "Where people write to an agent, also while it works. It says where the words will go before they are sent.",
     "keywords": [
@@ -4343,7 +4395,7 @@
       },
       {
         "name": "PromptInput",
-        "description": "Grows with the words. Enter sends, Shift and Enter starts a new line. label names it. With mentions and mentionsLabel, an @ opens a list of those who can be called, and a name becomes a chip with its face. onCalledChange gives one id for each call. Show the sent words with MentionText."
+        "description": "Grows with the words. Enter sends, Shift and Enter starts a new line. On a phone, Enter starts a new line and the button sends. label names it. With mentions and mentionsLabel, an @ opens a list of those who can be called, and a name becomes a chip with its face. onCalledChange gives one id for each call. Show the sent words with MentionText."
       },
       {
         "name": "PromptBar",
@@ -4462,6 +4514,10 @@
       "unavailable": "It is how people reach the agent. The app places it, so an agent cannot put words in their mouth."
     },
     "changelog": [
+      {
+        "version": "0.5.3",
+        "notes": "On a phone, Enter starts a new line, because its keyboard has no Shift and Enter. The button sends. In the list of names, Enter still chooses."
+      },
       {
         "version": "0.5.2",
         "notes": "With onChooseMany, PromptAttach takes several files at once. Those that are too large or of another kind are left out, and each is named under the field with its reason."
@@ -4757,7 +4813,7 @@
     "title": "Share",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "Who may do what with one thing, people and agents alike. Each level is a bed, and a name is pulled from one to another. An agent gets its right for a while.",
     "keywords": [
@@ -4866,6 +4922,10 @@
       "unavailable": "Who may do what is up to a person. An agent that needs access asks for it, and the question comes up in the Inbox."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.1",
         "notes": "What is left of the time never says 60 minutes."
@@ -5149,7 +5209,7 @@
     "title": "Stop All",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Stops all agents. A plate is pulled down over their work like a shutter, and says before what stays half done and what cannot be undone.",
     "keywords": [
@@ -5262,6 +5322,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "Where there is hardly any room, such as on a phone with much larger text, the plate is taller and its question stands above the two answers."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -5272,7 +5336,7 @@
     "title": "Suggestions",
     "kind": "component",
     "group": "Agent",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "tier": "free",
     "summary": "What an agent would change in a text: only the words that change are marked, with a reason, and a person says yes or no to each.",
     "keywords": [
@@ -5373,6 +5437,10 @@
     },
     "changelog": [
       {
+        "version": "0.2.2",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.2.1",
         "notes": "Free, along with Editor."
       },
@@ -5391,7 +5459,7 @@
     "title": "Take Over",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "An agent at work on a record. A person takes the work from its place, does it by hand, and gives it back where it was.",
     "keywords": [
@@ -5498,6 +5566,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -5508,7 +5580,7 @@
     "title": "Test Set",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Examples with a known answer, run again after every change of the agent. What broke stands first, and what stayed as it was is one line.",
     "keywords": [
@@ -5631,6 +5703,10 @@
       "unavailable": "The results come from real runs of an agent, and an agent must not judge itself."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -5974,7 +6050,7 @@
     "title": "While Away",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "What agents did while nobody looked. The night is a bed with the work where it happened, and first comes what waits for the person.",
     "keywords": [
@@ -6093,6 +6169,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -6103,7 +6183,7 @@
     "title": "Work Plan",
     "kind": "component",
     "group": "Agent",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "free",
     "summary": "What an agent is going to do, before it does it. A step that is taken out is not done, and a step that is added has somebody who does it.",
     "keywords": [
@@ -6213,6 +6293,10 @@
       "unavailable": "A plan is work that somebody has to say yes to, and the app starts it."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.1",
         "notes": "On a phone every step shows its whole name, the whole reason why it cannot work, and how long it takes. The reason has the width of the row. Where there is a finger instead of a mouse, the handle can always be seen, and the buttons are easier to hit."
@@ -6340,7 +6424,7 @@
     "title": "Balance Entry",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "A journal entry with two sides that have to be the same. The difference hangs between them, and it can only be saved when it is zero.",
     "keywords": [
@@ -6437,6 +6521,10 @@
       "unavailable": "A person books the entry. An agent may propose the line that is missing."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "The amount leaves room for the account and the button beside it when text is much larger."
+      },
       {
         "version": "0.1.1",
         "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
@@ -6668,7 +6756,7 @@
     "title": "Conditions",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "A filter that reads as a sentence. Each line says how many records are left after it.",
     "keywords": [
@@ -6776,6 +6864,10 @@
       "unavailable": "An agent puts conditions into the list that a person has open. It does not draw the sentence."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -6940,7 +7032,7 @@
     "title": "Data Table",
     "kind": "component",
     "group": "Data",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "tier": "free",
     "summary": "A table to work in: sorts, pages, hides columns and drags them into order, and selects records, up to all that match.",
     "keywords": [
@@ -7096,6 +7188,10 @@
     },
     "changelog": [
       {
+        "version": "0.2.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.2.0",
         "notes": "Numbers roll to their new value, digit by digit."
       },
@@ -7110,7 +7206,7 @@
     "title": "Data Tree",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "Nested data, such as what another system sent. A closed row says what is in it, a search opens what holds it, and against another version only the difference is marked.",
     "keywords": [
@@ -7220,6 +7316,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -7230,7 +7330,7 @@
     "title": "Document Check",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "A document beside the values that an agent has read in it. Whoever chooses a value is taken to its place on the page, confirms it, corrects it, or shows another place.",
     "keywords": [
@@ -7327,6 +7427,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -7337,7 +7441,7 @@
     "title": "Export",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "free",
     "summary": "Says what leaves the house before it does: how many rows, which columns, and what in them is private.",
     "keywords": [
@@ -7439,6 +7543,10 @@
       "unavailable": "Only a person decides what leaves the house. An agent can open the screen where that is done."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.1",
         "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
@@ -7603,7 +7711,7 @@
     "title": "Grid",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "Any number of rows to work in. What is chosen is one plate: it is pulled larger, and its corner fills. What an agent wrote stands apart until a person has looked.",
     "keywords": [
@@ -7725,6 +7833,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.1.1",
         "notes": "People can pull a column wider or narrower, by the edge of its heading or with Alt and the arrow keys. The app gets the widths through onWidthsChange and hands them back as widths."
       },
@@ -7739,7 +7851,7 @@
     "title": "Line Items",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "free",
     "summary": "The lines of an invoice or an offer, written in their place. An empty one always waits at the end, and the sums roll while somebody types.",
     "keywords": [
@@ -7854,6 +7966,10 @@
       "unavailable": "What a person writes here is owed. An agent puts what it has read into found."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.1",
         "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
@@ -8226,7 +8342,7 @@
     "title": "Merge Records",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "Records that are the same thing. Only where they differ is there something to choose, and what comes out stands beside it.",
     "keywords": [
@@ -8325,6 +8441,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.1",
         "notes": "In a narrow place, such as on a phone, the values of a field stand one below the other and each says from which record it is. Three or four records fit without scrolling sideways, and nothing is cut."
       },
@@ -8339,7 +8459,7 @@
     "title": "Offer Compare",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "Offers side by side, line by line, after they were made equal. It says what one supplier for everything costs, what the best of each line would come to, and who is ahead when delivery counts more.",
     "keywords": [
@@ -8467,6 +8587,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone, its two buttons stand below each other when their words do not fit side by side."
+      },
+      {
         "version": "0.1.1",
         "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
       },
@@ -8481,7 +8605,7 @@
     "title": "Page Sorter",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "The pages of a paper as small sheets. They are pulled into another order, turned and taken out, several at once, and a line between two of them begins a new document.",
     "keywords": [
@@ -8579,6 +8703,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.1.1",
         "notes": "Follows Unfold 0.1.1, which closes the gap beside the suggestion by itself."
       },
@@ -8593,7 +8721,7 @@
     "title": "Paste Table",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Cells from a spreadsheet are pasted into a table that people go on working in, with the keys they know. A cell that cannot be read says why, on itself, and offers what was probably meant.",
     "keywords": [
@@ -8692,6 +8820,10 @@
       "unavailable": "It needs functions that read the cells, and somebody who pastes. An agent can fill value through the app, and people see what cannot be read."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -8832,7 +8964,7 @@
     "title": "Query Editor",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "A question to the data, in the language of the database. Names are completed, and how much it reads is said before it runs. What would change something has to be confirmed.",
     "keywords": [
@@ -8945,6 +9077,10 @@
       "unavailable": "It runs on the data of the app. An agent gives its query as a draft, with a sentence that says what it asks."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.1",
         "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
@@ -9212,7 +9348,7 @@
     "title": "Row Check",
     "kind": "component",
     "group": "Data",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "Out of a whole file only the rows that need a person, as one question for all rows that share it. Both answers stand side by side in every row before one is chosen.",
     "keywords": [
@@ -9310,6 +9446,10 @@
       "unavailable": "The rows belong to a file in the app. An agent hands its questions to the app, which shows them here, and never answers them itself."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "The two answers stay on the screen when text is much larger."
+      },
       {
         "version": "0.1.1",
         "notes": "On a phone the question has the whole width to itself."
@@ -10768,7 +10908,7 @@
     "title": "Number Story",
     "kind": "component",
     "group": "Numbers",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Why a number is what it is. The sum, the words and the place each of them comes from stand together, and pressing any of them shows its source.",
     "keywords": [
@@ -10917,6 +11057,10 @@
       ]
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -11724,7 +11868,7 @@
     "title": "Scenario",
     "kind": "component",
     "group": "Numbers",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "A few assumptions in a sentence are pulled, and the result answers at once. Kept versions stand side by side, and show where they part.",
     "keywords": [
@@ -11828,6 +11972,10 @@
       "unavailable": "The result is worked out by a function of the app, which cannot be described in a screen."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -13006,7 +13154,7 @@
     "title": "Checklist",
     "kind": "component",
     "group": "Process",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "Questions that are answered on the spot, with a photo, a note or a number where it is asked for. Says who answered, when, and what is not sent yet.",
     "keywords": [
@@ -13122,6 +13270,10 @@
       "unavailable": "An answer is what a person has seen. An agent may write the questions, never the answers."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -13245,7 +13397,7 @@
     "title": "Due List",
     "kind": "component",
     "group": "Process",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "What is late, what is for today and what is still coming, in one stream. A job is pulled to its new day.",
     "keywords": [
@@ -13338,6 +13490,10 @@
       "unavailable": "What is moved or done has to be written down by the app."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "A row stays on the screen when text is much larger. What is late gets shorter together with the name."
+      },
       {
         "version": "0.1.1",
         "notes": "A day that is exactly full no longer counts as too full when the hours are parts of an hour."
@@ -13488,7 +13644,7 @@
     "title": "Payment Run",
     "kind": "component",
     "group": "Process",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "Which invoices are paid with the cash there is. Every chosen one settles into a bed of cash, in an order that is pulled, and what does not fit says how much is missing.",
     "keywords": [
@@ -13581,6 +13737,10 @@
       "unavailable": "What is paid is decided by a person. An agent may propose the order the app begins with."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "Where there is hardly any room, such as on a phone with much larger text, the amount stands under the supplier."
+      },
       {
         "version": "0.1.1",
         "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
@@ -13832,7 +13992,7 @@
     "title": "Rules",
     "kind": "component",
     "group": "Process",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "A rule is a sentence. Before it is turned on, it is tried on what really came in.",
     "keywords": [
@@ -13940,6 +14100,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.1",
         "notes": "The word that can be another one follows the corner of the theme, has an edge in high contrast, and is easier to reach with a finger."
       },
@@ -13954,7 +14118,7 @@
     "title": "Sign Off",
     "kind": "component",
     "group": "Process",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Two people sign the same thing. The second one sees what the first one saw, and nobody can sign what has changed in between.",
     "keywords": [
@@ -14043,6 +14207,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -14053,7 +14221,7 @@
     "title": "Signature",
     "kind": "component",
     "group": "Process",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "A name under a document, drawn by hand or written. It says who signed which version and when, and falls away when the document changes.",
     "keywords": [
@@ -14144,6 +14312,10 @@
       "unavailable": "Only a person signs. An agent must never offer to do it."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -14779,7 +14951,7 @@
     "title": "Access Review",
     "kind": "component",
     "group": "Trust",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Access that is looked at once or twice a year. People who are alike are one question, and what nobody uses comes first.",
     "keywords": [
@@ -14874,6 +15046,10 @@
       "unavailable": "Who keeps access is decided by a person who answers for it. An agent may only prepare the facts."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -15004,7 +15180,7 @@
     "title": "Audit Trail",
     "kind": "component",
     "group": "Trust",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "What happened, by whom, why, and which agent carried it out. The plate lies over the days that are looked at, and what is let through is exactly what is handed over.",
     "keywords": [
@@ -15122,6 +15298,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -15132,7 +15312,7 @@
     "title": "Before and After",
     "kind": "component",
     "group": "Trust",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "Two pictures of the same page or screen: how it was, and how it will be. Side by side, one over the other, or one at a time. Each place that has changed lines up in both and is told in words.",
     "keywords": [
@@ -15240,6 +15420,10 @@
       "unavailable": "It needs pictures of both states, which the app takes. An agent describes what it has changed as places."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -15611,7 +15795,7 @@
     "title": "Why Access",
     "kind": "component",
     "group": "Trust",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "Why somebody can see something, as one sentence, with every way that leads there. A way can be cut at any link, and it is said what else ends with it.",
     "keywords": [
@@ -15722,6 +15906,10 @@
       "unavailable": "Why somebody has access comes from the rights in the app. An agent must not say it or change it."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.1",
         "notes": "The word that can be another one follows the corner of the theme, has an edge in high contrast, and is easier to reach with a finger."
@@ -16099,7 +16287,7 @@
     "title": "Delivery Log",
     "kind": "component",
     "group": "Build",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "What was sent to other systems, and whether they have it. Each row shows how often it was tried, and what is stuck for the same reason is sent again together.",
     "keywords": [
@@ -16208,6 +16396,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.0",
         "notes": "First version."
       }
@@ -16218,7 +16410,7 @@
     "title": "Field Designer",
     "kind": "component",
     "group": "Build",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "A new field, tried on the records that are already there. What does not fit is counted before anything changes.",
     "keywords": [
@@ -16327,6 +16519,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
+      {
         "version": "0.1.1",
         "notes": "Months that begin with the same letters are told apart, such as \"juin\" and \"juillet\"."
       },
@@ -16341,7 +16537,7 @@
     "title": "Formula",
     "kind": "component",
     "group": "Build",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "pro",
     "summary": "A field that is worked out. Real records show the result, and a mistake is said in a sentence, with the way out.",
     "keywords": [
@@ -16440,6 +16636,10 @@
       "unavailable": "A formula changes every record. An agent may write one, and a person puts it in."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "A button with long words goes on in a second line the way every button does now."
+      },
       {
         "version": "0.1.1",
         "notes": "Fields can be dates. Two dates give the days between them, days can be added to a date, addmonths adds months, and with today from the app a formula can say today. round(1.005, 2) is 1.01, and halves below zero are rounded away from zero."
@@ -16685,7 +16885,7 @@
     "title": "Publish",
     "kind": "component",
     "group": "Build",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "pro",
     "summary": "From a draft to what everybody works with: on whose screen what changes, and until when it can go back.",
     "keywords": [
@@ -16798,6 +16998,10 @@
       "unavailable": "It changes the screens of others, so a person has to do it. An agent may prepare the draft."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -16931,7 +17135,7 @@
     "title": "Button",
     "kind": "component",
     "group": "Input",
-    "version": "0.2.3",
+    "version": "0.3.0",
     "tier": "free",
     "summary": "Starts an action: save, send, delete, open.",
     "keywords": [
@@ -17111,6 +17315,10 @@
       ]
     },
     "changelog": [
+      {
+        "version": "0.3.0",
+        "notes": "Words that are wider than their place go on in a second line, and the button grows with them, so nothing reaches past the edge of a phone when text is much larger. With one line it looks as before. To set the height yourself, `--height` is the height with one line. `whitespace-nowrap` keeps the words on one line."
+      },
       {
         "version": "0.2.3",
         "notes": "As the look of a trigger in a server component, it shows the words of the trigger again. 0.2.2 left them out."
@@ -17760,7 +17968,7 @@
     "title": "Field",
     "kind": "component",
     "group": "Input",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "tier": "free",
     "summary": "Connects a form control to its label, description and error message.",
     "keywords": [
@@ -17908,6 +18116,10 @@
     },
     "changelog": [
       {
+        "version": "0.2.2",
+        "notes": "FieldFix grows when its words need two lines."
+      },
+      {
         "version": "0.2.1",
         "notes": "The plate of FieldChoices rises from its bed."
       },
@@ -17926,7 +18138,7 @@
     "title": "File Upload",
     "kind": "component",
     "group": "Input",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "tier": "free",
     "summary": "Takes files by choosing or dropping, sorts out those that do not fit, and shows how each one is doing.",
     "keywords": [
@@ -18036,6 +18248,10 @@
     },
     "changelog": [
       {
+        "version": "0.3.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
+      {
         "version": "0.3.0",
         "notes": "FileUploadPicture takes one picture and shows it before it is saved. It can be chosen, dropped or pasted, and says so when it cannot be read."
       },
@@ -18058,7 +18274,7 @@
     "title": "Long Form",
     "kind": "component",
     "group": "Input",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "Many fields in sections, with what is still missing and the line that saves them in one place, so nobody has to search for either.",
     "keywords": [
@@ -18163,6 +18379,10 @@
       "unavailable": "Its fields belong to the app, and what they hold is sent to the app."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -19079,7 +19299,7 @@
     "title": "One-Time Code",
     "kind": "component",
     "group": "Input",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "free",
     "summary": "A code from a phone or a mail. It is checked when it is complete, and it says how many tries are left and when another code can be sent.",
     "keywords": [
@@ -19176,6 +19396,10 @@
       "unavailable": "An agent never asks for a code that was sent to a person."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.1",
         "notes": "The plate keeps the same distance from the bed at both ends, and it is there from the start with autoFocus. The bed is as wide as the fields around it."
@@ -20313,7 +20537,7 @@
     "title": "Settings List",
     "kind": "component",
     "group": "Input",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "free",
     "summary": "Settings in sections: a control, a value or a link at the end of each row, and who decided it.",
     "keywords": [
@@ -20441,6 +20665,10 @@
       "unavailable": "Settings belong to the person and the app. An agent asks for a change in a Decision Card."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "Where there is hardly any room, such as on a phone with much larger text, the value stands under the title."
+      },
       {
         "version": "0.1.1",
         "notes": "Beside a short title, a control or a value takes the room that is left, so that it is not cut off on a phone."
@@ -21038,7 +21266,7 @@
     "title": "Tag List",
     "kind": "component",
     "group": "Input",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "The labels of a record, on one line however many there are. Those without room are counted, and one place shows and changes all of them.",
     "keywords": [
@@ -21136,6 +21364,10 @@
       "unavailable": "Labels are given by people and by rules of the app. To show some, an agent uses Badge."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -21690,7 +21922,7 @@
     "title": "Unsaved Changes",
     "kind": "component",
     "group": "Input",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "Says what has not been saved: what became what, one line for each change. Each goes back alone, and where somebody else saved in the meantime, a person chooses.",
     "keywords": [
@@ -21792,6 +22024,10 @@
       "unavailable": "Only the app knows what a person has typed and not saved. An agent that changes the same record saves through the app, and shows up here as the other one."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -22529,7 +22765,7 @@
     "title": "Dialog",
     "kind": "component",
     "group": "Overlay",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "tier": "free",
     "summary": "A modal window for one short, focused task that keeps the current screen in place.",
     "keywords": [
@@ -22644,6 +22880,10 @@
       "unavailable": "Sedef opens it when an action needs it."
     },
     "changelog": [
+      {
+        "version": "0.2.2",
+        "notes": "An action with long words gets a line of its own, and grows when they need two."
+      },
       {
         "version": "0.2.1",
         "notes": "What stands in it for screen readers only no longer makes the area around it scroll as well."
@@ -23005,7 +23245,7 @@
     "title": "Session End",
     "kind": "component",
     "group": "Overlay",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "The end of a session. It is announced under the work, what was written stays, and it goes on at the same letter.",
     "keywords": [
@@ -23107,6 +23347,10 @@
       "unavailable": "Only the app knows when a session ends, and it goes around the whole work."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -23798,7 +24042,7 @@
     "title": "Page Header",
     "kind": "component",
     "group": "Navigation",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "tier": "free",
     "summary": "The name of a record, its state and the one thing to do next. It gets thin where it stands when the page is scrolled.",
     "keywords": [
@@ -23943,6 +24187,10 @@
     },
     "changelog": [
       {
+        "version": "0.1.3",
+        "notes": "In PageState, actions that do not fit side by side each get a line of their own."
+      },
+      {
         "version": "0.1.2",
         "notes": "It keeps its room from the first frame on, so a page that opens further down no longer jumps."
       },
@@ -23961,7 +24209,7 @@
     "title": "Pagination",
     "kind": "component",
     "group": "Navigation",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "tier": "free",
     "summary": "Moves between the pages of a long list.",
     "keywords": [
@@ -24055,6 +24303,10 @@
     },
     "changelog": [
       {
+        "version": "0.2.2",
+        "notes": "The narrow form gets narrower still, so its two arrows stay on a phone when text is much larger."
+      },
+      {
         "version": "0.2.1",
         "notes": "With 11 to 25 pages, all round numbers are named along the way of PaginationTrack."
       },
@@ -24073,7 +24325,7 @@
     "title": "Sidebar",
     "kind": "component",
     "group": "Navigation",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "tier": "free",
     "summary": "The places of an app at its side. It says where agents work and what waits for the person, and folds to its icons.",
     "keywords": [
@@ -24178,6 +24430,10 @@
       "unavailable": "It is the way through the app, which is the same whatever an agent shows."
     },
     "changelog": [
+      {
+        "version": "0.2.1",
+        "notes": "It is never wider than its place, so its button stays on a phone when text is much larger."
+      },
       {
         "version": "0.2.0",
         "notes": "Numbers roll to their new value, digit by digit."
@@ -24532,7 +24788,7 @@
     "title": "Steps Left",
     "kind": "component",
     "group": "Navigation",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "What is left to do before something works, in any order. It counts what is left, says how long it takes, and whose turn it is.",
     "keywords": [
@@ -24631,6 +24887,10 @@
       "unavailable": "The app knows what it needs to work, and what is done. An agent that lists its own steps uses Agent Run."
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "Where there is hardly any room, such as on a phone with much larger text, the button stands under the words."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -25460,7 +25720,7 @@
     "title": "Code View",
     "kind": "component",
     "group": "Display",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "tier": "free",
     "summary": "Text whose lines have an address. A press on a number marks its line, and Shift or a pull marks more of them.",
     "keywords": [
@@ -25614,6 +25874,10 @@
       ]
     },
     "changelog": [
+      {
+        "version": "0.1.5",
+        "notes": "On a phone with much larger text, its buttons stay on the screen."
+      },
       {
         "version": "0.1.4",
         "notes": "A line that is too long fades at the edge where it goes on. Before, it was cut off there. In a grid, it no longer makes its column wider."
@@ -25799,7 +26063,7 @@
     "title": "Difference",
     "kind": "component",
     "group": "Display",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "tier": "free",
     "summary": "What changed between two texts. The rest steps back, and long stretches without a change are folded.",
     "keywords": [
@@ -25930,6 +26194,10 @@
       ]
     },
     "changelog": [
+      {
+        "version": "0.1.1",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.0",
         "notes": "First version."
@@ -26395,7 +26663,7 @@
     "title": "Media View",
     "kind": "component",
     "group": "Display",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "tier": "free",
     "summary": "Scans and pictures, looked at closely. What was read from them stands beside, and a press goes to the place it was read from.",
     "keywords": [
@@ -26493,6 +26761,10 @@
       "unavailable": "It needs the scans of the app and the exact place of every value on them."
     },
     "changelog": [
+      {
+        "version": "0.1.2",
+        "notes": "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge."
+      },
       {
         "version": "0.1.1",
         "notes": "Home and End go to the first and the last page, and Page Up and Page Down to the one before and after."

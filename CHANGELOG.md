@@ -2,6 +2,12 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.3
+
+- A `button` with words that are wider than their place now goes on in a second line and grows with them. Before, it reached past the edge of a phone when text was much larger. With one line it looks as it did. To set its height yourself, use `--height`.
+- Every component and every screen was looked at on a phone with text twice as large, and about 60 components keep their buttons on the screen now. Our tests look at all of them that way from now on.
+- In `prompt-area`, Enter starts a new line on a phone, because its keyboard has no Shift and Enter. The button sends.
+
 ## 0.5.2
 
 - `add <name> --overwrite` now replaces only what you name. It used to replace everything that part needs as well, and it took your own colors out of your stylesheet. What is different in your project is listed, with the command that takes ours.

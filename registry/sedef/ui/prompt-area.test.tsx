@@ -90,6 +90,33 @@ test("Shift and Enter starts a new line, and the field grows with it", async () 
   expect(input().element().clientHeight).toBeGreaterThan(before)
   expect(onSend).not.toHaveBeenCalled()
 })
+test("On a phone Enter starts a new line, and with Ctrl it still sends", async () => {
+  const real = window.matchMedia
+  const phone = vi
+    .spyOn(window, "matchMedia")
+    .mockImplementation((query) =>
+      query === "(pointer: coarse)" ? ({ matches: true } as MediaQueryList) : real.call(window, query),
+    )
+  try {
+    const onSend = vi.fn()
+    await render(
+      <PromptArea onSend={onSend}>
+        <PromptInput label="Ajana yazın" mentions={[{ id: "a", name: "Defter" }]} mentionsLabel="Kişiler" />
+      </PromptArea>,
+    )
+    await input().click()
+    await userEvent.keyboard("Bir{Enter}iki @def")
+    await expect.element(page.getByRole("option", { name: "Defter" })).toBeVisible()
+    // While the list of names is open, Enter chooses from it, as everywhere.
+    await userEvent.keyboard("{Enter}")
+    await expect.element(input()).toHaveValue("Bir\niki @Defter ")
+    expect(onSend).not.toHaveBeenCalled()
+    await userEvent.keyboard("{Control>}{Enter}{/Control}")
+    expect(onSend).toHaveBeenCalledExactlyOnceWith("Bir\niki @Defter")
+  } finally {
+    phone.mockRestore()
+  }
+})
 test("Enter that chooses a word in an input method does not send", async () => {
   const onSend = vi.fn()
   await render(<Example onSend={onSend} />)

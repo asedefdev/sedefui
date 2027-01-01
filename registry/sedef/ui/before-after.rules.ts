@@ -5,7 +5,7 @@ export default defineItem({
   title: "Before and After",
   kind: "component",
   group: "Trust",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Two pictures of the same page or screen: how it was, and how it will be. Side by side, one over the other, or one at a time. Each place that has changed lines up in both and is told in words.",
@@ -116,5 +116,11 @@ export function PageReview({ before, after, labels }: { before: BeforeAfterPictu
     unavailable:
       "It needs pictures of both states, which the app takes. An agent describes what it has changed as places.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

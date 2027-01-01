@@ -152,7 +152,7 @@ function AskTemplate({ className, sentence, blanks, value, onValueChange, onAsk,
             {missing.length ? labels.missing(missing.map((one) => one.name)) : labels.ready}
           </RollingNumber>
         </p>
-        <Button type="submit" pending={isAsking} className="pointer-coarse:h-10">
+        <Button type="submit" pending={isAsking} className="pointer-coarse:min-h-10">
           {labels.ask}
         </Button>
       </div>
@@ -282,7 +282,7 @@ function AskTemplateMaker({ className, text, onKeep, labels, ...props }: AskTemp
         </p>
         <Button
           pending={isKeeping}
-          className="pointer-coarse:h-10"
+          className="pointer-coarse:min-h-10"
           onClick={() =>
             void run(() => onKeep({ sentence, blanks: blanks.map(({ id, words }) => ({ id, name: words })) }))
           }

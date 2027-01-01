@@ -5,7 +5,7 @@ export default defineItem({
   title: "Data Tree",
   kind: "component",
   group: "Data",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Nested data, such as what another system sent. A closed row says what is in it, a search opens what holds it, and against another version only the difference is marked.",
@@ -101,5 +101,11 @@ export function Answer(props: DataTreeProps) {
     unavailable:
       "It shows data as another system sent it. An agent names the values that matter in a Record, and says where they come from.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Scenario",
   kind: "component",
   group: "Numbers",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "A few assumptions in a sentence are pulled, and the result answers at once. Kept versions stand side by side, and show where they part.",
@@ -111,5 +111,11 @@ export function NextYear(props: ScenarioProps) {
   registryDependencies: ["theme", "blocked", "button", "rolling-number"],
   lib: ["draw", "plate", "pull", "rove", "scenarios", "use-once"],
   screen: { unavailable: "The result is worked out by a function of the app, which cannot be described in a screen." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

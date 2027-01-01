@@ -38,7 +38,7 @@ export function TagListExample() {
         >
           <span className="w-36 shrink-0 truncate font-medium">{name}</span>
           <TagList
-            className="min-w-0 flex-1 max-sm:flex-none"
+            className="min-w-0 flex-1 max-sm:w-full max-sm:flex-none"
             label={`Labels of ${name}`}
             tags={tags}
             value={value}

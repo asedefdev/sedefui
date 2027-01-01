@@ -5,7 +5,7 @@ export default defineItem({
   title: "Unsaved Changes",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Says what has not been saved: what became what, one line for each change. Each goes back alone, and where somebody else saved in the meantime, a person chooses.",
@@ -114,5 +114,11 @@ export function Bar({ changes, labels, act }: { changes: UnsavedChange[]; labels
     unavailable:
       "Only the app knows what a person has typed and not saved. An agent that changes the same record saves through the app, and shows up here as the other one.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

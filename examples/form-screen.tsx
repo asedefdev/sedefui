@@ -63,7 +63,7 @@ export function FormScreen({ language }: { language: Language }) {
   }
 
   return (
-    <div className="grid items-start gap-(--space-section) lg:grid-cols-[1.15fr_1fr]">
+    <div className="grid grid-cols-1 items-start gap-(--space-section) lg:grid-cols-[1.15fr_1fr]">
       <div className={cn(card, "flex flex-col gap-(--space-section)")}>
         <div>
           <h2 className="text-xl font-semibold">{words.title}</h2>

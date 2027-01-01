@@ -5,7 +5,7 @@ export default defineItem({
   title: "Share",
   kind: "component",
   group: "Agent",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "Who may do what with one thing, people and agents alike. Each level is a bed, and a name is pulled from one to another. An agent gets its right for a while.",
@@ -109,6 +109,7 @@ export function Access({ people, entries, labels, act }: { people: SharePerson[]
       "Who may do what is up to a person. An agent that needs access asks for it, and the question comes up in the Inbox.",
   },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     { version: "0.1.1", notes: "What is left of the time never says 60 minutes." },
     { version: "0.1.0", notes: "First version." },
   ],

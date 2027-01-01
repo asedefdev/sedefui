@@ -5,7 +5,7 @@ export default defineItem({
   title: "Live Screen",
   kind: "component",
   group: "Agent",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "The live screen of an agent. A person watches it, takes it over, uses it by hand or from a phone, and gives it back.",
@@ -164,6 +164,7 @@ export function Cover({ cover }: { cover: () => void }) {
   lib: ["draw", "plate", "time"],
   screen: { unavailable: "It needs a live connection, which only the app can make." },
   changelog: [
+    { version: "0.1.2", notes: "On a phone with much larger text, its buttons stay on the screen." },
     { version: "0.1.1", notes: "agent takes a picture in image, and the letter of a face is always a capital one." },
     { version: "0.1.0", notes: "First version." },
   ],

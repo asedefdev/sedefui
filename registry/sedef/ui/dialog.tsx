@@ -122,7 +122,7 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
 
 /** The answers lie on one bed, as wide as the window, so a quiet button needs no bed of its own. When they do not fit side by side, each gets a line of its own. */
 const answers =
-  "flex shrink-0 flex-wrap gap-(--plate-inset) rounded-[calc(var(--radius)+var(--plate-inset))] bg-bed p-(--plate-inset) [&>:is(a,button)]:h-[calc(var(--control-height)+0.25rem)] [&>:is(a,button)]:flex-1 [&>:is(a,button)]:rounded-lg [&>.bg-bed:not(:hover)]:bg-transparent"
+  "flex shrink-0 flex-wrap gap-(--plate-inset) rounded-[calc(var(--radius)+var(--plate-inset))] bg-bed p-(--plate-inset) [&>:is(a,button)]:min-w-fit [&>:is(a,button)]:flex-1 [&>:is(a,button)]:[--height:calc(var(--control-height)+0.25rem)] [&>:is(a,button)]:rounded-lg [&>.bg-bed:not(:hover)]:bg-transparent"
 
 /** Holds one or two actions, primary action last. They share the width of the window. Put it beside DialogBody, and nothing but buttons in it. */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {

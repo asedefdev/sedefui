@@ -5,7 +5,7 @@ export default defineItem({
   title: "Access Keys",
   kind: "component",
   group: "Agent",
-  version: "0.1.1",
+  version: "0.1.2",
   tier: "pro",
   summary:
     "The keys of programs and agents, each as long as it lives. The past shows how much it was used, the end is pulled, and a renewed key works together with the old one until nothing needs that any more.",
@@ -115,6 +115,10 @@ export function Keys({ labels }: { labels: AccessKeysLabels }) {
       "Keys open the app, so an agent never sees, makes or closes one. It can tell the app that a key looks wrong, and a person decides.",
   },
   changelog: [
+    {
+      version: "0.1.2",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
     { version: "0.1.1", notes: "A plate lies under the key that is shown below." },
     { version: "0.1.0", notes: "First version." },
   ],

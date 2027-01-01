@@ -5,7 +5,7 @@ export default defineItem({
   title: "Session End",
   kind: "component",
   group: "Overlay",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "The end of a session. It is announced under the work, what was written stays, and it goes on at the same letter.",
@@ -104,5 +104,8 @@ export function Objection(props: Omit<SessionEndProps, "children">) {
   registryDependencies: ["theme", "avatar", "button", "time-left"],
   lib: ["names", "use-now", "use-once"],
   screen: { unavailable: "Only the app knows when a session ends, and it goes around the whole work." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

@@ -5,7 +5,7 @@ export default defineItem({
   title: "Impact Preview",
   kind: "component",
   group: "Agent",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "pro",
   summary:
     "Shows what a change to many records will do before it runs: how many, how, which ones need a look, and whether it can be undone.",
@@ -153,6 +153,10 @@ export function NewTerms() {
     ],
   },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },
   ],

@@ -44,7 +44,7 @@ export function AccountMenuExample({ narrow }: { narrow?: boolean }) {
   const [theme, setTheme] = React.useState<AccountTheme>("device")
   const [density, setDensity] = React.useState<AccountDensity>("standard")
   return (
-    <div className={narrow ? undefined : "w-60 rounded-2xl bg-bed p-(--plate-inset)"}>
+    <div className={narrow ? undefined : "w-60 max-w-full rounded-2xl bg-bed p-(--plate-inset)"}>
       <AccountMenu
         person={{ id: "selin", name: "Selin Acar", letters: "S" }}
         narrow={narrow}

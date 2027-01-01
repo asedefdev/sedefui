@@ -5,7 +5,7 @@ export default defineItem({
   title: "Checklist",
   kind: "component",
   group: "Process",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "Questions that are answered on the spot, with a photo, a note or a number where it is asked for. Says who answered, when, and what is not sent yet.",
@@ -122,5 +122,11 @@ export function GateCheck({ close, ...props }: ChecklistProps & { close: () => v
   registryDependencies: ["button", "file-upload", "rolling-number", "textarea", "theme", "unfold"],
   lib: ["checklist", "plate", "rove"],
   screen: { unavailable: "An answer is what a person has seen. An agent may write the questions, never the answers." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    {
+      version: "0.1.1",
+      notes: "On a phone with much larger text, its buttons go on in a second line instead of reaching past the edge.",
+    },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

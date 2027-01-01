@@ -5,7 +5,7 @@ export default defineItem({
   title: "Tag List",
   kind: "component",
   group: "Input",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "free",
   summary:
     "The labels of a record, on one line however many there are. Those without room are counted, and one place shows and changes all of them.",
@@ -87,5 +87,8 @@ export function SupplierLabels({ tags, value }: { tags: Tag[]; value: string[] }
   registryDependencies: ["badge", "button", "checkbox", "input", "popover", "theme"],
   lib: ["mentions"],
   screen: { unavailable: "Labels are given by people and by rules of the app. To show some, an agent uses Badge." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

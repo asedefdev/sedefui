@@ -110,7 +110,8 @@ function UnsavedChanges({
     const row = list.current?.querySelector<HTMLElement>(`[data-change="${CSS.escape(clashes[0]!.id)}"] .nacre`)
     if (row) passLight(row)
   }
-  const layer = "flex items-center justify-end gap-1 transition duration-200 motion-reduce:transition-none"
+  const layer =
+    "col-start-1 row-start-1 flex flex-wrap items-center justify-end gap-1 transition duration-200 motion-reduce:transition-none"
   return (
     // It keeps its place when there is nothing to save, so nothing moves when it comes.
     <div
@@ -246,7 +247,7 @@ function UnsavedChanges({
               </Button>
             </div>
             {/* The question takes the room that Show leaves, so the buttons before it stay together. */}
-            <div className="relative">
+            <div className="relative grid">
               <div
                 inert={isLeaving || note !== undefined}
                 className={cn(layer, (isLeaving || note !== undefined) && "opacity-0")}
@@ -258,7 +259,10 @@ function UnsavedChanges({
                   {labels.save}
                 </Button>
               </div>
-              <div inert={!isLeaving} className={cn(layer, "absolute inset-y-0 end-0", !isLeaving && "opacity-0")}>
+              <div
+                inert={!isLeaving}
+                className={cn(layer, "@xl:absolute @xl:inset-y-0 @xl:end-0 @xl:flex-nowrap", !isLeaving && "opacity-0")}
+              >
                 <Button size="sm" variant="ghost" onClick={onLeave}>
                   {labels.leaveAnyway}
                 </Button>

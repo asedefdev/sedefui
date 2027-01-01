@@ -5,7 +5,7 @@ export default defineItem({
   title: "Sidebar",
   kind: "component",
   group: "Navigation",
-  version: "0.2.0",
+  version: "0.2.1",
   tier: "free",
   summary:
     "The places of an app at its side. It says where agents work and what waits for the person, and folds to its icons.",
@@ -102,6 +102,10 @@ export function Menu() {
   registryDependencies: ["button", "tooltip", "theme"],
   screen: { unavailable: "It is the way through the app, which is the same whatever an agent shows." },
   changelog: [
+    {
+      version: "0.2.1",
+      notes: "It is never wider than its place, so its button stays on a phone when text is much larger.",
+    },
     { version: "0.2.0", notes: "Numbers roll to their new value, digit by digit." },
     { version: "0.1.0", notes: "First version." },
   ],

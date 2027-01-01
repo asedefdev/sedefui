@@ -5,7 +5,7 @@ export default defineItem({
   title: "Access Review",
   kind: "component",
   group: "Trust",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "Access that is looked at once or twice a year. People who are alike are one question, and what nobody uses comes first.",
@@ -96,5 +96,8 @@ export function Review(props: AccessReviewProps) {
   screen: {
     unavailable: "Who keeps access is decided by a person who answers for it. An agent may only prepare the facts.",
   },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

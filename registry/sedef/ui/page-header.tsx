@@ -256,7 +256,7 @@ function PageState({ className, title, level = 1, text, actions, ...props }: Pag
       {/* The place around them is for the ring of the focus. */}
       <div ref={smoothHeight} className="-m-1 overflow-clip p-1">
         {actions && (
-          <div className="flex flex-wrap items-center gap-(--space-item) pt-(--space-stack) @max-xs/state:*:flex-1">
+          <div className="flex flex-wrap items-center gap-(--space-item) pt-(--space-stack) @max-xs/state:*:min-w-fit @max-xs/state:*:flex-1">
             {actions}
           </div>
         )}

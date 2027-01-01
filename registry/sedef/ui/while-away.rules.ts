@@ -5,7 +5,7 @@ export default defineItem({
   title: "While Away",
   kind: "component",
   group: "Agent",
-  version: "0.1.0",
+  version: "0.1.1",
   tier: "pro",
   summary:
     "What agents did while nobody looked. The night is a bed with the work where it happened, and first comes what waits for the person.",
@@ -134,5 +134,8 @@ export function Answers({ answer }: { answer: (id: string) => void }) {
   registryDependencies: ["button", "rolling-number", "theme", "unfold"],
   lib: ["away", "draw", "lanes", "mark", "plate", "pull", "rove", "time", "use-once", "use-size"],
   screen: { unavailable: "It says what was done and what can be undone. Only the app knows that." },
-  changelog: [{ version: "0.1.0", notes: "First version." }],
+  changelog: [
+    { version: "0.1.1", notes: "On a phone with much larger text, its buttons stay on the screen." },
+    { version: "0.1.0", notes: "First version." },
+  ],
 })

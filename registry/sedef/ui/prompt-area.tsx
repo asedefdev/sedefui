@@ -365,6 +365,8 @@ function PromptInput({
           // While Enter chooses a word in an input method, it does nothing else.
           if (event.defaultPrevented || event.nativeEvent.isComposing || mentions.onKeyDown(event)) return
           if (event.key !== "Enter" || event.shiftKey) return
+          // The keyboard on a phone has no Shift and Enter. There Enter starts a new line, and the button sends.
+          if (!event.metaKey && !event.ctrlKey && matchMedia("(pointer: coarse)").matches) return
           event.preventDefault()
           event.currentTarget.form?.requestSubmit()
         }}
