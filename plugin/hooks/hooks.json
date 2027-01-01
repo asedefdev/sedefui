@@ -1,0 +1,40 @@
+{
+  "description": "After a .tsx or .jsx file is written, says what the change broke. Silent in projects without Sedef UI.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Write(*.tsx)",
+            "command": "npx -y --prefer-offline sedefui@latest check --hook",
+            "timeout": 30,
+            "statusMessage": "Checking the screen"
+          },
+          {
+            "type": "command",
+            "if": "Write(*.jsx)",
+            "command": "npx -y --prefer-offline sedefui@latest check --hook",
+            "timeout": 30,
+            "statusMessage": "Checking the screen"
+          },
+          {
+            "type": "command",
+            "if": "Edit(*.tsx)",
+            "command": "npx -y --prefer-offline sedefui@latest check --hook",
+            "timeout": 30,
+            "statusMessage": "Checking the screen"
+          },
+          {
+            "type": "command",
+            "if": "Edit(*.jsx)",
+            "command": "npx -y --prefer-offline sedefui@latest check --hook",
+            "timeout": 30,
+            "statusMessage": "Checking the screen"
+          }
+        ]
+      }
+    ]
+  }
+}

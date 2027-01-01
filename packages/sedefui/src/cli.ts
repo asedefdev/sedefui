@@ -116,6 +116,8 @@ async function main([command, ...args]: string[]): Promise<number> {
       return 0
     }
     case "check":
+      // For the plugin: what an agent has just written comes in on stdin.
+      if (args[0] === "--hook") return (await import("./hook")).runHook()
       return (await import("@sedef/check")).runCheck(args, self.name)
     case "mcp":
       await (await import("@sedef/mcp")).serve(args[0], self.isWhole ? self.name : undefined)

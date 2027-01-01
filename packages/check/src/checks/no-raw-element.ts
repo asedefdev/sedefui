@@ -33,8 +33,9 @@ const isUncertain = (element: Element) => {
   const type = readProp(element, "type")
   return element.tag === "input" && (type === "unknown" || (type === undefined && element.hasSpread))
 }
-/** In render={<button />}, a Sedef part gives the element its look. */
-const wearsPart = (element: Element) => element.viaProp === "render" && element.parent?.sedef !== undefined
+/** The props whose element gets its look and its content from the Sedef part, such as render={<button />}. */
+const slots = ["render", "recordLink"]
+const wearsPart = (element: Element) => slots.includes(element.viaProp ?? "") && element.parent?.sedef !== undefined
 
 /** Where Sedef has a component, the HTML element is not used in its place. */
 export const noRawElement: Check = ({ elements }) =>

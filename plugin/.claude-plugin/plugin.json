@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "sedefui",
+  "displayName": "Sedef UI",
+  "description": "Your agent finds the right piece of Sedef UI, builds with it, and hears at once where a screen breaks a rule.",
+  "author": { "name": "Sedef UI", "url": "https://sedefui.dev" },
+  "homepage": "https://sedefui.dev/agents",
+  "repository": "https://github.com/asedefdev/sedefui",
+  "license": "MIT",
+  "keywords": ["react", "tailwindcss", "components", "design-system", "accessibility"]
+}

@@ -126,10 +126,17 @@ These checks catch common mistakes. They do not prove that a screen is accessibl
 
 ## Connect an agent
 
-Add the MCP server to your agent's configuration. It reads only files inside one folder: the one you pass as its argument, or else the one it is started in. It never writes files or uses the network.
+**Claude Code** has a [plugin](plugin/README.md). It brings the server below, tells your agent how to go from a request to a finished screen, and checks every screen the moment it is written:
+
+```bash
+claude plugin marketplace add asedefdev/sedefui
+claude plugin install sedefui@sedef
+```
+
+**Every other agent** speaks MCP. Add the server to its configuration. It reads only files inside one folder: the one you pass as its argument, or else the one it is started in. It never writes files or uses the network.
 
 ```json
-{ "mcpServers": { "sedef": { "command": "npx", "args": ["-y", "sedefui", "mcp"] } } }
+{ "mcpServers": { "sedef": { "command": "npx", "args": ["-y", "sedefui@latest", "mcp"] } } }
 ```
 
 It offers four tools: `search`, `get_item`, `get_guidelines` and `check`. `search` answers with five names at most, each with one sentence that says why, so your agent does not read through the whole catalog.

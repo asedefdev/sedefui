@@ -18,6 +18,7 @@ test.each([
   `<input type="range" />`,
   `<a href="/">Home</a>`,
   `<DropdownMenuItem render={<button type="button" />}>Copy</DropdownMenuItem>`,
+  `<DataTable recordLink={(row) => <button type="button" onClick={() => open(row)} />} />`,
 ])("allows %s", (jsx) => expect(checkJsx(jsx)).toEqual([]))
 
 test.each([`<input {...props.getInputProps()} />`, `<input type={props.type} />`])(

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "sedef",
+  "description": "Sedef UI for your coding agent",
+  "owner": { "name": "Sedef UI", "url": "https://sedefui.dev" },
+  "plugins": [
+    {
+      "name": "sedefui",
+      "source": "./plugin",
+      "description": "Your agent finds the right piece of Sedef UI, builds with it, and hears at once where a screen breaks a rule.",
+      "category": "design"
+    }
+  ]
+}

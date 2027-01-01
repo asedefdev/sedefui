@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "sedef": { "command": "npx", "args": ["-y", "sedefui@latest", "mcp"] }
+  }
+}

@@ -2,6 +2,12 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.6
+
+- New: a plugin for Claude Code. It brings the MCP server, tells your agent how to go from a request to a finished screen, and checks every `.tsx` and `.jsx` file the moment it is written. Your agent only hears about what its own change broke, and nothing at all in a project without Sedef UI. [plugin/README.md](plugin/README.md) says how to install it.
+- `check` no longer finds fault with a plain `<button>` in the `recordLink` of a `data-table`. That is how a row opens something that has no address of its own.
+- The setup for other agents now asks for `sedefui@latest`. Without it, `npx` could go on starting an old version that was still on your computer. If you have set it up before, add `@latest` in your configuration.
+
 ## 0.5.5
 
 - `search` in the MCP server gives five answers at most, the best first, each with one sentence that says why. A whole screen comes first when it fits what you build. An answer used to take up to 11,000 tokens, and now it takes about a hundred.
