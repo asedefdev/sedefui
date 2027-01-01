@@ -15,12 +15,17 @@ You need React 19 and Tailwind CSS 4.
 
 Yarn 1 has no `dlx`. Use the line for npm there: whatever the lockfile in your project says is what installs the packages.
 
-| Command                | What it does                                                           |
-| ---------------------- | ---------------------------------------------------------------------- |
-| `sedefui add <name>`   | Copies components, whole screens and themes, with everything they need |
-| `sedefui list`         | Shows everything that can be added                                     |
-| `sedefui check <path>` | Checks your screens against the rules, for people and for CI           |
-| `sedefui mcp`          | Starts the MCP server, so that your coding agent knows the rules       |
+| Command                  | What it does                                                            |
+| ------------------------ | ----------------------------------------------------------------------- |
+| `sedefui add <name>`     | Copies components, whole screens and themes, with everything they need  |
+| `sedefui search <words>` | Finds what fits a need, such as "approve invoices"                      |
+| `sedefui show <name>`    | Says when to use it, its parts and how to install it                    |
+| `sedefui list`           | Shows everything that can be added                                      |
+| `sedefui check <path>`   | Checks your screens against the rules, for people and for CI            |
+| `sedefui guide`          | Tells coding agents in your project how to use all this, in `AGENTS.md` |
+| `sedefui mcp`            | Starts the MCP server, so that your coding agent knows the rules        |
+
+The first `add` in a project asks whether your coding agent should know about Sedef UI, and writes nothing without a yes. `guide` adds the same lines later, and brings them up to date. Everything else in those files stays as it is.
 
 `add` never replaces a file that you have changed. With `--overwrite` it does, but only for what you name: `add dialog --overwrite` takes the newest dialog and leaves your button and your colors alone. With `--dry-run` it only says what it would do. The source of what is free is inside this package, so it also works with an internal npm mirror.
 

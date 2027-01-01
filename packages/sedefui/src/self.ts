@@ -7,3 +7,5 @@ export const self = JSON.parse(readFileSync(new URL("../package.json", import.me
   /** Pro is inside, so nothing needs a key. */
   isWhole?: boolean
 }
+/** How people and agents run it, whether or not it is installed. */
+export const command = self.isWhole ? `npx ${self.name}` : `npx ${self.name}@latest`

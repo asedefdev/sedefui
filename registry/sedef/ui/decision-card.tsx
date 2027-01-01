@@ -146,12 +146,15 @@ function DecisionCard({
           >
             {/* The card follows the change of these words, and glides to its new height. */}
             <span className="sr-only">{isFolded ? openLabel : closeLabel}</span>
-            <ChevronDownIcon
-              className={cn(
-                "size-(--icon-size) transition-transform duration-200 motion-reduce:transition-none",
-                !isFolded && "rotate-180",
-              )}
-            />
+            {/* As wide as the words of the outcome. Where they need the whole card, the arrow goes up to the mark. */}
+            <span className="@container/fold flex flex-1 items-center justify-end self-stretch ps-[calc(var(--space-section)+var(--icon-size)+0.625rem)]">
+              <ChevronDownIcon
+                className={cn(
+                  "size-(--icon-size) shrink-0 transition-transform duration-200 motion-reduce:transition-none @max-[8rem]/fold:mt-[calc(var(--space-stack)+(1.5rem-var(--icon-size))/2)] @max-[8rem]/fold:self-start",
+                  !isFolded && "rotate-180",
+                )}
+              />
+            </span>
           </button>
         )}
       </div>
@@ -965,7 +968,7 @@ function DecisionOutcome({ className, aside, time, children, ...props }: Decisio
         last,
         state === "failed" && "row-start-19",
         // The arrow that opens the card stands at the end.
-        "group-data-line/decision:row-start-1 group-data-line/decision:mt-0! group-data-line/decision:pe-[calc(var(--icon-size)+0.625rem)]",
+        "group-data-line/decision:row-start-1 group-data-line/decision:mt-0! [--arrow:calc(var(--icon-size)+0.625rem)] group-data-line/decision:pe-(--arrow)",
         className,
       )}
       {...props}
@@ -981,8 +984,8 @@ function DecisionOutcome({ className, aside, time, children, ...props }: Decisio
           <Icon className="size-[calc(var(--icon-size)*0.875)]" strokeWidth={2.5} />
         </span>
       )}
-      {/* One line, as long as there is room for one. In a narrow card or with very large text it goes on below, and in the end only the outcome and its time are left until the card is opened. */}
-      <span className="flex min-w-0 flex-1 flex-col items-start @max-[8rem]/outcome:basis-full @min-[12rem]/outcome:flex-row @min-[12rem]/outcome:items-center @min-[12rem]/outcome:gap-2.5">
+      {/* One line, as long as there is room for one. In a narrow card or with very large text it goes on below, and in the end only the outcome and its time are left until the card is opened. They then go on under the arrow, which stands in the first line. */}
+      <span className="flex min-w-0 flex-1 flex-col items-start @max-[8rem]/outcome:basis-full group-data-line/decision:@max-[8rem]/outcome:-me-(--arrow) group-data-line/decision:@max-[8rem]/outcome:basis-[calc(100%+var(--arrow))] @min-[12rem]/outcome:flex-row @min-[12rem]/outcome:items-center @min-[12rem]/outcome:gap-2.5">
         <span className="min-w-0 group-data-folded/decision:@min-[12rem]/outcome:truncate">{children}</span>
         {aside !== undefined && (
           <span className="min-w-0 font-normal text-muted-foreground group-data-folded/decision:@max-[8rem]/outcome:hidden group-data-folded/decision:@min-[12rem]/outcome:grow group-data-folded/decision:@min-[12rem]/outcome:basis-0 group-data-folded/decision:@min-[12rem]/outcome:truncate">

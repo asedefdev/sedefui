@@ -9,7 +9,16 @@ export default defineItem({
   tier: "free",
   summary:
     "Shows which fields an agent filled in and from where, and never lets an agent overwrite what a person typed.",
-  keywords: ["ai autofill", "suggested value", "provenance", "source", "accept", "revert", "human in the loop"],
+  keywords: [
+    "ai autofill",
+    "suggested value",
+    "provenance",
+    "source",
+    "accept",
+    "revert",
+    "human in the loop",
+    "who changed this field",
+  ],
   useWhen: [
     "An agent fills in a form that a person is responsible for.",
     "People and an agent work on the same form at the same time.",

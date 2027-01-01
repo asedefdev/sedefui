@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs"
-import { resolve } from "node:path"
+import { basename, resolve } from "node:path"
+import { createInterface } from "node:readline/promises"
 import { parseArgs } from "node:util"
 import type { Items } from "./add"
-import { self } from "./self"
+import { command as ours, self } from "./self"
 
 const usage = `Usage: ${self.name} <command>
 
@@ -17,13 +18,36 @@ const usage = `Usage: ${self.name} <command>
                     have changed it. Everything else stays as it is
     --dry-run       Says what would happen, and changes nothing
     --cwd <folder>  Another project than the one you are in
+  search <words...> Finds what fits a need, such as "approve invoices"
+  show <name>       Says when to use it, its parts and how to install it.
+                    "show guidelines" has the rules for whole screens
   list              Shows everything that can be added
   check <path...>   Checks your screens against the rules
+  guide             Tells coding agents in this project how to use Sedef UI, with
+                    a few lines in AGENTS.md. Takes --dry-run and --cwd, too
   mcp [folder]      Starts the MCP server for coding agents
 
   --version         Says which version this is`
 
 const readItems = () => JSON.parse(readFileSync(new URL("../items.json", import.meta.url), "utf8")) as Items
+
+/** Asks a person before anything is written into the files that their agents read. Where nobody can answer, it only names the command. */
+async function offerGuide(cwd: string) {
+  const { guideFiles, hasGuide, writeGuide } = await import("./guide")
+  if (hasGuide(cwd)) return
+  const files = guideFiles(cwd).join(" and ")
+  if (!process.stdin.isTTY || !process.stdout.isTTY || process.env.CI) {
+    console.log(`\nTo tell coding agents how to use Sedef UI, with a few lines in ${files}: ${ours} guide`)
+    return
+  }
+  const line = createInterface({ input: process.stdin, output: process.stdout })
+  const answer = await line.question(
+    `\nDo you work with a coding agent? A few lines in ${files} tell it how to find and use Sedef UI. Add them? (y/N) `,
+  )
+  line.close()
+  if (/^y(es)?$/i.test(answer.trim())) writeGuide(cwd, {})
+  else console.log(`Nothing was added. For later: ${ours} guide`)
+}
 
 async function main([command, ...args]: string[]): Promise<number> {
   switch (command) {
@@ -40,11 +64,37 @@ async function main([command, ...args]: string[]): Promise<number> {
       if (positionals.length === 0)
         throw new Error(`Which one? Such as: ${self.name} add button. "${self.name} list" shows everything.`)
       const { add } = await import("./add")
-      await add(positionals, readItems(), {
-        cwd: resolve(values.cwd),
+      const cwd = resolve(values.cwd)
+      const { files } = await add(positionals, readItems(), {
+        cwd,
         overwrite: values.overwrite,
         dryRun: values["dry-run"],
       })
+      // The theme comes only once, so nobody is asked a second time.
+      const isFirst = files.some(({ path, state }) => basename(path) === "sedef.css" && state === "new")
+      if (isFirst && !values["dry-run"]) await offerGuide(cwd)
+      return 0
+    }
+    case "search":
+    case "show": {
+      const asked = args.join(" ").trim()
+      if (asked === "")
+        throw new Error(
+          command === "search"
+            ? `What for? Such as: ${ours} search "approve invoices"`
+            : `Which one? Such as: ${ours} show button`,
+        )
+      const { searchText, showText } = await import("./show")
+      console.log(command === "search" ? searchText(asked) : showText(asked, process.cwd()))
+      return 0
+    }
+    case "guide": {
+      const { values } = parseArgs({
+        args,
+        options: { "dry-run": { type: "boolean", default: false }, cwd: { type: "string", default: "." } },
+      })
+      const { writeGuide } = await import("./guide")
+      writeGuide(resolve(values.cwd), { dryRun: values["dry-run"] })
       return 0
     }
     case "list": {

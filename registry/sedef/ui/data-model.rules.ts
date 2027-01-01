@@ -20,6 +20,8 @@ export default defineItem({
     "canvas",
     "lookup field",
     "data structure",
+    "erd",
+    "entity relationship diagram",
   ],
   useWhen: [
     "People who are no developers build an app of their own, and records of one kind belong to records of another.",

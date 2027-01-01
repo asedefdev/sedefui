@@ -9,7 +9,17 @@ export default defineItem({
   tier: "free",
   summary:
     "The places of an app at its side. It says where agents work and what waits for the person, and folds to its icons.",
-  keywords: ["side menu", "side nav", "navigation", "rail", "app menu", "workspace menu", "drawer"],
+  keywords: [
+    "side menu",
+    "side nav",
+    "navigation",
+    "rail",
+    "app menu",
+    "workspace menu",
+    "drawer",
+    "navbar",
+    "side navigation",
+  ],
   useWhen: [
     "An app has five or more places that people go back and forth between.",
     "People should see from anywhere which place has something for them.",

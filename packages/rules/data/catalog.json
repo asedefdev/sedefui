@@ -2528,7 +2528,9 @@
       "sent files",
       "direct message",
       "chat bubble",
-      "mobile chat"
+      "mobile chat",
+      "chat message",
+      "streaming response"
     ],
     "useWhen": [
       "People and agents talk about the same piece of work.",
@@ -2729,7 +2731,7 @@
     "title": "Decision Card",
     "kind": "component",
     "group": "Agent",
-    "version": "0.5.5",
+    "version": "0.5.6",
     "tier": "free",
     "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
     "keywords": [
@@ -3031,6 +3033,10 @@
       ]
     },
     "changelog": [
+      {
+        "version": "0.5.6",
+        "notes": "In a folded card with very large text on a phone, a word no longer breaks before its last letter. The arrow goes up to the mark, and the words get the whole width."
+      },
       {
         "version": "0.5.5",
         "notes": "A folded card keeps its outcome in sight with very large text on a phone, and the time no longer lies under the arrow. The name of the agent, the item and the source have room as well: what does not fit beside them goes below."
@@ -3385,7 +3391,8 @@
       "source",
       "accept",
       "revert",
-      "human in the loop"
+      "human in the loop",
+      "who changed this field"
     ],
     "useWhen": [
       "An agent fills in a form that a person is responsible for.",
@@ -3863,7 +3870,9 @@
       "mark as read",
       "unread",
       "approvals",
-      "requests"
+      "requests",
+      "notification bell",
+      "notification list"
     ],
     "useWhen": [
       "Agents and people need answers from somebody who is not always there.",
@@ -7060,7 +7069,8 @@
       "select all",
       "column visibility",
       "saved view",
-      "server-side table"
+      "server-side table",
+      "bulk actions"
     ],
     "useWhen": [
       "People look through more records than fit on a screen.",
@@ -12279,7 +12289,8 @@
       "okr",
       "sales target",
       "on track",
-      "budget"
+      "budget",
+      "gauge"
     ],
     "useWhen": [
       "Something has to be reached by a day, and people ask whether it will be.",
@@ -12710,7 +12721,8 @@
       "storage",
       "meter",
       "percent used",
-      "remaining"
+      "remaining",
+      "token usage"
     ],
     "useWhen": [
       "A plan gives a fixed amount for a time, and people want to know how much of it is left.",
@@ -13208,7 +13220,8 @@
       "punch list",
       "offline form",
       "evidence",
-      "checkboxes"
+      "checkboxes",
+      "todo list"
     ],
     "useWhen": [
       "Somebody walks through a place and answers the same questions about it: a gate, a truck, a machine, a shop.",
@@ -13813,7 +13826,9 @@
       "lead time",
       "pipeline",
       "operations",
-      "backlog"
+      "backlog",
+      "flow diagram",
+      "flowchart"
     ],
     "useWhen": [
       "Work goes through the same steps every day, and somebody has to see where it piles up.",
@@ -15734,7 +15749,8 @@
       "redacted",
       "bank account",
       "break glass",
-      "shoulder surfing"
+      "shoulder surfing",
+      "mask personal data"
     ],
     "useWhen": [
       "A screen holds something that most people do not need most of the time, such as a bank account, a salary or an identity number.",
@@ -16232,7 +16248,9 @@
       "node editor",
       "canvas",
       "lookup field",
-      "data structure"
+      "data structure",
+      "erd",
+      "entity relationship diagram"
     ],
     "useWhen": [
       "People who are no developers build an app of their own, and records of one kind belong to records of another.",
@@ -16955,7 +16973,9 @@
       "revert",
       "rollback",
       "change log",
-      "preview changes"
+      "preview changes",
+      "feature flag",
+      "gradual rollout"
     ],
     "useWhen": [
       "Somebody changed a form, a view or a rule that many people work with, and it should become real.",
@@ -22393,7 +22413,8 @@
       "history",
       "natural language search",
       "find anything",
-      "omnibox"
+      "omnibox",
+      "search bar"
     ],
     "useWhen": [
       "People look for a record or a place from anywhere in the app.",
@@ -22984,6 +23005,7 @@
     "summary": "A list of actions that opens from a button.",
     "keywords": [
       "menu",
+      "dropdown",
       "actions menu",
       "overflow menu",
       "more button",
@@ -23223,9 +23245,9 @@
     "tier": "free",
     "summary": "A small panel next to the control that opens it, for a few settings or details.",
     "keywords": [
-      "popup",
       "panel",
       "filter panel",
+      "popup",
       "details",
       "flyout"
     ],
@@ -24411,7 +24433,9 @@
       "rail",
       "app menu",
       "workspace menu",
-      "drawer"
+      "drawer",
+      "navbar",
+      "side navigation"
     ],
     "useWhen": [
       "An app has five or more places that people go back and forth between.",
@@ -24660,7 +24684,8 @@
       "checkout",
       "long-running job",
       "deployment",
-      "live log"
+      "live log",
+      "step indicator"
     ],
     "useWhen": [
       "A task has three to six steps that must be done in order.",
@@ -26759,7 +26784,8 @@
       "scan",
       "pdf page",
       "photo viewer",
-      "pan and zoom"
+      "pan and zoom",
+      "pdf viewer"
     ],
     "useWhen": [
       "People have to see for themselves that a number stands on the paper it was read from.",
@@ -27588,7 +27614,9 @@
       "upload progress",
       "batch job",
       "background job",
-      "long running task"
+      "long running task",
+      "loader",
+      "spinner"
     ],
     "useWhen": [
       "Work on many records takes longer than a few seconds, such as reading a file or sending letters.",

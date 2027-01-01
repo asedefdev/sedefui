@@ -132,7 +132,17 @@ Add the MCP server to your agent's configuration. It reads only files inside one
 { "mcpServers": { "sedef": { "command": "npx", "args": ["-y", "sedefui", "mcp"] } } }
 ```
 
-It offers four tools: `search`, `get_item`, `get_guidelines` and `check`.
+It offers four tools: `search`, `get_item`, `get_guidelines` and `check`. `search` answers with five names at most, each with one sentence that says why, so your agent does not read through the whole catalog.
+
+An agent without MCP can use the same things as commands:
+
+```bash
+npx sedefui@latest search "approve invoices"
+npx sedefui@latest show dialog
+npx sedefui@latest guide
+```
+
+`guide` adds a few lines to `AGENTS.md` that tell every agent in the project how to find and use what is here. Where there is a `CLAUDE.md` that does not bring `AGENTS.md` in, it gets them too. What you have written in these files stays as it is, and running it again only brings those lines up to date. The first `add` in a project asks whether you want them.
 
 ## Work on Sedef
 

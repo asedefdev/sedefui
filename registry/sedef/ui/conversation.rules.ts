@@ -23,6 +23,8 @@ export default defineItem({
     "direct message",
     "chat bubble",
     "mobile chat",
+    "chat message",
+    "streaming response",
   ],
   useWhen: [
     "People and agents talk about the same piece of work.",

@@ -19,6 +19,7 @@ export default defineItem({
     "pdf page",
     "photo viewer",
     "pan and zoom",
+    "pdf viewer",
   ],
   useWhen: [
     "People have to see for themselves that a number stands on the paper it was read from.",

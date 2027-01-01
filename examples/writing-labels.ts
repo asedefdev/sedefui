@@ -22,7 +22,7 @@ export function labelsOf(language: Language): EditorLabels {
       "Taşı. Alt ve ok tuşlarıyla da taşınır",
       "انقل. يمكن النقل أيضًا بمفتاح Alt والأسهم",
     ),
-    written: t("Written by agents", "Agent'ın yazdıkları", "ما كتبه الوكيل"),
+    written: t("Written by agents", "Ajanın yazdıkları", "ما كتبه الوكيل"),
     wrote: (author, approvedBy) =>
       t(
         `${author.name} wrote this sentence${approvedBy ? `, ${approvedBy.id === "you" ? "you" : approvedBy.name} approved it` : ""}`,

@@ -117,6 +117,8 @@ export interface Screen {
   title: string
   group: ScreenGroup
   tier: Tier
+  /** Other names people search for. */
+  keywords: string[]
   summary: string
   /** What it is made of, by the names of the items. All of them are there when it opens, and the one that is seen first comes first. */
   pieces: string[]

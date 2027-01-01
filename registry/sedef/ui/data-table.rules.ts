@@ -19,6 +19,7 @@ export default defineItem({
     "column visibility",
     "saved view",
     "server-side table",
+    "bulk actions",
   ],
   useWhen: [
     "People look through more records than fit on a screen.",

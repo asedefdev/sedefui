@@ -4,19 +4,20 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { checkPaths, type CheckReport, checkSource } from "@sedef/check"
 import {
+  closest,
   type GuidelineTopic,
   guidelines,
   installCommand,
-  type ItemRules,
   loadCatalog,
   type Screen,
   screens,
+  search,
 } from "@sedef/rules"
 import { findKey } from "@sedef/rules/key"
 import { z } from "zod"
 
 const instructions = (isWhole: boolean) =>
-  `Sedef UI components are installed as source code. Before you build a screen, use search and get_item to pick components and read their rules, and get_guidelines for layout, density, copy, states and motion. Search also names ready screens with several components at work together: when one is close to what you build, install it, or read it, and put the real data in. ${
+  `Sedef UI components are installed as source code. Before you build a screen, use search and get_item to pick components and read their rules, and get_guidelines for layout, density, copy, states and motion. Search also finds whole ready screens, whose names start with screen-: when one is close to what you build, install it, or read it, and put the real data in. ${
     isWhole
       ? "This project has all of Sedef UI Pro: every item can be installed, whatever its tier, and none needs a key."
       : "The rules of every item are open, but the code of one whose tier is pro needs a key, and get_item says whether this project has one. If it has none, tell the person before you choose that item, and name the free one that comes closest."
@@ -31,58 +32,6 @@ const succeed = (
 ): CallToolResult => ({ content: [{ type: "text", text }], structuredContent })
 const fail = (message: string): CallToolResult => ({ content: [{ type: "text", text: message }], isError: true })
 
-const fillers = new Set([
-  "the",
-  "and",
-  "for",
-  "with",
-  "that",
-  "this",
-  "one",
-  "some",
-  "any",
-  "you",
-  "want",
-  "need",
-  "use",
-  "component",
-  "before",
-  "after",
-])
-/** Words worth matching, without a plural s, so "buttons" finds "button". */
-const words = (text: string) =>
-  (text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? [])
-    .filter((word) => !fillers.has(word))
-    .map((word) => (word.length > 3 ? word.replace(/s$/, "") : word))
-    .filter((word) => !fillers.has(word))
-
-/** Counts matching words. The name weighs most, and more when the query covers all of it, then other names for it, then what it is, then when to use it. */
-function relevance(item: ItemRules, query: string[]): number {
-  const name = [...new Set(words(`${item.name} ${item.title}`))]
-  const named = name.filter((word) => query.includes(word)).length
-  const fields: [number, string][] = [
-    [
-      5,
-      words(item.keywords.join(" "))
-        .filter((word) => !name.includes(word))
-        .join(" "),
-    ],
-    [3, item.summary],
-    [2, item.useWhen.join(" ")],
-    [1, item.parts.map((part) => `${part.name} ${part.description}`).join(" ")],
-  ]
-  return fields.reduce(
-    (total, [weight, text]) => {
-      const present = new Set(words(text))
-      return total + weight * query.filter((word) => present.has(word)).length
-    },
-    named * 8 +
-      (6 * named) / Math.max(name.length, 1) +
-      // The whole question is another name for it.
-      (query.length > 0 && item.keywords.some((keyword) => words(keyword).join(" ") === query.join(" ")) ? 4 : 0),
-  )
-}
-
 /** A screen as an item. Its file is where the install command puts it. */
 const asItem = ({ name, title, tier, summary, pieces, component, file, languages }: Screen) => ({
   name: `screen-${name}`,
@@ -95,11 +44,6 @@ const asItem = ({ name, title, tier, summary, pieces, component, file, languages
   madeOf: pieces,
   languages,
 })
-const fits = ({ name, title, short, summary, ask }: Screen, query: string[]) => {
-  const [names, texts] = [new Set(words(`${name} ${title} ${short}`)), new Set(words(`${summary} ${ask}`))]
-  return query.reduce((sum, word) => sum + (names.has(word) ? 3 : texts.has(word) ? 1 : 0), 0)
-}
-
 const isInside = (root: string, path: string) => {
   const way = relative(root, path)
   return way !== ".." && !way.startsWith(`..${sep}`) && !isAbsolute(way)
@@ -129,41 +73,29 @@ const proNote = (hasKey: boolean) => ({
 /** The MCP server. It reads the catalog, and checks only files inside root. `whole` is the name of a package that has Pro inside. */
 export function createServer({ root, whole }: { root: string; whole?: string }): McpServer {
   const catalog = loadCatalog()
-  const names = [...catalog.map((item) => item.name), ...screens.map(({ name }) => `screen-${name}`)].join(", ")
+  const names = [...catalog.map((item) => item.name), ...screens.map(({ name }) => `screen-${name}`)]
   const server = new McpServer({ name: "sedef", version: "0.1.0" }, { instructions: instructions(whole !== undefined) })
 
-  const found = z.object({
-    name: z.string(),
-    title: z.string(),
-    summary: z.string(),
-    tier: z.enum(["free", "pro"]),
-  })
+  const found = z.array(z.object({ name: z.string(), tier: z.enum(["free", "pro"]), why: z.string() }))
 
   server.registerTool(
     "search",
     {
       title: "Search Sedef items",
       description:
-        "Find Sedef UI components by name or by what you need, for example 'modal' or 'text input'. Whole screens that fit come beside them.",
+        "Find the right Sedef UI piece by what you need, in a few English words: 'approve payments', 'customer detail page' or 'date range'. Returns at most five, the best first, each with one sentence that says why. A name that starts with screen- is a whole ready screen: when one is close, it saves the most work.",
       inputSchema: { query: z.string().min(1) },
-      outputSchema: { items: z.array(found), screens: z.array(found).optional() },
+      outputSchema: { items: found },
       annotations: readOnly,
     },
     ({ query }) => {
-      const items = catalog
-        .map((item) => ({ item, score: relevance(item, words(query)) }))
-        .filter(({ score }) => score > 0)
-        .sort((a, b) => b.score - a.score)
-        .map(({ item: { name, title, summary, tier } }) => ({ name, title, summary, tier }))
-      const whole = screens
-        .map((screen) => ({ screen, score: fits(screen, words(query)) }))
-        .filter(({ score }) => score > 0)
-        .sort((a, b) => b.score - a.score)
-        .map(({ screen: { name, title, summary, tier } }) => ({ name: `screen-${name}`, title, summary, tier }))
-      if (whole.length > 0) return succeed({ items, screens: whole })
+      const items = search(query)
       return items.length > 0
         ? succeed({ items })
-        : succeed({ items }, `Nothing matches "${query}". Sedef has: ${names}.`)
+        : succeed(
+            { items },
+            `Nothing matches "${query}". Say what the person does there, or what such a thing is usually called, as in "approve invoices" or "date range".`,
+          )
     },
   )
 
@@ -185,7 +117,10 @@ export function createServer({ root, whole }: { root: string; whole?: string }):
     ({ name }) => {
       const screen = screens.find((entry) => `screen-${entry.name}` === name)
       const item = screen ? asItem(screen) : catalog.find((entry) => entry.name === name)
-      if (!item) return fail(`Sedef has no item named "${name}". Valid names: ${names}.`)
+      if (!item)
+        return fail(
+          `Sedef has no item named "${name}". Close to it are ${closest(name, names, 5).join(", ")}. To find one by what it does, use search.`,
+        )
       const commandFor = (one: string) => (whole ? `npx ${whole} add ${one}` : installCommand(one))
       return succeed({
         item,

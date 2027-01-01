@@ -8,7 +8,7 @@ export default defineItem({
   version: "0.1.1",
   tier: "free",
   summary: "A small panel next to the control that opens it, for a few settings or details.",
-  keywords: ["popup", "panel", "filter panel", "details", "flyout"],
+  keywords: ["panel", "filter panel", "popup", "details", "flyout"],
   useWhen: [
     "A control needs a few extra fields, such as filters for a table.",
     "The user should keep seeing the page behind it.",

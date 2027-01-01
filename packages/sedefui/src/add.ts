@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { basename, dirname, join } from "node:path"
+import { closest } from "@sedef/rules/closest"
 import { findKey } from "@sedef/rules/key"
 import { bringPro } from "./paid"
 import { findProject, type PackageManager, type Place, type Project, relativeImport } from "./project"
@@ -25,13 +26,6 @@ export interface Items {
   paid: string[]
 }
 
-/** How alike two names are, from 0 to 1, by the pairs of letters they share. */
-function likeness(a: string, b: string): number {
-  const pairs = (word: string) => new Set(Array.from({ length: word.length - 1 }, (_, at) => word.slice(at, at + 2)))
-  const [one, two] = [pairs(a), pairs(b)]
-  return (2 * [...one].filter((pair) => two.has(pair)).length) / (one.size + two.size || 1)
-}
-
 /** Names may be written as shadcn writes them, with @sedef/ in front. */
 const plain = (name: string) => name.replace(/^@sedef\//, "")
 
@@ -48,8 +42,8 @@ export async function resolve(
   const asked = ["theme", ...names.map(plain)]
   for (const name of asked) {
     if (isKnown(name)) continue
-    const [closest] = [...free.keys(), ...paid].sort((a, b) => likeness(b, name) - likeness(a, name))
-    throw new Error(`There is no ${name}. Did you mean ${closest}? "${self.name} list" shows everything.`)
+    const [near] = closest(name, [...free.keys(), ...paid])
+    throw new Error(`There is no ${name}. Did you mean ${near}? "${self.name} list" shows everything.`)
   }
 
   const here = new Map<string, Item>()

@@ -9,7 +9,17 @@ export default defineItem({
   tier: "free",
   summary:
     "How much of a fixed allowance is used, and by whom. Each one has its own piece of the bar under its name, at its place in the whole.",
-  keywords: ["quota", "allowance", "plan limit", "monthly limit", "storage", "meter", "percent used", "remaining"],
+  keywords: [
+    "quota",
+    "allowance",
+    "plan limit",
+    "monthly limit",
+    "storage",
+    "meter",
+    "percent used",
+    "remaining",
+    "token usage",
+  ],
   useWhen: [
     "A plan gives a fixed amount for a time, and people want to know how much of it is left.",
     "Several agents, people or projects use up the same amount.",

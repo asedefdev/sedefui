@@ -121,7 +121,7 @@ function wordsOf(language: Language) {
     afterAll: t("It was for me after all", "Aslında banaydı", "بل كانت لي"),
     table: t("Accounts payable", "Borç hesapları", "الحسابات الدائنة"),
     many: (people: number) =>
-      t(`${count(people)} people and an agent`, `${count(people)} kişi ve bir agent`, `${count(people)} أشخاص ووكيل`),
+      t(`${count(people)} people and an agent`, `${count(people)} kişi ve bir ajan`, `${count(people)} أشخاص ووكيل`),
     free: t("Still free", "Hâlâ boş", "ما زال شاغرًا"),
     place: t("Your place", "Sizin yeriniz", "مكانك"),
     now: t("new today", "bugün geldi", "جديد اليوم"),

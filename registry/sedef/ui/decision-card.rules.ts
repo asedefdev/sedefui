@@ -5,7 +5,7 @@ export default defineItem({
   title: "Decision Card",
   kind: "component",
   group: "Agent",
-  version: "0.5.5",
+  version: "0.5.6",
   tier: "free",
   summary:
     "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
@@ -322,6 +322,11 @@ export function Reminders({ send }: { send: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.5.6",
+      notes:
+        "In a folded card with very large text on a phone, a word no longer breaks before its last letter. The arrow goes up to the mark, and the words get the whole width.",
+    },
     {
       version: "0.5.5",
       notes:

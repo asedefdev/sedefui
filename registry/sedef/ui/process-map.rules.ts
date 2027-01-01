@@ -19,6 +19,8 @@ export default defineItem({
     "pipeline",
     "operations",
     "backlog",
+    "flow diagram",
+    "flowchart",
   ],
   useWhen: [
     "Work goes through the same steps every day, and somebody has to see where it piles up.",

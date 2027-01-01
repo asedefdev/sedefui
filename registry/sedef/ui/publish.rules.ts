@@ -20,6 +20,8 @@ export default defineItem({
     "rollback",
     "change log",
     "preview changes",
+    "feature flag",
+    "gradual rollout",
   ],
   useWhen: [
     "Somebody changed a form, a view or a rule that many people work with, and it should become real.",

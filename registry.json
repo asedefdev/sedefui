@@ -1890,9 +1890,13 @@
         }
       ],
       "meta": {
-        "version": "0.5.5",
+        "version": "0.5.6",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.5.6",
+            "notes": "In a folded card with very large text on a phone, a word no longer breaks before its last letter. The arrow goes up to the mark, and the words get the whole width."
+          },
           {
             "version": "0.5.5",
             "notes": "A folded card keeps its outcome in sight with very large text on a phone, and the time no longer lies under the arrow. The name of the agent, the item and the source have room as well: what does not fit beside them goes below."
@@ -1947,7 +1951,7 @@
           "title": "Decision Card",
           "kind": "component",
           "group": "Agent",
-          "version": "0.5.5",
+          "version": "0.5.6",
           "tier": "free",
           "summary": "Asks a person to approve what an agent wants to do, or to answer its question, and keeps the result in place.",
           "keywords": [
@@ -2249,6 +2253,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.5.6",
+              "notes": "In a folded card with very large text on a phone, a word no longer breaks before its last letter. The arrow goes up to the mark, and the words get the whole width."
+            },
             {
               "version": "0.5.5",
               "notes": "A folded card keeps its outcome in sight with very large text on a phone, and the time no longer lies under the arrow. The name of the agent, the item and the source have room as well: what does not fit beside them goes below."
@@ -2634,7 +2642,8 @@
             "source",
             "accept",
             "revert",
-            "human in the loop"
+            "human in the loop",
+            "who changed this field"
           ],
           "useWhen": [
             "An agent fills in a form that a person is responsible for.",
@@ -4178,7 +4187,8 @@
             "select all",
             "column visibility",
             "saved view",
-            "server-side table"
+            "server-side table",
+            "bulk actions"
           ],
           "useWhen": [
             "People look through more records than fit on a screen.",
@@ -6667,7 +6677,8 @@
             "okr",
             "sales target",
             "on track",
-            "budget"
+            "budget",
+            "gauge"
           ],
           "useWhen": [
             "Something has to be reached by a day, and people ask whether it will be.",
@@ -7226,7 +7237,8 @@
             "storage",
             "meter",
             "percent used",
-            "remaining"
+            "remaining",
+            "token usage"
           ],
           "useWhen": [
             "A plan gives a fixed amount for a time, and people want to know how much of it is left.",
@@ -7594,7 +7606,8 @@
             "punch list",
             "offline form",
             "evidence",
-            "checkboxes"
+            "checkboxes",
+            "todo list"
           ],
           "useWhen": [
             "Somebody walks through a place and answers the same questions about it: a gate, a truck, a machine, a shop.",
@@ -14188,7 +14201,8 @@
             "history",
             "natural language search",
             "find anything",
-            "omnibox"
+            "omnibox",
+            "search bar"
           ],
           "useWhen": [
             "People look for a record or a place from anywhere in the app.",
@@ -14946,6 +14960,7 @@
           "summary": "A list of actions that opens from a button.",
           "keywords": [
             "menu",
+            "dropdown",
             "actions menu",
             "overflow menu",
             "more button",
@@ -15251,9 +15266,9 @@
           "tier": "free",
           "summary": "A small panel next to the control that opens it, for a few settings or details.",
           "keywords": [
-            "popup",
             "panel",
             "filter panel",
+            "popup",
             "details",
             "flyout"
           ],
@@ -16813,7 +16828,9 @@
             "rail",
             "app menu",
             "workspace menu",
-            "drawer"
+            "drawer",
+            "navbar",
+            "side navigation"
           ],
           "useWhen": [
             "An app has five or more places that people go back and forth between.",
@@ -17160,7 +17177,8 @@
             "checkout",
             "long-running job",
             "deployment",
-            "live log"
+            "live log",
+            "step indicator"
           ],
           "useWhen": [
             "A task has three to six steps that must be done in order.",
@@ -19663,7 +19681,8 @@
             "scan",
             "pdf page",
             "photo viewer",
-            "pan and zoom"
+            "pan and zoom",
+            "pdf viewer"
           ],
           "useWhen": [
             "People have to see for themselves that a number stands on the paper it was read from.",
@@ -20426,7 +20445,9 @@
             "upload progress",
             "batch job",
             "background job",
-            "long running task"
+            "long running task",
+            "loader",
+            "spinner"
           ],
           "useWhen": [
             "Work on many records takes longer than a few seconds, such as reading a file or sending letters.",

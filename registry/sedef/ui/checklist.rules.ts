@@ -21,6 +21,7 @@ export default defineItem({
     "offline form",
     "evidence",
     "checkboxes",
+    "todo list",
   ],
   useWhen: [
     "Somebody walks through a place and answers the same questions about it: a gate, a truck, a machine, a shop.",

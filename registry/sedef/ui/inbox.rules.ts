@@ -18,6 +18,8 @@ export default defineItem({
     "unread",
     "approvals",
     "requests",
+    "notification bell",
+    "notification list",
   ],
   useWhen: [
     "Agents and people need answers from somebody who is not always there.",

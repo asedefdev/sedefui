@@ -2,6 +2,15 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.5
+
+- `search` in the MCP server gives five answers at most, the best first, each with one sentence that says why. A whole screen comes first when it fits what you build. An answer used to take up to 11,000 tokens, and now it takes about a hundred.
+- It also understands far more of the names that people use, such as "login page", "accounts payable" or "navbar".
+- New: `sedefui search` and `sedefui show` answer the same questions in the terminal, for agents without MCP.
+- New: `sedefui guide` adds a few lines to `AGENTS.md`, and to `CLAUDE.md` where it is needed, so that coding agents know how to find and use what is here. The first `add` in a project asks about it. What you have written there stays as it is.
+- The Turkish screens say "ajan" and "e-posta" throughout.
+- A folded `decision-card` no longer breaks a word before its last letter when the text is twice as large on a phone.
+
 ## 0.5.4
 
 - Words stay readable when somebody has set larger text on their phone. We went through every component with text a third larger, and in more than 20 of them names had shrunk to a letter or two. What does not fit beside them goes below now. With normal text they look as before.

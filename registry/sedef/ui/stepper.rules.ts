@@ -17,6 +17,7 @@ export default defineItem({
     "long-running job",
     "deployment",
     "live log",
+    "step indicator",
   ],
   useWhen: [
     "A task has three to six steps that must be done in order.",

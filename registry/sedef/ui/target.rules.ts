@@ -9,7 +9,18 @@ export default defineItem({
   tier: "free",
   summary:
     "How much is reached, and where today's pace leads. The target can be pulled, to see what another one would ask for.",
-  keywords: ["goal", "quota", "progress to goal", "run rate", "burn up", "okr", "sales target", "on track", "budget"],
+  keywords: [
+    "goal",
+    "quota",
+    "progress to goal",
+    "run rate",
+    "burn up",
+    "okr",
+    "sales target",
+    "on track",
+    "budget",
+    "gauge",
+  ],
   useWhen: [
     "Something has to be reached by a day, and people ask whether it will be.",
     "Several targets stand below each other, and the late ones should be seen.",

@@ -18,6 +18,7 @@ export default defineItem({
     "natural language search",
     "find anything",
     "omnibox",
+    "search bar",
   ],
   useWhen: [
     "People look for a record or a place from anywhere in the app.",

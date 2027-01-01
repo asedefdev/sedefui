@@ -18,6 +18,8 @@ export default defineItem({
     "batch job",
     "background job",
     "long running task",
+    "loader",
+    "spinner",
   ],
   useWhen: [
     "Work on many records takes longer than a few seconds, such as reading a file or sending letters.",

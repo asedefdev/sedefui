@@ -20,6 +20,7 @@ export default defineItem({
     "bank account",
     "break glass",
     "shoulder surfing",
+    "mask personal data",
   ],
   useWhen: [
     "A screen holds something that most people do not need most of the time, such as a bank account, a salary or an identity number.",

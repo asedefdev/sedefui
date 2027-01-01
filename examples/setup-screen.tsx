@@ -444,6 +444,7 @@ function Paper({ ref, habits, locale, company, empty }: PaperProps) {
   const money = (value: number) => value.toLocaleString(locale, { style: "currency", currency: habits.currency })
   const net = amounts.reduce((sum, one) => sum + one, 0)
   const tax = (net * Number(habits.tax)) / 100
+  const rate = (Number(habits.tax) / 100).toLocaleString(habits.paper, { style: "percent" })
   const facts = [
     [words.to, "Ege Ambalaj"],
     [words.date, say("2026-12-28", habits.dates)],
@@ -451,7 +452,7 @@ function Paper({ ref, habits, locale, company, empty }: PaperProps) {
   ]
   const sums = [
     [words.net, money(net)],
-    [`${words.tax} ${habits.tax}%`, money(tax)],
+    [`${words.tax} ${rate}`, money(tax)],
   ]
   return (
     <div

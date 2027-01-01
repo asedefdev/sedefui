@@ -85,7 +85,7 @@ test.each([
   ["orchestration", "agent-team"],
   ["learned facts", "agent-memory"],
   ["monthly budget", "agent-spending"],
-  ["evals", "agent-trial"],
+  ["evals", "test-set"],
   ["csv import", "column-match"],
   ["import review", "row-check"],
   ["spreadsheet", "paste-table"],
@@ -106,20 +106,20 @@ test.each([
   ["logged in devices", "sign-ins"],
 ])("search '%s' returns %s first", async (query, name) => {
   const { structuredContent } = await call("search", { query })
-  expect((structuredContent as { items: { name: string }[] }).items[0]).toEqual({
+  const { items } = structuredContent as { items: { name: string }[] }
+  expect(items.find((item) => !item.name.startsWith("screen-"))).toEqual({
     name,
-    title: expect.any(String),
-    summary: expect.any(String),
+    why: expect.stringMatching(/\.$/),
     tier: expect.stringMatching(/^(free|pro)$/),
   })
 })
 test("search ignores words that say nothing", async () => {
   expect((await call("search", { query: "the one for this" })).structuredContent).toEqual({ items: [] })
 })
-test("search without a match returns no items and says what exists", async () => {
+test("search without a match returns no items and says how to ask", async () => {
   const result = await call("search", { query: "hologram" })
   expect(result.structuredContent).toEqual({ items: [] })
-  expect(text(result)).toContain("dialog")
+  expect(text(result)).toContain("approve invoices")
 })
 test("get_item returns rules and install command", async () => {
   const result = await call("get_item", { name: "button" })
@@ -132,14 +132,25 @@ test.each([
   ["a page where we see our agents", "screen-agents"],
   ["sales dashboard", "screen-sales"],
   ["task board", "screen-tasks"],
-])("search '%s' also names %s, a whole screen", async (query, name) => {
+  ["login page", "screen-sign-in"],
+  ["settings page", "screen-organisation"],
+  ["customer detail page", "screen-record"],
+  ["users and roles admin page", "screen-members"],
+  ["inventory stock running out", "screen-stock"],
+  ["approve payments before they go out", "screen-payment-day"],
+  ["show what the agent did overnight", "screen-night"],
+])("search '%s' puts %s first, a whole screen", async (query, name) => {
   const { structuredContent } = await call("search", { query })
-  expect((structuredContent as { screens: { name: string }[] }).screens[0]).toEqual({
-    name,
-    title: expect.any(String),
-    summary: expect.any(String),
-    tier: expect.stringMatching(/^(free|pro)$/),
-  })
+  expect((structuredContent as { items: { name: string }[] }).items[0]?.name).toBe(name)
+})
+test("an answer of the search is short, whatever is asked", async () => {
+  const all = loadCatalog().map(({ title, keywords }, at) => (at % 2 === 0 ? title : (keywords[0] ?? title)))
+  for (const query of [...all, "a dashboard page with a table, a chart and filters for an agent"]) {
+    const result = await call("search", { query })
+    expect((result.structuredContent as { items: object[] }).items.length, query).toBeLessThanOrEqual(5)
+    // About 300 tokens.
+    expect(text(result).length, query).toBeLessThan(1200)
+  }
 })
 test("get_item of a Pro item says whether this project has a key, and never which", async () => {
   const { name } = loadCatalog().find(({ tier }) => tier === "pro")!
@@ -183,10 +194,11 @@ test("get_item says what a screen is made of, and where it is installed", async 
     install: "npx sedefui@latest add screen-calendar",
   })
 })
-test("get_item with an unknown name is an error that lists valid names", async () => {
-  const result = await call("get_item", { name: "carousel" })
+test("get_item with an unknown name is an error that names the closest", async () => {
+  const result = await call("get_item", { name: "buton" })
   expect(result.isError).toBe(true)
-  expect(text(result)).toMatch(/carousel.*theme, .*button, .*dialog/s)
+  expect(text(result)).toMatch(/named "buton".* button,/)
+  expect(text(result).length).toBeLessThan(300)
 })
 test("get_guidelines returns one topic or all", async () => {
   const one = (await call("get_guidelines", { topic: "copy" })).structuredContent as { guidelines: object }
