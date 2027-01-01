@@ -233,6 +233,8 @@ test("shows and submits nothing once its owner has cleared it", async () => {
   await page.getByRole("button", { name: "Temizle" }).click()
   await expect.element(trigger()).toHaveTextContent("Tarih seçin")
   expect(submitted()).toEqual([""])
+  // While it closes, the calendar still shows the month of the last day. Today may lie in another one.
+  await expect.element(grid()).not.toBeInTheDocument()
   await open()
   await page.getByRole("button", { name: /^Bugün/ }).click()
   await page.getByRole("button", { name: "Sıfırla" }).click()

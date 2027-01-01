@@ -2,6 +2,10 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.1
+
+- A line of code that is too long for its box fades at the edge where it goes on, in `code-view` and `rich-text`. Before, it was cut off there, and in a grid it could make its column wider than the page.
+
 ## 0.5.0
 
 - There are now 226 components, the theme, five ready themes and 48 whole screens. 123 of the components and seven of the screens are free.

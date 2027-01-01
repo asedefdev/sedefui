@@ -8,6 +8,7 @@ import { CheckIcon, CopyIcon } from "@/registry/sedef/lib/icons"
 import { type Block, blocksOf, type Piece, readable } from "@/registry/sedef/lib/markdown"
 import { markCalls, withoutHalfCall } from "@/registry/sedef/lib/markdown-mentions"
 import { prose } from "@/registry/sedef/lib/prose"
+import { sides, watchSides } from "@/registry/sedef/lib/sides"
 import { Button } from "@/registry/sedef/ui/button"
 import { Mention, type MentionedPerson } from "@/registry/sedef/ui/mention"
 
@@ -90,16 +91,17 @@ function Code({ text, copyLabel }: { text: string; copyLabel: string }) {
   const icon = "transition duration-200 motion-reduce:transition-none"
   return (
     <div data-slot="rich-text-code" className="group/code relative" dir="ltr">
-      <pre
-        tabIndex={0}
-        className="outline-hidden transition focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
-      >
-        <code>
-          {text.split("\n").map((line, index) => (
-            <span key={index} data-word="" className={cn("block", word)}>
-              {line || " "}
-            </span>
-          ))}
+      {/* As a grid, it asks for no room of its own, so a long line never widens what it stands in. */}
+      <pre className="grid grid-cols-1 transition has-focus-visible:ring-2 has-focus-visible:ring-ring motion-reduce:transition-none">
+        {/* The space around it stays when a long line scrolls. */}
+        <code ref={watchSides} tabIndex={0} className={cn("block outline-hidden", sides)}>
+          <span className="block w-max min-w-full">
+            {text.split("\n").map((line, index) => (
+              <span key={index} data-word="" className={cn("block", word)}>
+                {line || " "}
+              </span>
+            ))}
+          </span>
         </code>
       </pre>
       <Button

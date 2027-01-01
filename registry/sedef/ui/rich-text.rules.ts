@@ -5,7 +5,7 @@ export default defineItem({
   title: "Rich Text",
   kind: "component",
   group: "Agent",
-  version: "0.2.2",
+  version: "0.2.3",
   tier: "free",
   summary:
     "The Markdown an agent writes, shown while it writes. Nothing jumps, and light passes only over the line that is being written.",
@@ -96,7 +96,7 @@ export function Answer({ text, again }: { text: string; again: () => void }) {
   checks: ["no-raw-element"],
   dependencies: ["cn"],
   registryDependencies: ["button", "mention", "theme"],
-  lib: ["beds", "markdown", "markdown-mentions", "mentions", "prose"],
+  lib: ["beds", "markdown", "markdown-mentions", "mentions", "prose", "sides"],
   screen: {
     parts: [
       {
@@ -110,6 +110,11 @@ export function Answer({ text, again }: { text: string; again: () => void }) {
     ],
   },
   changelog: [
+    {
+      version: "0.2.3",
+      notes:
+        "A long line of code keeps its distance from the edge of its box, and fades where it goes on. In a grid, it no longer makes its column wider.",
+    },
     { version: "0.2.2", notes: "Compiles with the settings of a new Next.js project, which ask for ES2017." },
 
     { version: "0.2.1", notes: "A long text without spaces, such as an address or a code, no longer slows it down." },

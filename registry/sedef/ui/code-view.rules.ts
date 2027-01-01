@@ -5,7 +5,7 @@ export default defineItem({
   title: "Code View",
   kind: "component",
   group: "Display",
-  version: "0.1.3",
+  version: "0.1.4",
   tier: "free",
   summary:
     "Text whose lines have an address. A press on a number marks its line, and Shift or a pull marks more of them.",
@@ -117,7 +117,7 @@ export function Behind(props: CodeViewProps) {
     "segmented-control",
     "switch",
   ],
-  lib: ["choice", "shortcut", "use-copy"],
+  lib: ["choice", "shortcut", "sides", "use-copy"],
   screen: {
     parts: [
       {
@@ -148,6 +148,11 @@ export function Behind(props: CodeViewProps) {
     ],
   },
   changelog: [
+    {
+      version: "0.1.4",
+      notes:
+        "A line that is too long fades at the edge where it goes on. Before, it was cut off there. In a grid, it no longer makes its column wider.",
+    },
     {
       version: "0.1.3",
       notes: "Where no line can be marked, the text is a stop for Tab, so that the arrows move it in every browser.",

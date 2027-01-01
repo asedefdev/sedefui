@@ -8,6 +8,7 @@ import { CheckIcon, ChevronDownIcon, LinkIcon, SearchIcon } from "@/registry/sed
 import { still } from "@/registry/sedef/lib/motion"
 import { useCopy } from "@/registry/sedef/lib/use-copy"
 import { useIsMac } from "@/registry/sedef/lib/shortcut"
+import { sides, watchSides } from "@/registry/sedef/lib/sides"
 import { Button } from "@/registry/sedef/ui/button"
 import { CopyButton } from "@/registry/sedef/ui/copy-value"
 import { RollingNumber } from "@/registry/sedef/ui/rolling-number"
@@ -220,6 +221,10 @@ function CodeView({
   const box = React.useRef<HTMLDivElement>(null)
   /** What moves sideways. */
   const side = React.useRef<HTMLDivElement>(null)
+  const watched = React.useCallback((one: HTMLDivElement | null) => {
+    side.current = one
+    return watchSides(one)
+  }, [])
   const anchor = React.useRef<number>(undefined)
   const wanted = React.useRef<number>(undefined)
   const field = React.useRef<HTMLInputElement>(null)
@@ -355,9 +360,9 @@ function CodeView({
       scroll(view, { top: view.scrollTop + by }, Math.abs(by))
     }
     const wide = side.current!
-    const sides = wide.getBoundingClientRect()
-    if (spot.left < sides.left + high || spot.right > sides.right - high) {
-      const by = spot.left - sides.left - sides.width / 3
+    const row = wide.getBoundingClientRect()
+    if (spot.left < row.left + high || spot.right > row.right - high) {
+      const by = spot.left - row.left - row.width / 3
       scroll(wide, { left: wide.scrollLeft + by }, Math.abs(by))
     }
   }, [hit, place, first, last, heights, isWrapped])
@@ -514,7 +519,12 @@ function CodeView({
         style={{ height: `${rows * high + 24}px` }}
         className="min-w-0 overflow-y-auto rounded-2xl bg-bed ring-ring/50 transition-shadow duration-200 ring-inset has-[[role=group]:focus-visible]:ring-3 motion-reduce:transition-none"
       >
-        <div ref={box} dir="ltr" className="relative isolate min-h-full font-mono text-[0.8125rem] leading-6">
+        {/* As a grid, it asks for no room of its own, so a long line never widens what it stands in. */}
+        <div
+          ref={box}
+          dir="ltr"
+          className="relative isolate grid min-h-full grid-cols-1 content-start font-mono text-[0.8125rem] leading-6"
+        >
           <span
             aria-hidden="true"
             style={plate}
@@ -525,9 +535,9 @@ function CodeView({
           />
           {/* Only the text moves sideways. The plate stays whole. Without a number to stop at, Tab stops here, and the arrows move it. */}
           <div
-            ref={side}
+            ref={watched}
             {...(!onMarkedChange && { role: "group", tabIndex: 0, "aria-label": file.name })}
-            className="relative mx-(--plate-inset) overflow-x-auto py-3 outline-hidden [scrollbar-width:none]"
+            className={cn("relative mx-(--plate-inset) py-3 outline-hidden", sides)}
           >
             <div
               style={

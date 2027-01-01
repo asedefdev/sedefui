@@ -3220,14 +3220,22 @@
           "type": "registry:lib"
         },
         {
+          "path": "registry/sedef/lib/sides.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "registry/sedef/ui/rich-text.tsx",
           "type": "registry:ui"
         }
       ],
       "meta": {
-        "version": "0.2.2",
+        "version": "0.2.3",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.2.3",
+            "notes": "A long line of code keeps its distance from the edge of its box, and fades where it goes on. In a grid, it no longer makes its column wider."
+          },
           {
             "version": "0.2.2",
             "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
@@ -3250,7 +3258,7 @@
           "title": "Rich Text",
           "kind": "component",
           "group": "Agent",
-          "version": "0.2.2",
+          "version": "0.2.3",
           "tier": "free",
           "summary": "The Markdown an agent writes, shown while it writes. Nothing jumps, and light passes only over the line that is being written.",
           "keywords": [
@@ -3348,7 +3356,8 @@
             "markdown",
             "markdown-mentions",
             "mentions",
-            "prose"
+            "prose",
+            "sides"
           ],
           "screen": {
             "parts": [
@@ -3367,6 +3376,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.2.3",
+              "notes": "A long line of code keeps its distance from the edge of its box, and fades where it goes on. In a grid, it no longer makes its column wider."
+            },
             {
               "version": "0.2.2",
               "notes": "Compiles with the settings of a new Next.js project, which ask for ES2017."
@@ -18102,6 +18115,10 @@
           "type": "registry:lib"
         },
         {
+          "path": "registry/sedef/lib/sides.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "registry/sedef/lib/use-copy.ts",
           "type": "registry:lib"
         },
@@ -18111,9 +18128,13 @@
         }
       ],
       "meta": {
-        "version": "0.1.3",
+        "version": "0.1.4",
         "tier": "free",
         "changelog": [
+          {
+            "version": "0.1.4",
+            "notes": "A line that is too long fades at the edge where it goes on. Before, it was cut off there. In a grid, it no longer makes its column wider."
+          },
           {
             "version": "0.1.3",
             "notes": "Where no line can be marked, the text is a stop for Tab, so that the arrows move it in every browser."
@@ -18136,7 +18157,7 @@
           "title": "Code View",
           "kind": "component",
           "group": "Display",
-          "version": "0.1.3",
+          "version": "0.1.4",
           "tier": "free",
           "summary": "Text whose lines have an address. A press on a number marks its line, and Shift or a pull marks more of them.",
           "keywords": [
@@ -18257,6 +18278,7 @@
           "lib": [
             "choice",
             "shortcut",
+            "sides",
             "use-copy"
           ],
           "screen": {
@@ -18289,6 +18311,10 @@
             ]
           },
           "changelog": [
+            {
+              "version": "0.1.4",
+              "notes": "A line that is too long fades at the edge where it goes on. Before, it was cut off there. In a grid, it no longer makes its column wider."
+            },
             {
               "version": "0.1.3",
               "notes": "Where no line can be marked, the text is a stop for Tab, so that the arrows move it in every browser."

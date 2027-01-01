@@ -251,3 +251,22 @@ test("a text whose lines cannot be marked is one stop for Tab, and the arrows mo
   await expect.poll(() => inside.element().scrollLeft).toBeGreaterThan(0)
   await expectNoAxeViolations(document.body)
 })
+
+test("a line that is too long fades where it goes on, until lines are broken", async () => {
+  const long = [{ id: "long", name: "long.log", plain: true, text: `first\n${"taken over ".repeat(60)}` }]
+  const { container } = await render(
+    <div className="grid w-96">
+      <Code file="long" files={long} />
+    </div>,
+  )
+  expect(container.querySelector("main")!.offsetWidth).toBe(384)
+  const side = line(1)!.closest<HTMLElement>(".overflow-x-auto")!
+  const fades = () => ["--before", "--after"].map((one) => side.style.getPropertyValue(one))
+  await expect.poll(fades).toEqual(["0px", "32px"])
+  side.scrollLeft = 10
+  await expect.poll(fades).toEqual(["10px", "32px"])
+  side.scrollLeft = side.scrollWidth
+  await expect.poll(fades).toEqual(["32px", "0px"])
+  await userEvent.click(page.getByRole("switch", { name: labels.wrap }))
+  await expect.poll(fades).toEqual(["0px", "0px"])
+})

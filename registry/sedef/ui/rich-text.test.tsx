@@ -110,6 +110,28 @@ test("copies the code and nothing else", async () => {
   await userEvent.click(page.getByRole("button", { name: "Kopyala" }))
   expect(write).toHaveBeenCalledWith(`<a href="/iade">İade</a>`)
 })
+test("a line of code that grows too long keeps its distance from the edge, and fades where it goes on", async () => {
+  const code = (long: number) => `\`\`\`\nconst total = ${"1 + ".repeat(long)}1\n\`\`\``
+  // A column of a grid grows with what cannot shrink.
+  const inGrid = (long: number) => (
+    <div className="grid w-96">
+      <div className="bg-card p-4">
+        <RichText text={code(long)} copyLabel="Kopyala" />
+      </div>
+    </div>
+  )
+  const { rerender } = await render(inGrid(2))
+  const line = document.querySelector<HTMLElement>("pre code")!
+  const fades = () => ["--before", "--after"].map((side) => line.style.getPropertyValue(side))
+  await expect.poll(fades).toEqual(["0px", "0px"])
+  await rerender(inGrid(60))
+  await expect.poll(fades).toEqual(["0px", "32px"])
+  expect(line.closest(".grid.w-96")!.scrollWidth).toBe(384)
+  const [own, box] = [line, line.parentElement!].map((one) => one.getBoundingClientRect())
+  expect(Math.min(own!.left - box!.left, box!.right - own!.right)).toBeGreaterThan(8)
+  line.scrollLeft = line.scrollWidth
+  await expect.poll(fades).toEqual(["32px", "0px"])
+})
 test.each(["light", "dark"] as const)("is accessible in %s", async (theme) => {
   setTheme(theme)
   const { container } = await render(show(answer))
