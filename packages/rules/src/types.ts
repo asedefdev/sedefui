@@ -120,6 +120,10 @@ export interface Screen {
   /** Other names people search for. */
   keywords: string[]
   summary: string
+  /** What somebody builds when this is the one to start from, in plain words, because an agent decides by them. */
+  useWhen: string[]
+  /** What looks alike and needs something else: a component, or another screen with screen- before its name. */
+  avoidWhen: { when: string; use: string }[]
   /** What it is made of, by the names of the items. All of them are there when it opens, and the one that is seen first comes first. */
   pieces: string[]
   /** What a person asks their coding agent for. */

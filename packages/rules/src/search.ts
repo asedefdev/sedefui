@@ -68,7 +68,11 @@ const entry = (
 ): Entry => ({
   found,
   isScreen,
-  sentences: [...sentencesOf(says), ...when].map((text) => ({ text, stems: new Set(stems(text)) })),
+  // What a screen says about itself is meant for its page on the site. When to use it is plainer.
+  sentences: (isScreen ? [...when, ...sentencesOf(says)] : [...sentencesOf(says), ...when]).map((text) => ({
+    text,
+    stems: new Set(stems(text)),
+  })),
   names: [
     ...own.map((name) => ({ words: stems(name), weight: 5 })),
     ...called.map((name, rank) => ({ words: stems(name), weight: 4.5 - rank / 100 })),
@@ -92,12 +96,12 @@ function read() {
         rest: parts.map(({ description }) => description).join(" "),
       }),
     ),
-    ...screens.map(({ name, short, title, tier, keywords, summary, ask }) =>
+    ...screens.map(({ name, short, title, tier, keywords, summary, useWhen, ask }) =>
       entry({ name: `screen-${name}`, tier }, true, {
         own: [name, short],
         called: keywords,
         says: summary,
-        when: [],
+        when: useWhen,
         rest: `${title} ${ask}`,
       }),
     ),

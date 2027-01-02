@@ -2,6 +2,11 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.8
+
+- Every whole screen now says when to start from it, and what to take instead when it only looks alike. Coding agents read this before they choose, in `get_item`, in `show` and in the answers of the search.
+- The search finds the right screen more often when you describe the work in your own words.
+
 ## 0.5.7
 
 - In a new Next.js project, `add` takes the colors and the font that Next.js puts into `globals.css` out of it. They used to win over the theme: everything was set in Arial, and on a computer in dark mode the buttons were nearly black on black. A stylesheet that you have changed stays as it is.

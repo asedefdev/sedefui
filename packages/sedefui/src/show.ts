@@ -17,15 +17,18 @@ export function searchText(query: string): string {
 const list = (title: string, lines: string[]) =>
   lines.length > 0 ? `\n${title}\n${lines.map((line) => `- ${line}`).join("\n")}` : ""
 
+const aboutUse = ({ useWhen, avoidWhen }: Pick<ItemRules, "useWhen" | "avoidWhen">) => [
+  list("Use it when", useWhen),
+  list(
+    "Use something else when",
+    avoidWhen.map(({ when, use }) => `${when} Use ${use}.`),
+  ),
+]
 function aboutItem(item: ItemRules): string[] {
   return [
     `# ${item.name}, ${item.version}`,
     item.summary,
-    list("Use it when", item.useWhen),
-    list(
-      "Use something else when",
-      item.avoidWhen.map(({ when, use }) => `${when} Use ${use}.`),
-    ),
+    ...aboutUse(item),
     list(
       "Parts",
       item.parts.map(({ name, description }) => `${name}: ${description}`),
@@ -41,6 +44,7 @@ function aboutItem(item: ItemRules): string[] {
 const aboutScreen = (screen: Screen) => [
   `# screen-${screen.name}, a whole screen`,
   `${screen.short}. ${screen.summary}`,
+  ...aboutUse(screen),
   `\nMade of: ${screen.pieces.join(", ")}`,
   `It comes with sample data, which you replace with your own. It exports ${screen.component}.`,
 ]

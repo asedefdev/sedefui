@@ -8,7 +8,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
-import { loadCatalog } from "@sedef/rules"
+import { loadCatalog, screens } from "@sedef/rules"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { createServer } from "./server"
 
@@ -193,6 +193,19 @@ test("get_item says what a screen is made of, and where it is installed", async 
     },
     install: "npx sedefui@latest add screen-calendar",
   })
+})
+test("every screen says when to start from it, and what to take instead is there", async () => {
+  const known = new Set([...loadCatalog().map(({ name }) => name), ...screens.map(({ name }) => `screen-${name}`)])
+  for (const { name, useWhen, avoidWhen } of screens) {
+    const { structuredContent } = await call("get_item", { name: `screen-${name}` })
+    expect(structuredContent, name).toMatchObject({ item: { useWhen, avoidWhen } })
+    expect(useWhen.length, name).toBeGreaterThan(0)
+    for (const text of [...useWhen, ...avoidWhen.map(({ when }) => when)]) expect(text, name).toMatch(/^[A-Z].*\.$/)
+    for (const { use } of avoidWhen) {
+      expect(known, `${name} points to ${use}`).toContain(use)
+      expect(use).not.toBe(`screen-${name}`)
+    }
+  }
 })
 test("get_item with an unknown name is an error that names the closest", async () => {
   const result = await call("get_item", { name: "buton" })

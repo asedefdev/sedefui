@@ -33,12 +33,14 @@ const succeed = (
 const fail = (message: string): CallToolResult => ({ content: [{ type: "text", text: message }], isError: true })
 
 /** A screen as an item. Its file is where the install command puts it. */
-const asItem = ({ name, title, tier, summary, pieces, component, file, languages }: Screen) => ({
+const asItem = ({ name, title, tier, summary, useWhen, avoidWhen, pieces, component, file, languages }: Screen) => ({
   name: `screen-${name}`,
   title,
   kind: "screen",
   tier,
   summary,
+  useWhen,
+  avoidWhen,
   component,
   file: `components/screens/${file}.tsx`,
   madeOf: pieces,
@@ -104,7 +106,7 @@ export function createServer({ root, whole }: { root: string; whole?: string }):
     {
       title: "Get a Sedef item",
       description:
-        "Get one item's rules: when to use it, parts, variants, accessibility, good and bad examples, and its install command. A Pro component has a second one that also brings a working example. For a screen, what it is made of and where it is installed. For a Pro item, whether this project has the key it needs, if it needs one.",
+        "Get one item's rules: when to use it, parts, variants, accessibility, good and bad examples, and its install command. A Pro component has a second one that also brings a working example. For a screen, when to start from it, what it is made of and where it is installed. For a Pro item, whether this project has the key it needs, if it needs one.",
       inputSchema: { name: z.string() },
       outputSchema: {
         item: z.looseObject({ name: z.string() }),
