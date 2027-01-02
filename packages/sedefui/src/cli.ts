@@ -62,7 +62,7 @@ async function main([command, ...args]: string[]): Promise<number> {
         },
       })
       if (positionals.length === 0)
-        throw new Error(`Which one? Such as: ${self.name} add button. "${self.name} list" shows everything.`)
+        throw new Error(`Which one? Such as: ${ours} add button. "${ours} list" shows everything.`)
       const { add } = await import("./add")
       const cwd = resolve(values.cwd)
       const { files } = await add(positionals, readItems(), {
@@ -111,7 +111,7 @@ async function main([command, ...args]: string[]): Promise<number> {
       const example = [...items.map(({ name }) => name), ...paid].find(isExample)
       if (example)
         console.log(
-          `\nPro components also come with a working example. Put example- before the name: ${self.name} add ${example}`,
+          `\nPro components also come with a working example. Put example- before the name: ${ours} add ${example}`,
         )
       return 0
     }

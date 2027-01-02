@@ -74,7 +74,7 @@ To give a whole team the same version, install the command into the project. The
 npm install --save-dev sedefui   # or: pnpm add -D, yarn add -D, bun add -d
 ```
 
-In a project that shadcn has made, its own colors come after the theme and win. The command says so, and `npx sedefui@latest add theme --overwrite` takes out the ones that Sedef sets.
+A new Next.js project comes with colors and a font of its own, which would win over the theme. As long as nobody has touched that stylesheet, `add` takes them out and says so. It leaves a stylesheet that you have changed, or one that shadcn has made, as it is, and tells you which values win. `npx sedefui@latest add theme --overwrite` then takes those out.
 
 Two components bring a package of their own: `data-table` installs TanStack Table, and `editor` installs ProseMirror. No other component does.
 

@@ -2,6 +2,14 @@
 
 Every component has a version and a changelog of its own, because each one is installed by itself. They are on its page in the docs, in `*.rules.ts` and in the answer of the MCP server. This file is about the project and its npm package, `sedefui`.
 
+## 0.5.7
+
+- In a new Next.js project, `add` takes the colors and the font that Next.js puts into `globals.css` out of it. They used to win over the theme: everything was set in Arial, and on a computer in dark mode the buttons were nearly black on black. A stylesheet that you have changed stays as it is.
+- `add theme --overwrite` now takes out everything that wins over the theme. It used to leave the colors for dark mode and the font of `body` behind.
+- The commands that `add` suggests start with `npx`, so you can run them as they are.
+
+If you have added Sedef UI to a new Next.js project before, run `npx sedefui@latest add theme` there once.
+
 ## 0.5.6
 
 - New: a plugin for Claude Code. It brings the MCP server, tells your agent how to go from a request to a finished screen, and checks every `.tsx` and `.jsx` file the moment it is written. Your agent only hears about what its own change broke, and nothing at all in a project without Sedef UI. [plugin/README.md](plugin/README.md) says how to install it.

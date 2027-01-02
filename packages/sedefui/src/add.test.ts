@@ -3,6 +3,7 @@ import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { add, type Item, type Items, type Options, resolve } from "./add"
+import { starters } from "./starter"
 
 const button = `import { cn } from "cn"\nimport { glass } from "@sedef/lib/glass"\nexport const Button = 1\n`
 const items: Items = {
@@ -13,7 +14,7 @@ const items: Items = {
       needs: [],
       packages: { "tw-animate-css": "1.5.0" },
       files: [{ place: "lib", name: "glass.ts", content: "export const glass = 1\n" }],
-      css: ":root {\n  --primary: ink;\n  --corner: 1;\n}\n",
+      css: "@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --font-sans: Geist;\n  --font-mono: Geist Mono;\n}\n\n:root {\n  --background: white;\n  --foreground: ink;\n  --primary: ink;\n  --corner: 1;\n}\n",
     },
     {
       name: "button",
@@ -146,7 +147,7 @@ test("a file that somebody changed stays, until they say otherwise", async () =>
   await run(["button"])
   expect(read("src/components/ui/button.tsx")).toBe("mine")
   expect(lines.join("\n")).toContain(
-    "so it stays as it is:\n  src/components/ui/button.tsx\nTo take ours, run: sedefui add button --overwrite",
+    "so it stays as it is:\n  src/components/ui/button.tsx\nTo take ours, run: npx sedefui@latest add button --overwrite",
   )
   await run(["button"], { overwrite: true })
   expect(read("src/components/ui/button.tsx")).toContain("Button = 1")
@@ -166,8 +167,8 @@ test("--overwrite replaces what was asked for, and nothing that it only needs", 
   expect(said).toContain(
     "so they stay as they are:\n  src/lib/glass.ts\n  src/components/ui/button.tsx\n  src/sedef.css\n",
   )
-  expect(said).toContain("To take ours, run: sedefui add theme button --overwrite")
-  expect(said).toContain("index.css sets 1 colors and sizes of its own")
+  expect(said).toContain("To take ours, run: npx sedefui@latest add theme button --overwrite")
+  expect(said).toContain("index.css sets one value of its own")
 })
 test("a file that two parts share belongs to the one that was asked for", async () => {
   const shared = { place: "lib" as const, name: "names.ts", content: "export const names = 1\n" }
@@ -222,12 +223,34 @@ test("says which values of the page win over the theme, and takes out only those
     '@import "tailwindcss";\n\n:root {\n    --primary: black;\n    --mine: 1;\n}\n\n.card {\n  --primary: green;\n}\n'
   write("src/index.css", css)
   await run(["theme"])
-  expect(lines.join("\n")).toContain("index.css sets 1 colors and sizes of its own, such as --primary")
+  expect(lines.join("\n")).toContain("index.css sets one value of its own, --primary, and it wins over the theme.")
   expect(read("src/index.css")).toContain("--primary: black")
   await run(["theme"], { overwrite: true })
   expect(read("src/index.css")).toBe(
     '@import "tailwindcss";\n@import "./sedef.css";\n\n:root {\n    --mine: 1;\n}\n\n.card {\n  --primary: green;\n}\n',
   )
+})
+test.each(starters)("clears the stylesheet of a new Next.js project, and says so", async (starter) => {
+  write("src/index.css", starter)
+  await run(["button"])
+  expect(read("src/index.css")).toBe('@import "tailwindcss";\n@import "./sedef.css";\n')
+  expect(lines.join("\n")).toContain("index.css was still as Next.js had made it")
+  expect(lines.join("\n")).not.toContain("--overwrite")
+})
+test("clears it also where an older version has added its import, or Windows its line ends", async () => {
+  write("src/index.css", starters[0]!.replace(";\n", ';\n@import "./sedef.css";\n').replaceAll("\n", "\r\n"))
+  await run(["button"])
+  expect(read("src/index.css")).toBe('@import "tailwindcss";\n@import "./sedef.css";\n')
+})
+test("leaves that stylesheet alone as soon as one value is somebody's own, until asked", async () => {
+  const css = starters[0]!.replace("#ffffff", "#fffdf8").replace("body {", "body {\n  margin: 0;")
+  write("src/index.css", css)
+  await run(["button"])
+  expect(read("src/index.css")).toBe(css.replace(";\n", ';\n@import "./sedef.css";\n'))
+  expect(lines.join("\n")).toContain("win over the theme")
+  await run(["theme"], { overwrite: true })
+  expect(read("src/index.css")).toContain("margin: 0;")
+  expect(read("src/index.css")).not.toMatch(/Arial|#fffdf8|#0a0a0a|:root|@media/)
 })
 test("--dry-run changes nothing", async () => {
   await run(["button"], { dryRun: true })

@@ -1,6 +1,6 @@
 {
   "name": "sedefui",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "React components you own as source code, built on shadcn and Base UI, with rules that people and agents can check.",
   "keywords": [
     "react",

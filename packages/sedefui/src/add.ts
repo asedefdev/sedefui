@@ -5,7 +5,8 @@ import { closest } from "@sedef/rules/closest"
 import { findKey } from "@sedef/rules/key"
 import { bringPro } from "./paid"
 import { findProject, type PackageManager, type Place, type Project, relativeImport } from "./project"
-import { self } from "./self"
+import { command } from "./self"
+import { isStarter, withoutStarter } from "./starter"
 
 /** One thing to install, as scripts/build-package.ts writes it into items.json. */
 export interface Item {
@@ -43,7 +44,7 @@ export async function resolve(
   for (const name of asked) {
     if (isKnown(name)) continue
     const [near] = closest(name, [...free.keys(), ...paid])
-    throw new Error(`There is no ${name}. Did you mean ${near}? "${self.name} list" shows everything.`)
+    throw new Error(`There is no ${name}. Did you mean ${near}? "${command} list" shows everything.`)
   }
 
   const here = new Map<string, Item>()
@@ -84,19 +85,37 @@ function adapt(content: string, path: string, project: Project): string {
   )
 }
 
-const blocks = /^(:root|\.dark|@theme inline)\s*\{([^{}]*)\}/gm
-/** Variables that a stylesheet sets for the whole page. They win over the same ones of an imported theme. */
+// The blocks that hold for the whole page, also where they follow the color scheme of the device.
+const blocks =
+  /^(?::root|\.dark|body|@theme(?: inline)?|@media \(prefers-color-scheme:\s*\w+\)\s*\{\s*:root)\s*\{([^{}]*)\}/gm
+const values = /([\w-]+)\s*:\s*([^;{}]+);/g
+const emptied = /^(?:(?::root|\.dark|body|@theme(?: inline)?)\s*\{\s*\}|@media[^{}]*\{\s*:root\s*\{\s*\}\s*\})\s*/gm
+// What the theme gives the body itself. A body that takes it from the theme's own variables changes nothing.
+const ofBody = ["background", "background-color", "color", "font-family"]
+const fromTheme = /^var\(--(?:color-)?(?:background|foreground|font-sans)\)$/
+
+/** Values that a stylesheet sets for the whole page. They win over the same ones of an imported theme. */
 export function themeOverrides(css: string, theme: string): string[] {
   const ours = new Set([...theme.matchAll(/^\s*(--[\w-]+)\s*:/gm)].map(([, name]) => name!))
-  const theirs = [...css.matchAll(blocks)].flatMap(([, , body]) =>
-    [...body!.matchAll(/(--[\w-]+)\s*:/g)].map(([, name]) => name!),
+  const theirs = [...css.matchAll(blocks)].flatMap(([block, body]) =>
+    [...body!.matchAll(values)]
+      .filter(([, name, value]) =>
+        block.startsWith("body") ? ofBody.includes(name!) && !fromTheme.test(value!.trim()) : ours.has(name!),
+      )
+      .map(([, name]) => name!),
   )
-  return [...new Set(theirs.filter((name) => ours.has(name)))]
+  return [...new Set(theirs)]
 }
-const withoutOverrides = (css: string, names: string[]) =>
-  css.replace(blocks, (block) =>
-    block.replace(/^[ \t]*(--[\w-]+)\s*:[^;]*;[ \t]*\n?/gm, (line, name: string) => (names.includes(name) ? "" : line)),
+function withoutOverrides(css: string, names: string[]): string {
+  const rest = css.replace(blocks, (block) =>
+    block.replace(/^[ \t]*([\w-]+)\s*:\s*([^;{}]+);[ \t]*\r?\n?/gm, (line, name: string, value: string) =>
+      names.includes(name) && (name.startsWith("--") || (block.startsWith("body") && !fromTheme.test(value.trim())))
+        ? ""
+        : line,
+    ),
   )
+  return rest === css ? css : `${rest.replace(emptied, "").trimEnd()}\n`
+}
 
 /** Whether the page's own stylesheet holds the theme, as the shadcn command leaves it. Only Sedef UI has a --bed. */
 const holdsTheme = (css: string) => /^\s*--bed\s*:/m.test(css) && !css.includes('"./sedef.css"')
@@ -166,7 +185,9 @@ export async function add(
   const before = readFileSync(join(project.root, project.css), "utf8")
   const isHeld = holdsTheme(before) && !asked.has("theme")
   const styles = chosen.filter(({ name, css }) => css !== undefined && !(isHeld && name === "theme"))
-  let main = before
+  // Nobody's work is lost there, and with it the first page would not look like Sedef UI at all.
+  const wasStarter = isStarter(before)
+  let main = wasStarter ? withoutStarter(before) : before
   for (const { name, css } of styles) {
     const file = name === "theme" ? "sedef.css" : `sedef-${name}.css`
     put(join(dirname(project.css), file), css!, name)
@@ -209,15 +230,21 @@ export async function add(
   if (kept.length > 0) {
     const owners = [...new Set(kept.map(({ of }) => of))]
     log(
-      `\n${kept.length === 1 ? "This file is different in your project, so it stays as it is" : "These files are different in your project, so they stay as they are"}:\n${kept.map(({ path }) => `  ${path}`).join("\n")}\nTo take ours, run: ${self.name} add ${owners.join(" ")} --overwrite`,
+      `\n${kept.length === 1 ? "This file is different in your project, so it stays as it is" : "These files are different in your project, so they stay as they are"}:\n${kept.map(({ path }) => `  ${path}`).join("\n")}\nTo take ours, run: ${command} add ${owners.join(" ")} --overwrite`,
     )
     if (isHeld && owners.includes("theme"))
       log(`With theme in it, that also takes your own colors and sizes out of ${basename(project.css)}.`)
   }
-  if (overrides.length > 0 && !takesOut && !isHeld)
+  if (wasStarter)
     log(
-      `\n${basename(project.css)} sets ${overrides.length} colors and sizes of its own, such as ${overrides[0]}, and they win over the theme.\nTo take them out, run: ${self.name} add theme --overwrite`,
+      `\n${basename(project.css)} was still as Next.js had made it. Its colors and font would win over the theme, so they have been taken out.`,
     )
+  if (overrides.length > 0 && !takesOut && !isHeld) {
+    const isOne = overrides.length === 1
+    log(
+      `\n${basename(project.css)} sets ${isOne ? "one value" : `${overrides.length} values`} of its own, ${isOne ? "" : "such as "}${overrides[0]}, and ${isOne ? "it wins" : "they win"} over the theme.\nTo take ${isOne ? "it" : "them"} out, run: ${command} add theme --overwrite`,
+    )
+  }
   if (dryRun) log("\nNothing was written, because of --dry-run.")
   else if (changes.length === 0 && main === before) log("Everything is there already.")
   else
